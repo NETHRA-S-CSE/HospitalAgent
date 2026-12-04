@@ -50,7 +50,7 @@ frontend/src/
 | `/emergency` | Emergency Response Center | Coming Soon |
 | `/inventory` | Inventory | Active — Read-Only (`GET /api/v1/inventory`) |
 | `/equipment` | Equipment | Active — Read-Only (`GET /api/v1/equipment`) |
-| `/agents` | Agent Activity Monitor | Coming Soon (Milestone 9) |
+| `/agents` | Agent Activity Monitor | Active — Mock Fixtures (Milestone 6; no live LangGraph/Groq) |
 | `/digital-twin` | Digital Twin | Coming Soon (Milestone 10) |
 | `/approvals` | Approval Center | Coming Soon (Milestone 12) |
 | `/analytics` | Performance Analytics | Coming Soon |
@@ -82,7 +82,20 @@ frontend/src/
 
 ---
 
-## 5. Installation & Environment Configuration
+## 5. Agent Activity Monitor (Milestone 6 — Mock Fixtures Only)
+
+- **Route:** `/agents` (`frontend/src/pages/AgentActivityMonitorPage.tsx`)
+- **Isolated Mock Service:** `frontend/src/services/mockAgentActivity.ts` + `frontend/src/hooks/useAgentActivity.ts`
+- **Features:**
+  - Prominent banner: `DEMO MODE — MOCK FIXTURES — NOT REAL AGENT EXECUTION`
+  - Six conceptual agent cards (`Bed Agent`, `Staff Agent`, `Emergency Agent`, `Inventory Agent`, `Equipment Agent`, `Patient Flow Agent`)
+  - Interactive `@xyflow/react` workflow graph (`Orchestrator → Six Specialized Agents → Human Approval Gate`)
+  - Searchable, filterable simulated trace table and `TraceDetailPanel` (user-facing explanation, simulated tool calls, policy references, approval requirement, and execution steps)
+- **Limitations:** Does not call Groq or connect to Member 1's LangGraph orchestrator; all metrics and traces are clearly labelled synthetic mock fixtures pending shared contract sign-off.
+
+---
+
+## 6. Installation & Environment Configuration
 
 ```bash
 cd frontend
@@ -95,7 +108,7 @@ cp .env.example .env
 
 ---
 
-## 6. Starting Backend & Frontend
+## 7. Starting Backend & Frontend
 
 1. **Terminal 1 (FastAPI Backend):**
    ```bash
@@ -111,7 +124,7 @@ cp .env.example .env
 
 ---
 
-## 7. Testing & Production Build
+## 8. Testing & Production Build
 
 ```bash
 npm --prefix frontend run typecheck

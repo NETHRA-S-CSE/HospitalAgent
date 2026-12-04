@@ -77,7 +77,7 @@ export const NAV_ITEMS: NavItem[] = [
     shortTitle: "Agents",
     description:
       "Visibility into LangGraph orchestration and six specialized Groq-powered agents.",
-    milestoneHint: "Planned — Milestone 9",
+    milestoneHint: "Active — Mock Fixtures",
     icon: Bot,
   },
   {

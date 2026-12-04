@@ -81,7 +81,7 @@ const SAMPLE_EQUIPMENT = [
   },
 ];
 
-const PLACEHOLDER_PATHS = new Set(["/emergency", "/agents", "/digital-twin", "/approvals", "/analytics"]);
+const PLACEHOLDER_PATHS = new Set(["/emergency", "/digital-twin", "/approvals", "/analytics"]);
 
 function mockApiSuccess() {
   return vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
@@ -245,6 +245,11 @@ describe("HospitalAgent Milestone 5 Frontend", () => {
     await user.click(screen.getByRole("link", { name: "Equipment" }));
     await waitFor(() => {
       expect(screen.getByText("EQ-VENT-001")).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole("link", { name: "Agent Activity Monitor" }));
+    await waitFor(() => {
+      expect(screen.getByText("TRC-DEMO-101")).toBeInTheDocument();
     });
   });
 

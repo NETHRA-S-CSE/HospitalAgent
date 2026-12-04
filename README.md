@@ -250,7 +250,7 @@ npm run build
 - [x] **Milestone 6:** Shared UI layout, navigation, and Command Center (completed alongside Milestone 5)
 - [x] **Milestone 7:** Bed and Staff Management pages (read-only views connected to `/api/v1/beds` and `/api/v1/staff`)
 - [x] **Milestone 8:** Inventory and Equipment pages (read-only views connected to `/api/v1/inventory` and `/api/v1/equipment`)
-- [ ] **Milestone 9:** Agent Activity Monitor using mock fixtures
+- [x] **Milestone 9:** Agent Activity Monitor using clearly labelled mock fixtures (`/agents`)
 - [ ] **Milestone 10:** Integration with Member 1's agents and Member 2's ML tools
 - [ ] **Milestone 11:** WebSockets and real-time updates
 - [ ] **Milestone 12:** Approval Center, authorization, state revalidation, and audit logging
