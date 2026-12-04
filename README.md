@@ -219,7 +219,7 @@ python -m pytest tests/test_backend -v
 
 - [x] **Milestone 1:** Initial backend setup (`backend/main.py`) and health-check verification
 - [x] **Milestone 2:** Backend configuration (`backend/config.py`), `.env.example`, `requirements.txt`, `.gitignore`, Pytest setup, `README.md`, and GitHub branch workflow
-- [ ] **Milestone 3:** Database design coordination, SQLAlchemy models, and Alembic migrations
+- [x] **Milestone 3:** Database setup (`backend/database/`), provisional SQLAlchemy models, and Alembic migrations (`alembic.ini`)
 - [ ] **Milestone 4:** Core backend resource APIs and synthetic seed data
 - [ ] **Milestone 5:** Frontend setup with React, Vite, and approved UI stack
 - [ ] **Milestone 6:** Shared UI layout, navigation, and Command Center
@@ -249,3 +249,4 @@ python -m pytest tests/test_backend -v
 - **Human-in-the-Loop:** Clinical triage, discharge, and critical resource reassignments require authorized human approval.
 - **Secret Hygiene:** `.env` files, database credentials, and API keys must never be committed to Git.
 - **Prototype Scope:** Not clinically validated; intended strictly for demonstration and research.
+

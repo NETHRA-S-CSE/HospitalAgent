@@ -44,6 +44,9 @@ class Settings:
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     )
+    database_url: str = (
+        "postgresql+psycopg2://postgres:postgres@localhost:5432/hospital_agent"
+    )
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -57,7 +60,12 @@ class Settings:
             host=os.getenv("HOST", "127.0.0.1"),
             port=int(os.getenv("PORT", "8000")),
             cors_origins=_parse_origins(os.getenv("CORS_ORIGINS")),
+            database_url=os.getenv(
+                "DATABASE_URL",
+                "postgresql+psycopg2://postgres:postgres@localhost:5432/hospital_agent",
+            ),
         )
 
 
 settings = Settings.from_env()
+
