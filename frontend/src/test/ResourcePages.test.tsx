@@ -279,4 +279,32 @@ describe("Resource Management Read-Only Pages", () => {
     expect(screen.getByText("EQ-VENT-001")).toBeInTheDocument();
     expect(screen.queryByText("EQ-MON-003")).not.toBeInTheDocument();
   });
+
+  it.each([
+    { path: "/beds", apiPath: "/api/v1/beds", emptyHeading: "No matching beds found" },
+    { path: "/staff", apiPath: "/api/v1/staff", emptyHeading: "No matching staff members found" },
+    { path: "/inventory", apiPath: "/api/v1/inventory", emptyHeading: "No matching inventory items found" },
+    { path: "/equipment", apiPath: "/api/v1/equipment", emptyHeading: "No matching equipment found" },
+  ])("renders empty state on $path when API returns []", async ({ path, apiPath, emptyHeading }) => {
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.endsWith("/health")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ status: "healthy", application: "HospitalAgent API" }), {
+            status: 200,
+          })
+        );
+      }
+      if (url.endsWith(apiPath)) {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
+    });
+
+    renderRoute(path);
+
+    await waitFor(() => {
+      expect(screen.getByText(emptyHeading)).toBeInTheDocument();
+    });
+  });
 });
