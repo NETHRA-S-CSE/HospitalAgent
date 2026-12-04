@@ -38,6 +38,7 @@ Hospitals frequently face simultaneous bottlenecks across bed capacity, staff wo
 - Provisional REST resource APIs (`/api/v1/overview`, `/api/v1/beds`, `/api/v1/staff`, `/api/v1/inventory`, `/api/v1/equipment`) backed by Pydantic v2 schemas (`backend/schemas/`) and service modules (`backend/services/`).
 - Automated backend test suite (`tests/test_backend/`) using Pytest and FastAPI `TestClient` with isolated test DB fixtures.
 - Detailed backend setup and API reference in `docs/backend_api_guide.md`.
+- React + Vite + TypeScript + Tailwind CSS v4 frontend shell with collapsible sidebar, 10 application routes, Command Center KPIs, Recharts charts, static React Flow architecture prototype, Zustand UI state, React Hook Form + Sonner preview, and Vitest tests (`docs/frontend_guide.md`).
 
 ### Planned Features (Upcoming Milestones — Not Yet Implemented)
 - **Command Center:** Hospital KPIs, alerts, and resource overview.
@@ -167,13 +168,18 @@ source .venv/bin/activate
 
 # 4. Install current backend dependencies
 pip install -r requirements.txt
+
+# 5. Install frontend dependencies
+cd frontend
+npm install
+cd ..
 ```
 
 ---
 
-## 11. Backend Startup Instructions
+## 11. Backend & Frontend Startup Instructions
 
-From the repository root (with `.venv` activated):
+Start the backend from the repository root (with `.venv` activated):
 
 ```bash
 uvicorn backend.main:app --reload
@@ -184,7 +190,14 @@ Once running, verify:
 - Health endpoint: `http://127.0.0.1:8000/health`
 - Swagger UI docs: `http://127.0.0.1:8000/docs`
 
-Press `Ctrl + C` in the terminal to stop the server.
+In a second terminal, start the React + Vite frontend:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open `http://localhost:5173` (or `http://127.0.0.1:5173`) to view the initial HospitalAgent Operations Overview dashboard. Press `Ctrl + C` in each terminal to stop the servers.
 
 ---
 
@@ -195,6 +208,14 @@ Run the backend test suite using Pytest from the repository root:
 ```bash
 source .venv/bin/activate
 python -m pytest tests/test_backend -v
+```
+
+Run the frontend test suite and production build check from `frontend/`:
+
+```bash
+cd frontend
+npm test
+npm run build
 ```
 
 ---
@@ -225,10 +246,10 @@ python -m pytest tests/test_backend -v
 - [x] **Milestone 2:** Backend configuration (`backend/config.py`), `.env.example`, `requirements.txt`, `.gitignore`, Pytest setup, `README.md`, and GitHub branch workflow
 - [x] **Milestone 3:** Database setup (`backend/database/`), provisional SQLAlchemy models, and Alembic migrations (`alembic.ini`)
 - [x] **Milestone 4:** Core backend resource APIs (`/api/v1/...`), Pydantic v2 schemas, service layer, and idempotent synthetic seed data
-- [ ] **Milestone 5:** Frontend setup with React, Vite, and approved UI stack
-- [ ] **Milestone 6:** Shared UI layout, navigation, and Command Center
-- [ ] **Milestone 7:** Bed and Staff Management pages
-- [ ] **Milestone 8:** Inventory and Equipment pages
+- [x] **Milestone 5:** React + Vite + TypeScript + Tailwind CSS frontend setup, 10-route layout shell, Command Center charts/flow prototype, and Vitest suite (`docs/frontend_guide.md`)
+- [x] **Milestone 6:** Shared UI layout, navigation, and Command Center (completed alongside Milestone 5)
+- [x] **Milestone 7:** Bed and Staff Management pages (read-only views connected to `/api/v1/beds` and `/api/v1/staff`)
+- [x] **Milestone 8:** Inventory and Equipment pages (read-only views connected to `/api/v1/inventory` and `/api/v1/equipment`)
 - [ ] **Milestone 9:** Agent Activity Monitor using mock fixtures
 - [ ] **Milestone 10:** Integration with Member 1's agents and Member 2's ML tools
 - [ ] **Milestone 11:** WebSockets and real-time updates

@@ -1,0 +1,231 @@
+import { useState, type ComponentType } from "react";
+import {
+  Activity,
+  BedDouble,
+  Building2,
+  ClipboardCheck,
+  LayoutDashboard,
+  Package,
+  RefreshCw,
+  Stethoscope,
+  Users,
+} from "lucide-react";
+import { toast } from "sonner";
+import { ErrorState } from "@/components/common/ErrorState";
+import { KpiCard } from "@/components/common/KpiCard";
+import { LoadingState } from "@/components/common/LoadingState";
+import { PageHeader } from "@/components/common/PageHeader";
+import { StatusBadge } from "@/components/common/StatusBadge";
+import { ArchitectureFlowPrototype } from "@/components/dashboard/ArchitectureFlowPrototype";
+import { DashboardFilterPreviewForm } from "@/components/dashboard/DashboardFilterPreviewForm";
+import { ResourceOverviewChart } from "@/components/dashboard/ResourceOverviewChart";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useHospitalOverview } from "@/hooks/useHospitalOverview";
+import { API_BASE_URL } from "@/services/api";
+import type { HospitalOverview, OperationalTone } from "@/types/hospital";
+
+interface KpiDefinition {
+  id: string;
+  title: string;
+  value: string | number;
+  subtitle: string;
+  icon: ComponentType<{ className?: string }>;
+  tone: OperationalTone;
+}
+
+function formatMetric(value: number | undefined | null, suffix = ""): string {
+  if (value === undefined || value === null) {
+    return "Unavailable";
+  }
+  return `${value}${suffix}`;
+}
+
+function buildKpis(overview: HospitalOverview, warningThreshold: number): KpiDefinition[] {
+  const highOccupancy = overview.bed_occupancy_rate_pct >= warningThreshold;
+  return [
+    {
+      id: "departments",
+      title: "Total Departments",
+      value: formatMetric(overview.total_departments),
+      subtitle: `${formatMetric(overview.reserved_beds)} reserved · ${formatMetric(overview.maintenance_beds)} beds in maintenance`,
+      icon: Building2,
+      tone: "blue",
+    },
+    {
+      id: "beds",
+      title: "Bed Capacity",
+      value: `${formatMetric(overview.available_beds)} / ${formatMetric(overview.total_beds)}`,
+      subtitle: `${formatMetric(overview.occupied_beds)} occupied · ${formatMetric(overview.bed_occupancy_rate_pct, "%")} occupancy`,
+      icon: BedDouble,
+      tone: highOccupancy ? "amber" : "green",
+    },
+    {
+      id: "staff",
+      title: "Staff Availability",
+      value: `${formatMetric(overview.available_staff)} / ${formatMetric(overview.total_staff)}`,
+      subtitle: "Available now across active shifts",
+      icon: Users,
+      tone: overview.available_staff > 0 ? "green" : "amber",
+    },
+    {
+      id: "inventory",
+      title: "Medical Inventory",
+      value: formatMetric(overview.total_inventory_items),
+      subtitle: `${formatMetric(overview.low_stock_inventory_count)} item(s) at or below reorder threshold`,
+      icon: Package,
+      tone: overview.low_stock_inventory_count > 0 ? "amber" : "green",
+    },
+    {
+      id: "equipment",
+      title: "Equipment Availability",
+      value: `${formatMetric(overview.available_equipment)} / ${formatMetric(overview.total_equipment)}`,
+      subtitle: `${formatMetric(overview.maintenance_equipment)} in maintenance`,
+      icon: Stethoscope,
+      tone: overview.maintenance_equipment > 0 ? "blue" : "green",
+    },
+    {
+      id: "approvals",
+      title: "Pending Approvals",
+      value: formatMetric(overview.pending_approvals),
+      subtitle: "Critical actions require authorized human approval",
+      icon: ClipboardCheck,
+      tone: overview.pending_approvals > 0 ? "red" : "slate",
+    },
+  ];
+}
+
+export function OverviewDashboard() {
+  const { healthQuery, overviewQuery, isLoading, isFetching, error, refetchAll } =
+    useHospitalOverview();
+  const [warningThreshold, setWarningThreshold] = useState(80);
+  const [departmentFocus, setDepartmentFocus] = useState("ALL");
+
+  const handleRefresh = async () => {
+    await refetchAll();
+    toast.success("Dashboard telemetry refreshed", {
+      description: "Fetched latest overview metrics from FastAPI.",
+    });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div
+        role="note"
+        className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+      >
+        <span className="font-semibold">Synthetic Prototype Notice:</span> This dashboard
+        displays synthetic hospital operational data from PostgreSQL via provisional APIs. It is
+        not clinically validated and does not trigger autonomous hospital actions.
+      </div>
+
+      <PageHeader
+        title="HospitalAgent Command Center"
+        description={`Live hospital operational overview served by FastAPI (${API_BASE_URL}).`}
+        icon={LayoutDashboard}
+        badges={
+          <>
+            <StatusBadge status="prototype" label="Synthetic Prototype Data" />
+            {overviewQuery.data && (
+              <StatusBadge
+                status="coming_soon"
+                label={`Contract: ${overviewQuery.data.contract_status}`}
+              />
+            )}
+          </>
+        }
+        actions={
+          <>
+            {healthQuery.data ? (
+              <StatusBadge
+                status={healthQuery.data.status === "healthy" ? "healthy" : "warning"}
+                label={`Backend: ${healthQuery.data.status}`}
+                icon={<Activity className="h-3.5 w-3.5" aria-hidden="true" />}
+              />
+            ) : healthQuery.isError ? (
+              <StatusBadge status="offline" label="Backend: offline" />
+            ) : (
+              <StatusBadge status="coming_soon" label="Checking backend…" />
+            )}
+
+            <Button variant="outline" onClick={() => void handleRefresh()} disabled={isFetching}>
+              <RefreshCw
+                className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
+              Refresh
+            </Button>
+          </>
+        }
+      />
+
+      {isLoading && <LoadingState label="Loading hospital overview" count={6} />}
+
+      {!isLoading && error && (
+        <ErrorState
+          message={error.message}
+          hint={`Ensure FastAPI is running on ${API_BASE_URL} (uvicorn backend.main:app --reload).`}
+          onRetry={() => void refetchAll()}
+        />
+      )}
+
+      {!isLoading && !error && overviewQuery.data && (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {buildKpis(overviewQuery.data, warningThreshold).map((kpi) => (
+              <KpiCard
+                key={kpi.id}
+                title={kpi.title}
+                value={kpi.value}
+                subtitle={kpi.subtitle}
+                icon={kpi.icon}
+                tone={kpi.tone}
+              />
+            ))}
+          </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base font-semibold text-slate-900">
+                Operational Summary
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-3 text-sm text-slate-700 sm:grid-cols-3">
+              <div className="rounded-lg bg-slate-50 p-3">
+                <p className="text-xs font-medium text-slate-500">Occupancy & Threshold</p>
+                <p className="mt-1 font-semibold text-slate-900">
+                  {overviewQuery.data.bed_occupancy_rate_pct}% occupied (UI warning at{" "}
+                  {warningThreshold}% · Focus: {departmentFocus})
+                </p>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <p className="text-xs font-medium text-slate-500">Supply Alerts</p>
+                <p className="mt-1 font-semibold text-slate-900">
+                  {overviewQuery.data.low_stock_inventory_count} of{" "}
+                  {overviewQuery.data.total_inventory_items} items at/below threshold
+                </p>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3">
+                <p className="text-xs font-medium text-slate-500">Human-in-the-Loop</p>
+                <p className="mt-1 font-semibold text-slate-900">
+                  {overviewQuery.data.pending_approvals} proposal(s) awaiting review
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <ResourceOverviewChart overview={overviewQuery.data} />
+
+          <DashboardFilterPreviewForm
+            onApplyPreview={(values) => {
+              setDepartmentFocus(values.departmentFocus);
+              setWarningThreshold(values.occupancyWarningThreshold);
+            }}
+          />
+        </>
+      )}
+
+      <ArchitectureFlowPrototype />
+    </div>
+  );
+}

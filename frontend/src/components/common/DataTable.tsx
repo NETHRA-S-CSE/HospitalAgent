@@ -1,0 +1,74 @@
+import type { ReactNode } from "react";
+import { EmptyState } from "@/components/common/EmptyState";
+import { cn } from "@/lib/utils";
+
+export interface TableColumn<T> {
+  key: string;
+  header: string;
+  render: (row: T) => ReactNode;
+  className?: string;
+}
+
+interface DataTableProps<T> {
+  rows: T[];
+  columns: Array<TableColumn<T>>;
+  getRowKey: (row: T) => string | number;
+  getRowClassName?: (row: T) => string;
+  emptyTitle: string;
+  emptyDescription: string;
+  emptyAction?: ReactNode;
+  ariaLabel: string;
+}
+
+export function DataTable<T>({
+  rows,
+  columns,
+  getRowKey,
+  getRowClassName,
+  emptyTitle,
+  emptyDescription,
+  emptyAction,
+  ariaLabel,
+}: DataTableProps<T>) {
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title={emptyTitle}
+        description={emptyDescription}
+        action={emptyAction}
+      />
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-x-auto">
+        <table aria-label={ariaLabel} className="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+            <tr>
+              {columns.map((column) => (
+                <th key={column.key} scope="col" className={cn("px-4 py-3 whitespace-nowrap", column.className)}>
+                  {column.header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 bg-white text-slate-800">
+            {rows.map((row) => (
+              <tr
+                key={getRowKey(row)}
+                className={cn("transition-colors hover:bg-slate-50/80", getRowClassName?.(row))}
+              >
+                {columns.map((column) => (
+                  <td key={column.key} className={cn("px-4 py-3 whitespace-nowrap", column.className)}>
+                    {column.render(row)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -35,3 +35,16 @@ def test_health_returns_expected_json() -> None:
         "status": "healthy",
         "application": "HospitalAgent API",
     }
+
+
+def test_cors_allows_local_vite_origin() -> None:
+    """Verify FastAPI allows requests from the local Vite dev server origin."""
+    response = client.options(
+        "/api/v1/overview",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
