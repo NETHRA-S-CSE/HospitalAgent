@@ -30,10 +30,14 @@ Hospitals frequently face simultaneous bottlenecks across bed capacity, staff wo
 
 ## 4. Features
 
-### Currently Implemented (Milestones 1–2)
+### Currently Implemented (Milestones 1–4)
 - FastAPI backend entry point (`backend/main.py`) with `GET /`, `GET /health`, and automatic Swagger UI (`/docs`).
 - Centralized environment-based backend configuration (`backend/config.py` and `.env.example`).
-- Automated backend test suite (`tests/test_backend/`) using Pytest and FastAPI `TestClient`.
+- Provisional PostgreSQL SQLAlchemy models and Alembic migrations (`backend/database/`, `alembic.ini`).
+- Idempotent synthetic operational seed data (`python -m backend.database.seed`).
+- Provisional REST resource APIs (`/api/v1/overview`, `/api/v1/beds`, `/api/v1/staff`, `/api/v1/inventory`, `/api/v1/equipment`) backed by Pydantic v2 schemas (`backend/schemas/`) and service modules (`backend/services/`).
+- Automated backend test suite (`tests/test_backend/`) using Pytest and FastAPI `TestClient` with isolated test DB fixtures.
+- Detailed backend setup and API reference in `docs/backend_api_guide.md`.
 
 ### Planned Features (Upcoming Milestones — Not Yet Implemented)
 - **Command Center:** Hospital KPIs, alerts, and resource overview.
@@ -220,7 +224,7 @@ python -m pytest tests/test_backend -v
 - [x] **Milestone 1:** Initial backend setup (`backend/main.py`) and health-check verification
 - [x] **Milestone 2:** Backend configuration (`backend/config.py`), `.env.example`, `requirements.txt`, `.gitignore`, Pytest setup, `README.md`, and GitHub branch workflow
 - [x] **Milestone 3:** Database setup (`backend/database/`), provisional SQLAlchemy models, and Alembic migrations (`alembic.ini`)
-- [ ] **Milestone 4:** Core backend resource APIs and synthetic seed data
+- [x] **Milestone 4:** Core backend resource APIs (`/api/v1/...`), Pydantic v2 schemas, service layer, and idempotent synthetic seed data
 - [ ] **Milestone 5:** Frontend setup with React, Vite, and approved UI stack
 - [ ] **Milestone 6:** Shared UI layout, navigation, and Command Center
 - [ ] **Milestone 7:** Bed and Staff Management pages
