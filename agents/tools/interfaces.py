@@ -1,0 +1,74 @@
+﻿"""Internal provider interfaces for HospitalAgent.
+
+These interfaces are provisional and do not define
+the final shared integration contracts.
+"""
+
+from typing import Protocol
+
+from agents.core.enums import DataSource
+
+from agents.core.forecast_models import (
+    BedForecastRequest,
+)
+
+
+class ResourceProvider(Protocol):
+    """Read-only operational resource provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def list_beds(
+        self,
+        department_code: str,
+    ) -> list[dict]:
+        ...
+
+
+class ForecastProvider(Protocol):
+    """Read-only demand forecasting provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def predict_bed_demand(
+        self,
+        request: BedForecastRequest,
+    ) -> dict:
+        ...
+
+from agents.core.planning_models import (
+    OptimizationRequest,
+    SimulationRequest,
+)
+
+
+class OptimizationProvider(Protocol):
+    """Read-only optimization provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def optimize_beds(
+        self,
+        request: OptimizationRequest,
+    ) -> dict:
+        ...
+
+
+class SimulationProvider(Protocol):
+    """Read-only hypothetical simulation provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def simulate_bed_plan(
+        self,
+        request: SimulationRequest,
+    ) -> dict:
+        ...
