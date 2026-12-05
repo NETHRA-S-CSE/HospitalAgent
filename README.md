@@ -252,8 +252,8 @@ npm run build
 - [x] **Milestone 8:** Inventory and Equipment pages (read-only views connected to `/api/v1/inventory` and `/api/v1/equipment`)
 - [x] **Milestone 9:** Agent Activity Monitor using clearly labelled mock fixtures (`/agents`)
 - [ ] **Milestone 10:** Integration with Member 1's agents and Member 2's ML tools
-- [ ] **Milestone 11:** WebSockets and real-time updates
-- [ ] **Milestone 12:** Approval Center, authorization, state revalidation, and audit logging
+- [x] **Milestone 11:** WebSockets and real-time updates (`/ws/operations` provisional live overview snapshots)
+- [x] **Milestone 12:** Provisional Approval Center UI/APIs (`/approvals`), current-state constraint revalidation, and immutable audit logging (pending final Supabase Auth role enforcement)
 - [ ] **Milestone 13:** Integration, security, and end-to-end testing
 - [ ] **Milestone 14:** Deployment using approved free-tier services
 

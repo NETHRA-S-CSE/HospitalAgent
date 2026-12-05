@@ -1,0 +1,501 @@
+import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import {
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  FileCheck2,
+  RefreshCw,
+  ShieldAlert,
+  XCircle,
+} from "lucide-react";
+import { toast } from "sonner";
+import { DataTable, type TableColumn } from "@/components/common/DataTable";
+import { EmptyState } from "@/components/common/EmptyState";
+import { ErrorState } from "@/components/common/ErrorState";
+import { KpiCard } from "@/components/common/KpiCard";
+import { LoadingState } from "@/components/common/LoadingState";
+import { NoticeBanner } from "@/components/common/NoticeBanner";
+import { PageHeader } from "@/components/common/PageHeader";
+import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
+import { StatusBadge, type OperationalStatus } from "@/components/common/StatusBadge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useApprovalDecision, useApprovals, useAuditLogs } from "@/hooks/useApprovals";
+import { formatLabel } from "@/lib/resourceUtils";
+import { API_BASE_URL } from "@/services/api";
+import type {
+  ApprovalActionRecord,
+  ApprovalDecisionPayload,
+  AuditLogRecord,
+} from "@/types/hospital";
+
+const APPROVAL_STATUS_OPTIONS = [
+  { value: "pending", label: "Pending Review" },
+  { value: "approved", label: "Approved" },
+  { value: "rejected", label: "Rejected" },
+];
+
+function mapApprovalBadge(status: string): OperationalStatus {
+  switch (status.toLowerCase()) {
+    case "approved":
+      return "healthy";
+    case "pending":
+      return "warning";
+    case "rejected":
+      return "critical";
+    default:
+      return "coming_soon";
+  }
+}
+
+export function ApprovalCenterPage() {
+  const approvalsQuery = useApprovals();
+  const auditLogsQuery = useAuditLogs();
+  const decisionMutation = useApprovalDecision();
+
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const approvals = approvalsQuery.data ?? [];
+  const auditLogs = auditLogsQuery.data ?? [];
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ApprovalDecisionPayload>({
+    defaultValues: {
+      decision: "approve",
+      reviewed_by: "Ops Manager (Prototype)",
+      review_note: "",
+    },
+  });
+
+  const metrics = useMemo(() => {
+    const pending = approvals.filter((item) => item.status === "pending").length;
+    const approved = approvals.filter((item) => item.status === "approved").length;
+    const rejected = approvals.filter((item) => item.status === "rejected").length;
+    return { pending, approved, rejected, auditCount: auditLogs.length };
+  }, [approvals, auditLogs]);
+
+  const filteredApprovals = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return approvals.filter((item) => {
+      const matchesSearch =
+        !query ||
+        item.plan_reference.toLowerCase().includes(query) ||
+        item.summary.toLowerCase().includes(query) ||
+        item.requested_by_agent.toLowerCase().includes(query);
+      const matchesStatus = statusFilter === "ALL" || item.status === statusFilter;
+      return matchesSearch && matchesStatus;
+    });
+  }, [approvals, search, statusFilter]);
+
+  const activeApproval: ApprovalActionRecord | null = useMemo(() => {
+    if (filteredApprovals.length === 0) return null;
+    if (selectedId !== null) {
+      const match = filteredApprovals.find((item) => item.id === selectedId);
+      if (match) return match;
+    }
+    return filteredApprovals[0];
+  }, [filteredApprovals, selectedId]);
+
+  const handleRefresh = async () => {
+    await Promise.all([approvalsQuery.refetch(), auditLogsQuery.refetch()]);
+  };
+
+  const onSubmitDecision = async (values: ApprovalDecisionPayload) => {
+    if (!activeApproval) return;
+    try {
+      const result = await decisionMutation.mutateAsync({
+        approvalId: activeApproval.id,
+        payload: values,
+      });
+      reset({
+        decision: "approve",
+        reviewed_by: values.reviewed_by,
+        review_note: "",
+      });
+      toast.success(
+        result.executed
+          ? `Approved and executed ${result.approval.plan_reference}`
+          : `Recorded decision for ${result.approval.plan_reference}`,
+        {
+          description: `Audit entry #${result.audit_log.id} (${result.audit_log.action_type}) persisted.`,
+        }
+      );
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to submit decision";
+      toast.error("Approval decision blocked", { description: message });
+    }
+  };
+
+  const approvalColumns: Array<TableColumn<ApprovalActionRecord>> = [
+    {
+      key: "plan_reference",
+      header: "Plan Ref",
+      render: (item) => (
+        <div className="space-y-0.5">
+          <span className="block font-mono text-xs font-semibold text-slate-900">
+            {item.plan_reference}
+          </span>
+          <span className="block text-[11px] text-slate-500">
+            {formatLabel(item.action_type)}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: "requested_by_agent",
+      header: "Agent",
+      render: (item) => (
+        <span className="font-medium text-slate-800">{formatLabel(item.requested_by_agent)}</span>
+      ),
+    },
+    {
+      key: "summary",
+      header: "Proposed Action",
+      className: "min-w-[16rem] max-w-md whitespace-normal leading-relaxed",
+      render: (item) => <span className="text-slate-700">{item.summary}</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (item) => (
+        <StatusBadge status={mapApprovalBadge(item.status)} label={formatLabel(item.status)} />
+      ),
+    },
+    {
+      key: "select",
+      header: "Review",
+      className: "text-right",
+      headerClassName: "text-right",
+      render: (item) => {
+        const isSelected = activeApproval?.id === item.id;
+        return (
+          <Button
+            size="sm"
+            variant={isSelected ? "default" : "outline"}
+            onClick={() => setSelectedId(item.id)}
+          >
+            {isSelected ? "Selected" : "Review"}
+          </Button>
+        );
+      },
+    },
+  ];
+
+  const auditColumns: Array<TableColumn<AuditLogRecord>> = [
+    {
+      key: "actor",
+      header: "Actor",
+      render: (log) => <span className="font-medium text-slate-900">{log.actor}</span>,
+    },
+    {
+      key: "action_type",
+      header: "Action",
+      render: (log) => (
+        <StatusBadge
+          status={
+            log.action_type.includes("approved")
+              ? "healthy"
+              : log.action_type.includes("failed") || log.action_type.includes("rejected")
+                ? "critical"
+                : "prototype"
+          }
+          label={formatLabel(log.action_type)}
+        />
+      ),
+    },
+    {
+      key: "entity",
+      header: "Entity",
+      render: (log) => (
+        <span className="font-mono text-xs text-slate-700">
+          {log.entity_type}:{log.entity_id}
+        </span>
+      ),
+    },
+    {
+      key: "details",
+      header: "Audit Details",
+      className: "min-w-[15rem] max-w-md whitespace-normal",
+      render: (log) => {
+        const entries = Object.entries(log.details ?? {});
+        if (entries.length === 0) {
+          return <span className="text-xs text-slate-400">No extra details</span>;
+        }
+        return (
+          <div className="flex flex-wrap gap-1.5">
+            {entries.map(([key, value]) => (
+              <span
+                key={key}
+                className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] break-all text-slate-700"
+              >
+                <span className="font-semibold text-slate-900">{key}:</span>&nbsp;
+                {String(value)}
+              </span>
+            ))}
+          </div>
+        );
+      },
+    },
+    {
+      key: "created_at",
+      header: "Recorded At",
+      render: (log) => (
+        <span className="text-xs tabular-nums text-slate-500">
+          {new Date(log.created_at).toLocaleString()}
+        </span>
+      ),
+    },
+  ];
+
+  const isLoading = approvalsQuery.isLoading || auditLogsQuery.isLoading;
+  const error = approvalsQuery.error ?? auditLogsQuery.error;
+
+  return (
+    <div className="space-y-6">
+      <NoticeBanner lead="Provisional Approval & Audit Workflow:">
+        Approving a proposal revalidates live PostgreSQL state before execution and writes an
+        immutable audit log. Supabase Auth role enforcement will be layered in before production.
+      </NoticeBanner>
+
+      <PageHeader
+        title="Approval Center"
+        description={`Human-in-the-loop review queue, live constraint revalidation, and audit log (${API_BASE_URL}).`}
+        icon={ClipboardCheck}
+        badges={
+          <>
+            <StatusBadge status="prototype" label="Provisional Workflow" />
+            <StatusBadge status="warning" label="Human Decision Required" />
+          </>
+        }
+        actions={
+          <Button
+            variant="outline"
+            onClick={() => void handleRefresh()}
+            disabled={approvalsQuery.isFetching || auditLogsQuery.isFetching}
+          >
+            <RefreshCw
+              className={`h-4 w-4 ${
+                approvalsQuery.isFetching || auditLogsQuery.isFetching ? "animate-spin" : ""
+              }`}
+              aria-hidden="true"
+            />
+            Refresh
+          </Button>
+        }
+      />
+
+      {isLoading && <LoadingState label="Loading approval queue" count={4} />}
+
+      {!isLoading && error && (
+        <ErrorState
+          message={error.message}
+          hint={`Ensure FastAPI is running on ${API_BASE_URL}.`}
+          onRetry={() => void handleRefresh()}
+        />
+      )}
+
+      {!isLoading && !error && (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <KpiCard
+              title="Pending Review"
+              value={metrics.pending}
+              subtitle="Awaiting authorized human decision"
+              icon={Clock}
+              tone={metrics.pending > 0 ? "amber" : "green"}
+            />
+            <KpiCard
+              title="Approved Proposals"
+              value={metrics.approved}
+              subtitle="Revalidated & persisted"
+              icon={CheckCircle2}
+              tone="green"
+            />
+            <KpiCard
+              title="Rejected Proposals"
+              value={metrics.rejected}
+              subtitle="Declined without mutation"
+              icon={XCircle}
+              tone="red"
+            />
+            <KpiCard
+              title="Audit Log Entries"
+              value={metrics.auditCount}
+              subtitle="Immutable PostgreSQL trail"
+              icon={FileCheck2}
+              tone="blue"
+            />
+          </div>
+
+          <ResourceFilterBar
+            searchLabel="Search Plan Reference, Agent, or Summary"
+            searchValue={search}
+            onSearchChange={setSearch}
+            searchPlaceholder="e.g. PLAN-SYNTH-001 or bed_agent"
+            filters={[
+              {
+                id: "status",
+                label: "Approval Status",
+                value: statusFilter,
+                onChange: setStatusFilter,
+                options: APPROVAL_STATUS_OPTIONS,
+                allLabel: "All Statuses",
+              },
+            ]}
+            totalCount={approvals.length}
+            filteredCount={filteredApprovals.length}
+            onReset={() => {
+              setSearch("");
+              setStatusFilter("ALL");
+            }}
+          />
+
+          <DataTable
+            ariaLabel="Approval proposals table"
+            rows={filteredApprovals}
+            columns={approvalColumns}
+            getRowKey={(item) => item.id}
+            emptyTitle="No approval proposals found"
+            emptyDescription="No proposals match your filter, or no proposals have been seeded yet."
+          />
+
+          <Card data-testid="approval-review-panel">
+            <CardHeader>
+              <CardTitle className="text-base font-semibold text-slate-900">
+                Proposal Review & Revalidation Panel
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {!activeApproval ? (
+                <EmptyState
+                  title="Select a proposal to review"
+                  description="Choose any row in the approvals table above to inspect its payload and record a human decision."
+                />
+              ) : (
+                <div className="space-y-5">
+                  <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 lg:grid-cols-2">
+                    <div className="min-w-0 space-y-1.5 text-sm">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-slate-900">
+                          {activeApproval.plan_reference}
+                        </span>
+                        <StatusBadge
+                          status={mapApprovalBadge(activeApproval.status)}
+                          label={formatLabel(activeApproval.status)}
+                        />
+                      </div>
+                      <p className="font-semibold text-slate-900">{activeApproval.summary}</p>
+                      {activeApproval.reasoning && (
+                        <p className="text-xs leading-relaxed text-slate-600">
+                          {activeApproval.reasoning}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 space-y-1 text-xs">
+                      <p className="font-semibold text-slate-700 uppercase">Proposed Payload</p>
+                      <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-slate-800">
+                        {JSON.stringify(activeApproval.proposed_payload, null, 2)}
+                      </pre>
+                    </div>
+                  </div>
+
+                  {activeApproval.status === "pending" ? (
+                    <form onSubmit={handleSubmit(onSubmitDecision)} className="space-y-4">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="space-y-1.5 text-xs font-medium text-slate-600">
+                          <span>Reviewer (Name / Role)</span>
+                          <input
+                            type="text"
+                            {...register("reviewed_by", {
+                              required: "Reviewer name is required",
+                              minLength: { value: 2, message: "Minimum 2 characters" },
+                            })}
+                            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                          />
+                          {errors.reviewed_by && (
+                            <span className="block text-xs text-rose-600">
+                              {errors.reviewed_by.message}
+                            </span>
+                          )}
+                        </label>
+
+                        <label className="space-y-1.5 text-xs font-medium text-slate-600">
+                          <span>Decision</span>
+                          <select
+                            aria-label="Decision"
+                            {...register("decision")}
+                            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                          >
+                            <option value="approve">Approve & Revalidate</option>
+                            <option value="reject">Reject Proposal</option>
+                          </select>
+                        </label>
+                      </div>
+
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+                        <label className="flex-1 space-y-1.5 text-xs font-medium text-slate-600">
+                          <span>Review Note (Required for Audit Log)</span>
+                          <input
+                            type="text"
+                            placeholder="Document clinical/operational reason for approval or rejection"
+                            {...register("review_note", {
+                              required: "Review note is required",
+                              minLength: { value: 3, message: "Minimum 3 characters" },
+                            })}
+                            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                          />
+                          {errors.review_note && (
+                            <span className="block text-xs text-rose-600">
+                              {errors.review_note.message}
+                            </span>
+                          )}
+                        </label>
+
+                        <Button
+                          type="submit"
+                          disabled={decisionMutation.isPending}
+                          className="h-10 w-full shrink-0 sm:w-auto"
+                        >
+                          <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                          {decisionMutation.isPending ? "Submitting…" : "Submit Decision"}
+                        </Button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                      Reviewed by <strong>{activeApproval.reviewed_by ?? "Unknown"}</strong>:{" "}
+                      {activeApproval.review_note ?? "No note recorded."}
+                    </div>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <section aria-label="Audit Log History" className="space-y-3">
+            <h2 className="text-base font-semibold text-slate-900">
+              Immutable Audit Log Trail
+            </h2>
+            <DataTable
+              ariaLabel="Audit logs table"
+              rows={auditLogs}
+              columns={auditColumns}
+              getRowKey={(log) => log.id}
+              emptyTitle="No audit log entries yet"
+              emptyDescription="Approval and rejection decisions will be recorded here automatically."
+            />
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
+

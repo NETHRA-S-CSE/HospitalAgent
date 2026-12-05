@@ -59,6 +59,10 @@ uvicorn backend.main:app --reload
 | `GET` | `/api/v1/inventory/{item_id}` | Inventory item details (`404` if missing) | — |
 | `GET` | `/api/v1/equipment` | List hospital equipment | `department_code`, `status` |
 | `GET` | `/api/v1/equipment/{equipment_id}` | Equipment details (`404` if missing) | — |
+| `GET` | `/api/v1/approvals` | List approval actions | `status` (`pending`, `approved`, `rejected`) |
+| `POST` | `/api/v1/approvals/{approval_id}/decision` | Approve/reject with live constraint revalidation & audit log | — |
+| `GET` | `/api/v1/audit-logs` | List immutable audit log entries | `limit` |
+| `WS` | `/ws/operations` | Provisional real-time overview snapshots (`overview_snapshot`, `ping`/`pong`, `refresh`) | — |
 
 ## 7. Run Backend Tests
 

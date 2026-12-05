@@ -52,7 +52,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Emergency Response Center",
     shortTitle: "Emergency",
     description: "Surge readiness plans and coordinated emergency resource allocation proposals.",
-    milestoneHint: "Planned — Future Milestone",
+    milestoneHint: "Active — Mock Fixtures",
     icon: Siren,
   },
   {
@@ -76,7 +76,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Agent Activity Monitor",
     shortTitle: "Agents",
     description:
-      "Visibility into LangGraph orchestration and six specialized Groq-powered agents.",
+      "Conceptual visibility into planned LangGraph orchestration and six specialized agents (mock fixtures).",
     milestoneHint: "Active — Mock Fixtures",
     icon: Bot,
   },
@@ -85,7 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Digital Twin",
     shortTitle: "Digital Twin",
     description: "What-if hospital scenario inputs and SimPy discrete-event simulation results.",
-    milestoneHint: "Planned — Milestone 10",
+    milestoneHint: "Active — Mock Fixtures",
     icon: Cpu,
   },
   {
@@ -94,7 +94,7 @@ export const NAV_ITEMS: NavItem[] = [
     shortTitle: "Approvals",
     description:
       "Authorized human review, rejection, approval, and audit persistence for critical actions.",
-    milestoneHint: "Planned — Milestone 12",
+    milestoneHint: "Active — Provisional",
     icon: ClipboardCheck,
   },
   {
@@ -102,7 +102,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Performance Analytics",
     shortTitle: "Analytics",
     description: "Forecasting accuracy, OR-Tools optimization gains, and baseline comparisons.",
-    milestoneHint: "Planned — Future Milestone",
+    milestoneHint: "Active — Mock Fixtures",
     icon: BarChart3,
   },
 ];

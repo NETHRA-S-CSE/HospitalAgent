@@ -79,3 +79,52 @@ export interface EquipmentRecord {
 }
 
 export type OperationalTone = "blue" | "green" | "amber" | "red" | "slate";
+
+export type WebSocketStatus = "connecting" | "connected" | "reconnecting" | "offline";
+
+export interface OperationsWsEvent {
+  event: "overview_snapshot" | "pong" | "ack";
+  contract_status: string;
+  timestamp: string;
+  data?: HospitalOverview;
+  received?: string;
+}
+
+export interface ApprovalActionRecord {
+  id: number;
+  plan_reference: string;
+  requested_by_agent: string;
+  action_type: string;
+  summary: string;
+  reasoning: string | null;
+  proposed_payload: Record<string, unknown>;
+  status: string;
+  reviewed_by: string | null;
+  review_note: string | null;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export interface AuditLogRecord {
+  id: number;
+  actor: string;
+  action_type: string;
+  entity_type: string;
+  entity_id: string;
+  details: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface ApprovalDecisionPayload {
+  decision: "approve" | "reject";
+  reviewed_by: string;
+  review_note: string;
+}
+
+export interface ApprovalDecisionResponse {
+  approval: ApprovalActionRecord;
+  audit_log: AuditLogRecord;
+  revalidation_passed: boolean;
+  executed: boolean;
+  contract_status: string;
+}

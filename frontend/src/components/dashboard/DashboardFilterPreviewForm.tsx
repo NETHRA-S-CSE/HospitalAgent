@@ -53,11 +53,11 @@ export function DashboardFilterPreviewForm({
           onSubmit={handleSubmit(onSubmit)}
           className="grid gap-4 sm:grid-cols-3 sm:items-end"
         >
-          <label className="space-y-1 text-xs font-medium text-slate-700">
+          <label className="space-y-1.5 text-xs font-medium text-slate-600">
             <span>Department Focus</span>
             <select
               {...register("departmentFocus")}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
             >
               <option value="ALL">All Departments</option>
               <option value="ER">Emergency (ER)</option>
@@ -68,7 +68,7 @@ export function DashboardFilterPreviewForm({
             </select>
           </label>
 
-          <label className="space-y-1 text-xs font-medium text-slate-700">
+          <label className="space-y-1.5 text-xs font-medium text-slate-600">
             <span>Occupancy Warning Threshold (%)</span>
             <input
               type="number"
@@ -77,7 +77,7 @@ export function DashboardFilterPreviewForm({
                 min: { value: 10, message: "Minimum threshold is 10%" },
                 max: { value: 100, message: "Maximum threshold is 100%" },
               })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
             />
             {errors.occupancyWarningThreshold && (
               <span className="block text-xs text-rose-600">
@@ -86,7 +86,7 @@ export function DashboardFilterPreviewForm({
             )}
           </label>
 
-          <Button type="submit" variant="outline">
+          <Button type="submit" variant="outline" className="h-10">
             Apply UI Preview
           </Button>
         </form>

@@ -60,6 +60,8 @@ describe("Agent Activity Monitor Page (Milestone 6)", () => {
     expect(
       screen.getByText(/Conceptual demonstration only — not a live execution graph/i)
     ).toBeInTheDocument();
+    expect(screen.getAllByText("Simulated Running").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Demo Active").length).toBeGreaterThanOrEqual(1);
 
     // Default trace detail rendered, then switch to TRC-DEMO-102
     const detailPanel = screen.getByTestId("trace-detail-panel");

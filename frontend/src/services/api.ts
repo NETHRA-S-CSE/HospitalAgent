@@ -1,6 +1,10 @@
 /** Typed REST API client for the HospitalAgent FastAPI backend. */
 
 import type {
+  ApprovalActionRecord,
+  ApprovalDecisionPayload,
+  ApprovalDecisionResponse,
+  AuditLogRecord,
   BedRecord,
   EquipmentRecord,
   HealthResponse,
@@ -72,4 +76,39 @@ export function fetchEquipment(filters?: {
   status?: string;
 }): Promise<EquipmentRecord[]> {
   return fetchJson<EquipmentRecord[]>(`/api/v1/equipment${buildQuery(filters)}`);
+}
+
+export function fetchApprovals(status?: string): Promise<ApprovalActionRecord[]> {
+  return fetchJson<ApprovalActionRecord[]>(`/api/v1/approvals${buildQuery({ status })}`);
+}
+
+export function fetchAuditLogs(limit = 50): Promise<AuditLogRecord[]> {
+  return fetchJson<AuditLogRecord[]>(`/api/v1/audit-logs?limit=${limit}`);
+}
+
+export async function submitApprovalDecision(
+  approvalId: number,
+  payload: ApprovalDecisionPayload
+): Promise<ApprovalDecisionResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/approvals/${approvalId}/decision`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    let detail = `Approval request failed (${response.status})`;
+    try {
+      const errBody = (await response.json()) as { detail?: string };
+      if (errBody.detail) {
+        detail = errBody.detail;
+      }
+    } catch {
+      // Keep default message
+    }
+    throw new Error(detail);
+  }
+  return (await response.json()) as ApprovalDecisionResponse;
 }

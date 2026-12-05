@@ -34,7 +34,8 @@ function NavGroup({
       )}
       {items.map((item) => {
         const Icon = item.icon;
-        const isLive = item.milestoneHint.startsWith("Active");
+        const isMockFixture = item.milestoneHint.includes("Mock");
+        const isLiveApi = item.milestoneHint.startsWith("Active") && !isMockFixture;
         return (
           <NavLink
             key={item.path}
@@ -45,7 +46,7 @@ function NavGroup({
             title={collapsed ? item.title : undefined}
             className={({ isActive }) =>
               cn(
-                "group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                "group flex items-center justify-between gap-2 rounded-xl px-2.5 py-2.5 text-sm font-medium transition-all",
                 collapsed && "justify-center px-2",
                 isActive
                   ? "bg-blue-600 text-white shadow-sm ring-1 ring-blue-400/40"
@@ -53,16 +54,20 @@ function NavGroup({
               )
             }
           >
-            <span className="flex min-w-0 items-center gap-3">
+            <span className="flex min-w-0 items-center gap-2.5">
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {!collapsed && <span className="truncate">{item.title}</span>}
+              {!collapsed && <span className="leading-snug">{item.title}</span>}
             </span>
             {!collapsed && (
               <span
                 aria-hidden="true"
                 className={cn(
                   "h-1.5 w-1.5 shrink-0 rounded-full",
-                  isLive ? "bg-emerald-400" : "bg-slate-500/70"
+                  isLiveApi
+                    ? "bg-emerald-400"
+                    : isMockFixture
+                      ? "bg-amber-400/90"
+                      : "bg-slate-500/70"
                 )}
               />
             )}
@@ -114,7 +119,7 @@ export function AppSidebar() {
         aria-label="Desktop sidebar"
         className={cn(
           "hidden shrink-0 flex-col border-r border-slate-800 bg-[#0f1f44] text-slate-100 transition-all duration-200 lg:flex",
-          isSidebarCollapsed ? "w-18" : "w-68"
+          isSidebarCollapsed ? "w-18" : "w-72"
         )}
       >
         <div

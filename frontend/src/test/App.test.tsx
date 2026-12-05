@@ -81,7 +81,22 @@ const SAMPLE_EQUIPMENT = [
   },
 ];
 
-const PLACEHOLDER_PATHS = new Set(["/emergency", "/digital-twin", "/approvals", "/analytics"]);
+const MOCK_APPROVALS = [
+  {
+    id: 1,
+    plan_reference: "PLAN-SYNTH-001",
+    requested_by_agent: "bed_agent",
+    action_type: "bed_reallocation_proposal",
+    summary: "Reserve MED-202",
+    reasoning: null,
+    proposed_payload: { bed_number: "MED-202", target_status: "reserved" },
+    status: "pending",
+    reviewed_by: null,
+    review_note: null,
+    created_at: "2026-12-04T10:00:00Z",
+    reviewed_at: null,
+  },
+];
 
 function mockApiSuccess() {
   return vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
@@ -108,6 +123,12 @@ function mockApiSuccess() {
     }
     if (url.endsWith("/api/v1/equipment")) {
       return Promise.resolve(new Response(JSON.stringify(SAMPLE_EQUIPMENT), { status: 200 }));
+    }
+    if (url.endsWith("/api/v1/approvals")) {
+      return Promise.resolve(new Response(JSON.stringify(MOCK_APPROVALS), { status: 200 }));
+    }
+    if (url.includes("/api/v1/audit-logs")) {
+      return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
     }
     return Promise.reject(new Error(`Unexpected URL: ${url}`));
   });
@@ -159,6 +180,8 @@ describe("HospitalAgent Milestone 5 Frontend", () => {
 
     expect(screen.getByRole("heading", { name: "HospitalAgent Command Center" })).toBeInTheDocument();
     expect(screen.getByText("API: healthy")).toBeInTheDocument();
+    expect(screen.getByText("WS: connecting")).toBeInTheDocument();
+    expect(screen.getByText("Agents: simulated")).toBeInTheDocument();
     expect(screen.getByText("7 / 12")).toBeInTheDocument();
     expect(screen.getByText("5 / 10")).toBeInTheDocument();
     expect(screen.getByText(/3 item\(s\) at or below reorder threshold/i)).toBeInTheDocument();
@@ -207,14 +230,13 @@ describe("HospitalAgent Milestone 5 Frontend", () => {
     expect(useUiStore.getState().isSidebarCollapsed).toBe(false);
   });
 
-  it.each(NAV_ITEMS.filter((item) => PLACEHOLDER_PATHS.has(item.path)))(
-    "renders placeholder route $path ($title) and highlights active link",
+  it.each(NAV_ITEMS.filter((item) => item.path !== "/"))(
+    "renders route $path ($title) and highlights active link",
     async (item) => {
       mockApiSuccess();
       renderWithRouter([item.path]);
 
       expect(screen.getByRole("heading", { name: item.title })).toBeInTheDocument();
-      expect(screen.getByText("Coming Soon")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: item.title })).toHaveAttribute(
         "aria-current",
         "page"

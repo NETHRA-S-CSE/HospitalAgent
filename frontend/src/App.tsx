@@ -2,14 +2,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { NAV_ITEMS } from "@/components/layout/navigation";
 import { AgentActivityMonitorPage } from "@/pages/AgentActivityMonitorPage";
+import { ApprovalCenterPage } from "@/pages/ApprovalCenterPage";
 import { BedManagementPage } from "@/pages/BedManagementPage";
 import { CommandCenterPage } from "@/pages/CommandCenterPage";
+import { DigitalTwinPage } from "@/pages/DigitalTwinPage";
+import { EmergencyResponsePage } from "@/pages/EmergencyResponsePage";
 import { EquipmentPage } from "@/pages/EquipmentPage";
 import { InventoryPage } from "@/pages/InventoryPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { PerformanceAnalyticsPage } from "@/pages/PerformanceAnalyticsPage";
 import { StaffManagementPage } from "@/pages/StaffManagementPage";
 
 export function createAppQueryClient() {
@@ -26,15 +28,6 @@ export function createAppQueryClient() {
 
 const defaultQueryClient = createAppQueryClient();
 
-const IMPLEMENTED_PATHS = new Set([
-  "/",
-  "/beds",
-  "/staff",
-  "/inventory",
-  "/equipment",
-  "/agents",
-]);
-
 export function AppRoutes() {
   return (
     <Routes>
@@ -42,16 +35,13 @@ export function AppRoutes() {
         <Route path="/" element={<CommandCenterPage />} />
         <Route path="/beds" element={<BedManagementPage />} />
         <Route path="/staff" element={<StaffManagementPage />} />
+        <Route path="/emergency" element={<EmergencyResponsePage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/equipment" element={<EquipmentPage />} />
         <Route path="/agents" element={<AgentActivityMonitorPage />} />
-        {NAV_ITEMS.filter((item) => !IMPLEMENTED_PATHS.has(item.path)).map((item) => (
-          <Route
-            key={item.path}
-            path={item.path}
-            element={<PlaceholderPage item={item} />}
-          />
-        ))}
+        <Route path="/digital-twin" element={<DigitalTwinPage />} />
+        <Route path="/approvals" element={<ApprovalCenterPage />} />
+        <Route path="/analytics" element={<PerformanceAnalyticsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

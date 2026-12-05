@@ -5,11 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
 from backend.routes import (
+    approvals_router,
     beds_router,
     equipment_router,
     inventory_router,
     overview_router,
     staff_router,
+    ws_router,
 )
 
 app = FastAPI(
@@ -31,6 +33,8 @@ app.include_router(beds_router)
 app.include_router(staff_router)
 app.include_router(inventory_router)
 app.include_router(equipment_router)
+app.include_router(approvals_router)
+app.include_router(ws_router)
 
 
 @app.get("/")

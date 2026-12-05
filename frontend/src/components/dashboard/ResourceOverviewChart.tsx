@@ -80,7 +80,7 @@ export function ResourceOverviewChart({ overview }: ResourceOverviewChartProps) 
         </CardHeader>
         <CardContent>
           <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height={240} minWidth={260}>
+            <ResponsiveContainer width="100%" height={240} minWidth={0}>
               <PieChart>
                 <Pie
                   data={bedDistributionData}
@@ -118,15 +118,15 @@ export function ResourceOverviewChart({ overview }: ResourceOverviewChartProps) 
         </CardHeader>
         <CardContent>
           <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height={240} minWidth={260}>
-              <BarChart data={resourceAvailabilityData} barGap={6}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+            <ResponsiveContainer width="100%" height={240} minWidth={0}>
+              <BarChart data={resourceAvailabilityData} barGap={8}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
                 <XAxis dataKey="resource" tick={{ fontSize: 12, fill: "#475569" }} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#64748b" }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: "12px" }} />
-                <Bar dataKey="Available" fill="#10b981" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="Unavailable" fill="#1e3a8a" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="Available" fill="#10b981" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="Unavailable" fill="#2563eb" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

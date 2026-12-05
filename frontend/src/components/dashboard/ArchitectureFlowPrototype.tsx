@@ -139,8 +139,8 @@ export function ArchitectureFlowPrototype() {
             HospitalAgent Architecture Workflow (Static Prototype)
           </CardTitle>
           <p className="text-xs text-slate-500">
-            Static visualization only — live LangGraph and Groq agents are not connected in
-            Milestone 5.
+            Static visualization only — live LangGraph and Groq agents are not connected in this
+            prototype.
           </p>
         </div>
         <StatusBadge status="prototype" label="Static Architecture Prototype" />

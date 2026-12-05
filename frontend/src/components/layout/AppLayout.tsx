@@ -1,8 +1,11 @@
 import { Outlet } from "react-router-dom";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AppSidebar } from "@/components/layout/AppSidebar";
+import { useRealtimeOverview } from "@/hooks/useRealtimeOverview";
 
 export function AppLayout() {
+  useRealtimeOverview();
+
   return (
     <div className="flex min-h-screen bg-slate-50/80 text-slate-900">
       <AppSidebar />

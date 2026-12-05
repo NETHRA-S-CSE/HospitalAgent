@@ -22,6 +22,19 @@ function mapTraceBadge(status: SimulatedTraceStatus) {
   }
 }
 
+function mapTraceStatusLabel(status: SimulatedTraceStatus): string {
+  switch (status) {
+    case "running":
+      return "Simulated Running";
+    case "awaiting_approval":
+      return "Awaiting Approval (Demo)";
+    case "flagged":
+      return "Demo Flagged";
+    case "completed":
+      return "Demo Completed";
+  }
+}
+
 export function TraceDetailPanel({ trace }: TraceDetailPanelProps) {
   if (!trace) {
     return (
@@ -51,7 +64,7 @@ export function TraceDetailPanel({ trace }: TraceDetailPanelProps) {
             </CardTitle>
             <StatusBadge
               status={mapTraceBadge(trace.status)}
-              label={formatLabel(trace.status)}
+              label={mapTraceStatusLabel(trace.status)}
             />
             <StatusBadge
               status={trace.humanApprovalRequired ? "warning" : "healthy"}

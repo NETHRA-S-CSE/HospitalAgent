@@ -2,17 +2,18 @@ import { useMemo, useState } from "react";
 import { Activity, Bot, ClipboardCheck, RefreshCw, ShieldCheck } from "lucide-react";
 import { AgentFlowGraph } from "@/components/agents/AgentFlowGraph";
 import { TraceDetailPanel } from "@/components/agents/TraceDetailPanel";
+import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ErrorState } from "@/components/common/ErrorState";
 import { KpiCard } from "@/components/common/KpiCard";
 import { LoadingState } from "@/components/common/LoadingState";
+import { NoticeBanner } from "@/components/common/NoticeBanner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
 import { StatusBadge, type OperationalStatus } from "@/components/common/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAgentActivity } from "@/hooks/useAgentActivity";
-import { formatLabel } from "@/lib/resourceUtils";
 import { cn } from "@/lib/utils";
 import type {
   AgentTraceRecord,
@@ -21,16 +22,42 @@ import type {
 } from "@/types/agentActivity";
 
 const TRACE_STATUS_OPTIONS = [
-  { value: "awaiting_approval", label: "Awaiting Approval" },
-  { value: "running", label: "Running" },
-  { value: "flagged", label: "Flagged" },
-  { value: "completed", label: "Completed" },
+  { value: "awaiting_approval", label: "Awaiting Approval (Demo)" },
+  { value: "running", label: "Simulated Running" },
+  { value: "flagged", label: "Demo Flagged" },
+  { value: "completed", label: "Demo Completed" },
 ];
 
 const APPROVAL_FILTER_OPTIONS = [
   { value: "required", label: "Approval Required" },
   { value: "advisory", label: "Advisory Only" },
 ];
+
+function mapAgentStatusLabel(status: SimulatedAgentStatus): string {
+  switch (status) {
+    case "active":
+      return "Demo Active";
+    case "awaiting_approval":
+      return "Awaiting Approval (Demo)";
+    case "completed":
+      return "Demo Completed";
+    case "idle":
+      return "Demo Idle";
+  }
+}
+
+function mapTraceStatusLabel(status: SimulatedTraceStatus): string {
+  switch (status) {
+    case "running":
+      return "Simulated Running";
+    case "awaiting_approval":
+      return "Awaiting Approval (Demo)";
+    case "flagged":
+      return "Demo Flagged";
+    case "completed":
+      return "Demo Completed";
+  }
+}
 
 function mapAgentStatusBadge(status: SimulatedAgentStatus): OperationalStatus {
   switch (status) {
@@ -122,15 +149,76 @@ export function AgentActivityMonitorPage() {
     setApprovalFilter("ALL");
   };
 
+  const traceColumns: Array<TableColumn<AgentTraceRecord>> = [
+    {
+      key: "traceId",
+      header: "Trace ID",
+      render: (trace) => (
+        <span className="font-mono text-xs font-semibold text-slate-900">{trace.traceId}</span>
+      ),
+    },
+    {
+      key: "agentName",
+      header: "Agent",
+      render: (trace) => <span className="font-medium text-slate-900">{trace.agentName}</span>,
+    },
+    {
+      key: "simulatedTask",
+      header: "Simulated Task",
+      className: "min-w-[16rem] max-w-md whitespace-normal leading-relaxed",
+      render: (trace) => <span className="text-slate-700">{trace.simulatedTask}</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (trace) => (
+        <StatusBadge
+          status={mapTraceStatusBadge(trace.status)}
+          label={mapTraceStatusLabel(trace.status)}
+        />
+      ),
+    },
+    {
+      key: "timestamp",
+      header: "Timestamp",
+      render: (trace) => <span className="text-xs text-slate-500">{trace.timestamp}</span>,
+    },
+    {
+      key: "durationMs",
+      header: "Duration",
+      render: (trace) => (
+        <span className="tabular-nums text-xs text-slate-500">{trace.durationMs} ms</span>
+      ),
+    },
+    {
+      key: "inspect",
+      header: "Inspect",
+      className: "text-right",
+      headerClassName: "text-right",
+      render: (trace) => {
+        const isSelected = activeTrace?.traceId === trace.traceId;
+        return (
+          <Button
+            size="sm"
+            variant={isSelected ? "default" : "outline"}
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedTraceId(trace.traceId);
+            }}
+          >
+            {isSelected ? "Selected" : "Inspect"}
+          </Button>
+        );
+      },
+    },
+  ];
+
   return (
     <div className="space-y-6">
-      <div
-        role="note"
-        className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950"
-      >
-        DEMO MODE — MOCK FIXTURES — NOT REAL AGENT EXECUTION. Simulated conceptual data only;
-        Member 1 LangGraph orchestrator and Groq LLM calls are not connected.
-      </div>
+      <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — NOT REAL AGENT EXECUTION.">
+        Simulated conceptual data only; Member 1 LangGraph orchestrator and Groq LLM calls are not
+        connected.
+      </NoticeBanner>
 
       <PageHeader
         title="Agent Activity Monitor"
@@ -183,7 +271,7 @@ export function AgentActivityMonitorPage() {
             <KpiCard
               title="Simulated Trace Runs"
               value={metrics.traceRuns}
-              subtitle="DEMO DATA · Mock execution logs"
+              subtitle="DEMO DATA · Simulated trace logs (not live)"
               icon={Activity}
               tone="green"
             />
@@ -224,8 +312,8 @@ export function AgentActivityMonitorPage() {
                       isSelected && "border-blue-800 ring-2 ring-blue-100"
                     )}
                   >
-                    <CardHeader className="flex-row items-start justify-between gap-2 space-y-0">
-                      <div>
+                    <CardHeader className="flex-row flex-wrap items-start justify-between gap-2 space-y-0">
+                      <div className="min-w-0 flex-1">
                         <CardTitle className="text-sm font-semibold text-slate-900">
                           {agent.name}
                         </CardTitle>
@@ -233,10 +321,10 @@ export function AgentActivityMonitorPage() {
                       </div>
                       <StatusBadge
                         status={mapAgentStatusBadge(agent.simulatedStatus)}
-                        label={formatLabel(agent.simulatedStatus)}
+                        label={mapAgentStatusLabel(agent.simulatedStatus)}
                       />
                     </CardHeader>
-                    <CardContent className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
+                    <CardContent className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
                       <div>
                         <span className="font-semibold text-slate-900">
                           {agent.simulatedTaskCount}
@@ -304,97 +392,23 @@ export function AgentActivityMonitorPage() {
               onReset={resetFilters}
             />
 
-            {filteredTraces.length === 0 ? (
-              <EmptyState
-                title="No matching simulated traces found"
-                description="Adjust your search or filters to view available mock agent traces."
-                action={
-                  <Button variant="outline" size="sm" onClick={resetFilters}>
-                    Reset filters
-                  </Button>
-                }
-              />
-            ) : (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="overflow-x-auto">
-                  <table
-                    aria-label="Simulated agent traces table"
-                    className="min-w-full divide-y divide-slate-200 text-left text-sm"
-                  >
-                    <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
-                      <tr>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Trace ID
-                        </th>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Agent
-                        </th>
-                        <th scope="col" className="px-4 py-3">
-                          Simulated Task
-                        </th>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Status
-                        </th>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Timestamp
-                        </th>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Duration
-                        </th>
-                        <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                          Inspect
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 bg-white text-slate-800">
-                      {filteredTraces.map((trace) => {
-                        const isSelected = activeTrace?.traceId === trace.traceId;
-                        return (
-                          <tr
-                            key={trace.traceId}
-                            onClick={() => setSelectedTraceId(trace.traceId)}
-                            className={cn(
-                              "cursor-pointer transition-colors hover:bg-slate-50",
-                              isSelected && "bg-blue-50/70"
-                            )}
-                          >
-                            <td className="px-4 py-3 font-mono text-xs font-semibold whitespace-nowrap text-slate-900">
-                              {trace.traceId}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">{trace.agentName}</td>
-                            <td className="px-4 py-3 text-slate-700">{trace.simulatedTask}</td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <StatusBadge
-                                status={mapTraceStatusBadge(trace.status)}
-                                label={formatLabel(trace.status)}
-                              />
-                            </td>
-                            <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-600">
-                              {trace.timestamp}
-                            </td>
-                            <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-600">
-                              {trace.durationMs} ms
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <Button
-                                size="sm"
-                                variant={isSelected ? "default" : "outline"}
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  setSelectedTraceId(trace.traceId);
-                                }}
-                              >
-                                {isSelected ? "Selected" : "Inspect"}
-                              </Button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+            <DataTable
+              ariaLabel="Simulated agent traces table"
+              rows={filteredTraces}
+              columns={traceColumns}
+              getRowKey={(trace) => trace.traceId}
+              getRowClassName={(trace) =>
+                activeTrace?.traceId === trace.traceId ? "bg-blue-50/70" : ""
+              }
+              onRowClick={(trace) => setSelectedTraceId(trace.traceId)}
+              emptyTitle="No matching simulated traces found"
+              emptyDescription="Adjust your search or filters to view available mock agent traces."
+              emptyAction={
+                <Button variant="outline" size="sm" onClick={resetFilters}>
+                  Reset filters
+                </Button>
+              }
+            />
 
             <TraceDetailPanel trace={activeTrace} />
           </section>

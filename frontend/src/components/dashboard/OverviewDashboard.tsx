@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { ErrorState } from "@/components/common/ErrorState";
 import { KpiCard } from "@/components/common/KpiCard";
 import { LoadingState } from "@/components/common/LoadingState";
+import { NoticeBanner } from "@/components/common/NoticeBanner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { ArchitectureFlowPrototype } from "@/components/dashboard/ArchitectureFlowPrototype";
@@ -23,6 +24,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useHospitalOverview } from "@/hooks/useHospitalOverview";
 import { API_BASE_URL } from "@/services/api";
+import { sendOperationsWsRefresh } from "@/services/ws";
+import { useUiStore } from "@/store/uiStore";
 import type { HospitalOverview, OperationalTone } from "@/types/hospital";
 
 interface KpiDefinition {
@@ -98,29 +101,27 @@ function buildKpis(overview: HospitalOverview, warningThreshold: number): KpiDef
 export function OverviewDashboard() {
   const { healthQuery, overviewQuery, isLoading, isFetching, error, refetchAll } =
     useHospitalOverview();
+  const wsStatus = useUiStore((state) => state.wsStatus);
   const [warningThreshold, setWarningThreshold] = useState(80);
   const [departmentFocus, setDepartmentFocus] = useState("ALL");
 
   const handleRefresh = async () => {
+    sendOperationsWsRefresh();
     await refetchAll();
     toast.success("Dashboard telemetry refreshed", {
-      description: "Fetched latest overview metrics from FastAPI.",
+      description:
+        wsStatus === "connected"
+          ? "Synced live overview metrics over WebSocket and REST."
+          : "Fetched latest overview metrics from FastAPI.",
     });
   };
 
   return (
     <div className="space-y-6">
-      <div
-        role="note"
-        className="flex items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-950"
-      >
-        <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
-        <p>
-          <span className="font-semibold">Synthetic Prototype Notice:</span> This dashboard
-          displays synthetic hospital operational data from PostgreSQL via provisional APIs. It is
-          not clinically validated and does not trigger autonomous hospital actions.
-        </p>
-      </div>
+      <NoticeBanner lead="Synthetic Prototype Notice:">
+        This dashboard displays synthetic hospital operational data from PostgreSQL via provisional
+        APIs. It is not clinically validated and does not trigger autonomous hospital actions.
+      </NoticeBanner>
 
       <PageHeader
         title="HospitalAgent Command Center"
@@ -129,6 +130,7 @@ export function OverviewDashboard() {
         badges={
           <>
             <StatusBadge status="prototype" label="Synthetic Prototype Data" />
+            <StatusBadge status="coming_soon" label="Agents: Simulated Fixtures" />
             {overviewQuery.data && (
               <StatusBadge
                 status="coming_soon"

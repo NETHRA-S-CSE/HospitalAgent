@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { RefreshCw } from "lucide-react";
 import { ErrorState } from "@/components/common/ErrorState";
 import { LoadingState } from "@/components/common/LoadingState";
+import { NoticeBanner } from "@/components/common/NoticeBanner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Button } from "@/components/ui/button";
@@ -32,17 +33,10 @@ export function ResourcePageShell({
 }: ResourcePageShellProps) {
   return (
     <div className="space-y-6">
-      <div
-        role="note"
-        className="flex items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-950"
-      >
-        <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
-        <p>
-          <span className="font-semibold">Read-Only Synthetic Prototype View:</span> Displaying
-          live PostgreSQL synthetic data via provisional APIs. Resource mutations and approvals are
-          disabled in this milestone.
-        </p>
-      </div>
+      <NoticeBanner lead="Read-Only Synthetic Prototype View:">
+        Displaying live PostgreSQL synthetic data via provisional APIs. Resource mutations and
+        approvals are disabled in this milestone.
+      </NoticeBanner>
 
       <PageHeader
         title={title}

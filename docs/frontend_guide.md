@@ -47,13 +47,13 @@ frontend/src/
 | `/` | Command Center | Active (Live API telemetry, charts, static flow prototype) |
 | `/beds` | Bed Management | Active — Read-Only (`GET /api/v1/beds`) |
 | `/staff` | Staff Management | Active — Read-Only (`GET /api/v1/staff`) |
-| `/emergency` | Emergency Response Center | Coming Soon |
+| `/emergency` | Emergency Response Center | Active — Mock Fixtures (Demo surge plans) |
 | `/inventory` | Inventory | Active — Read-Only (`GET /api/v1/inventory`) |
 | `/equipment` | Equipment | Active — Read-Only (`GET /api/v1/equipment`) |
 | `/agents` | Agent Activity Monitor | Active — Mock Fixtures (Milestone 6; no live LangGraph/Groq) |
-| `/digital-twin` | Digital Twin | Coming Soon (Milestone 10) |
-| `/approvals` | Approval Center | Coming Soon (Milestone 12) |
-| `/analytics` | Performance Analytics | Coming Soon |
+| `/digital-twin` | Digital Twin | Active — Mock Fixtures (Demo preview; SimPy pending Member 2) |
+| `/approvals` | Approval Center | Active — Provisional (`GET/POST /api/v1/approvals`, `GET /api/v1/audit-logs`) |
+| `/analytics` | Performance Analytics | Active — Mock Fixtures (Demo forecast/OR-Tools; ML pending Member 2) |
 | `*` | 404 Not Found | Active |
 
 ---
@@ -95,7 +95,18 @@ frontend/src/
 
 ---
 
-## 6. Installation & Environment Configuration
+## 6. Real-Time WebSocket Updates (Provisional)
+
+- **Endpoint:** `WS /ws/operations` (derived automatically from `VITE_API_BASE_URL` via `frontend/src/services/ws.ts`)
+- **Hook:** `frontend/src/hooks/useRealtimeOverview.ts` (mounted once in `AppLayout.tsx`)
+- **Behavior:**
+  - Receives `overview_snapshot` JSON events and updates TanStack Query's `["overview"]` cache automatically.
+  - Displays live connection status (`Live: connected` / `reconnecting` / `offline`) in `AppHeader.tsx`.
+  - Automatically reconnects with exponential backoff when disconnected; Command Center `Refresh` sends `"refresh"` over WebSocket when connected.
+
+---
+
+## 7. Installation & Environment Configuration
 
 ```bash
 cd frontend
@@ -108,7 +119,7 @@ cp .env.example .env
 
 ---
 
-## 7. Starting Backend & Frontend
+## 8. Starting Backend & Frontend
 
 1. **Terminal 1 (FastAPI Backend):**
    ```bash
@@ -124,7 +135,7 @@ cp .env.example .env
 
 ---
 
-## 8. Testing & Production Build
+## 9. Testing & Production Build
 
 ```bash
 npm --prefix frontend run typecheck

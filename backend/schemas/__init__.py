@@ -1,5 +1,12 @@
 """Pydantic v2 schema exports for HospitalAgent."""
 
+from backend.schemas.approvals import (
+    ApprovalActionRead,
+    ApprovalDecision,
+    ApprovalDecisionRequest,
+    ApprovalDecisionResponse,
+    AuditLogRead,
+)
 from backend.schemas.bed import BedCreate, BedRead, BedUpdate
 from backend.schemas.department import (
     DepartmentCreate,
@@ -13,6 +20,11 @@ from backend.schemas.overview import HospitalOverviewResponse
 from backend.schemas.staff import StaffCreate, StaffRead, StaffUpdate
 
 __all__ = [
+    "ApprovalActionRead",
+    "ApprovalDecision",
+    "ApprovalDecisionRequest",
+    "ApprovalDecisionResponse",
+    "AuditLogRead",
     "BedCreate",
     "BedRead",
     "BedUpdate",
