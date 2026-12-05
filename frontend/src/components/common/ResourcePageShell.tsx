@@ -34,11 +34,14 @@ export function ResourcePageShell({
     <div className="space-y-6">
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+        className="flex items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-950"
       >
-        <span className="font-semibold">Read-Only Synthetic Prototype View:</span> Displaying
-        live PostgreSQL synthetic data via provisional APIs. Resource mutations and approvals are
-        disabled in this milestone.
+        <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+        <p>
+          <span className="font-semibold">Read-Only Synthetic Prototype View:</span> Displaying
+          live PostgreSQL synthetic data via provisional APIs. Resource mutations and approvals are
+          disabled in this milestone.
+        </p>
       </div>
 
       <PageHeader

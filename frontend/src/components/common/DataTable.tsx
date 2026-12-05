@@ -41,13 +41,13 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
       <div className="overflow-x-auto">
         <table aria-label={ariaLabel} className="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+          <thead className="bg-slate-50/90 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             <tr>
               {columns.map((column) => (
-                <th key={column.key} scope="col" className={cn("px-4 py-3 whitespace-nowrap", column.className)}>
+                <th key={column.key} scope="col" className={cn("px-4 py-3.5 whitespace-nowrap", column.className)}>
                   {column.header}
                 </th>
               ))}
@@ -57,10 +57,10 @@ export function DataTable<T>({
             {rows.map((row) => (
               <tr
                 key={getRowKey(row)}
-                className={cn("transition-colors hover:bg-slate-50/80", getRowClassName?.(row))}
+                className={cn("transition-colors hover:bg-blue-50/35", getRowClassName?.(row))}
               >
                 {columns.map((column) => (
-                  <td key={column.key} className={cn("px-4 py-3 whitespace-nowrap", column.className)}>
+                  <td key={column.key} className={cn("px-4 py-3.5 whitespace-nowrap", column.className)}>
                     {column.render(row)}
                   </td>
                 ))}

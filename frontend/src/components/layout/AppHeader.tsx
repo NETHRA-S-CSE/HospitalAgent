@@ -16,7 +16,7 @@ export function AppHeader() {
   const { healthQuery } = useHospitalOverview();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/90 bg-white/90 px-4 backdrop-blur-md sm:px-6">
       <div className="flex items-center gap-3">
         <Button
           variant="outline"
@@ -40,7 +40,7 @@ export function AppHeader() {
         </Button>
 
         <div>
-          <p className="text-base font-semibold text-slate-900">{pageTitle}</p>
+          <p className="text-base font-semibold tracking-tight text-slate-900">{pageTitle}</p>
           <p className="hidden text-xs text-slate-500 sm:block">
             HospitalAgent Operations Console · Prototype
           </p>
@@ -60,10 +60,10 @@ export function AppHeader() {
           <StatusBadge status="coming_soon" label="API: checking" />
         )}
 
-        <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 sm:flex">
+        <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3 py-1 shadow-2xs sm:flex">
           <UserCircle2 className="h-4 w-4 text-blue-900" aria-hidden="true" />
           <div className="text-left leading-tight">
-            <p className="text-xs font-medium text-slate-800">Ops Manager</p>
+            <p className="text-xs font-semibold text-slate-800">Ops Manager</p>
             <p className="text-[10px] text-slate-500">Prototype Profile</p>
           </div>
         </div>

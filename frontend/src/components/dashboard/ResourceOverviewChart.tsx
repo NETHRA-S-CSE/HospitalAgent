@@ -21,6 +21,13 @@ interface ResourceOverviewChartProps {
 
 const BED_STATUS_COLORS = ["#10b981", "#1e3a8a", "#f59e0b", "#ef4444"];
 
+const TOOLTIP_STYLE = {
+  borderRadius: "12px",
+  border: "1px solid #e2e8f0",
+  boxShadow: "0 8px 20px -4px rgba(15, 23, 42, 0.12)",
+  fontSize: "12px",
+};
+
 export function ResourceOverviewChart({ overview }: ResourceOverviewChartProps) {
   const bedDistributionData = [
     { name: "Available", value: overview.available_beds },
@@ -92,8 +99,8 @@ export function ResourceOverviewChart({ overview }: ResourceOverviewChartProps) 
                     />
                   ))}
                 </Pie>
-                <Tooltip />
-                <Legend />
+                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: "12px" }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -112,14 +119,14 @@ export function ResourceOverviewChart({ overview }: ResourceOverviewChartProps) 
         <CardContent>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height={240} minWidth={260}>
-              <BarChart data={resourceAvailabilityData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="resource" tick={{ fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="Available" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Unavailable" fill="#1e3a8a" radius={[4, 4, 0, 0]} />
+              <BarChart data={resourceAvailabilityData} barGap={6}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <XAxis dataKey="resource" tick={{ fontSize: 12, fill: "#475569" }} axisLine={false} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#64748b" }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: "12px" }} />
+                <Bar dataKey="Available" fill="#10b981" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="Unavailable" fill="#1e3a8a" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

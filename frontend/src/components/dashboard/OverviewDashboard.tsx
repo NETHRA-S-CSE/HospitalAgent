@@ -112,11 +112,14 @@ export function OverviewDashboard() {
     <div className="space-y-6">
       <div
         role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+        className="flex items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-950"
       >
-        <span className="font-semibold">Synthetic Prototype Notice:</span> This dashboard
-        displays synthetic hospital operational data from PostgreSQL via provisional APIs. It is
-        not clinically validated and does not trigger autonomous hospital actions.
+        <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+        <p>
+          <span className="font-semibold">Synthetic Prototype Notice:</span> This dashboard
+          displays synthetic hospital operational data from PostgreSQL via provisional APIs. It is
+          not clinically validated and does not trigger autonomous hospital actions.
+        </p>
       </div>
 
       <PageHeader
@@ -185,29 +188,53 @@ export function OverviewDashboard() {
           </div>
 
           <Card>
-            <CardHeader>
+            <CardHeader className="pb-3">
               <CardTitle className="text-base font-semibold text-slate-900">
                 Operational Summary
               </CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-3 text-sm text-slate-700 sm:grid-cols-3">
-              <div className="rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-medium text-slate-500">Occupancy & Threshold</p>
-                <p className="mt-1 font-semibold text-slate-900">
+            <CardContent className="grid gap-4 text-sm text-slate-700 sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                  <span>Occupancy & Threshold</span>
+                  <span className="tabular-nums font-semibold text-slate-700">
+                    {overviewQuery.data.bed_occupancy_rate_pct}%
+                  </span>
+                </div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      overviewQuery.data.bed_occupancy_rate_pct >= warningThreshold
+                        ? "bg-amber-500"
+                        : "bg-blue-900"
+                    }`}
+                    style={{
+                      width: `${Math.min(100, Math.max(0, overviewQuery.data.bed_occupancy_rate_pct))}%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-2 text-xs font-medium text-slate-800">
                   {overviewQuery.data.bed_occupancy_rate_pct}% occupied (UI warning at{" "}
                   {warningThreshold}% · Focus: {departmentFocus})
                 </p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Supply Alerts</p>
-                <p className="mt-1 font-semibold text-slate-900">
+                <p className="mt-2 text-lg font-bold text-slate-900 tabular-nums">
+                  {overviewQuery.data.low_stock_inventory_count} /{" "}
+                  {overviewQuery.data.total_inventory_items}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-700">
                   {overviewQuery.data.low_stock_inventory_count} of{" "}
                   {overviewQuery.data.total_inventory_items} items at/below threshold
                 </p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Human-in-the-Loop</p>
-                <p className="mt-1 font-semibold text-slate-900">
+                <p className="mt-2 text-lg font-bold text-slate-900 tabular-nums">
+                  {overviewQuery.data.pending_approvals} pending
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-700">
                   {overviewQuery.data.pending_approvals} proposal(s) awaiting review
                 </p>
               </div>
