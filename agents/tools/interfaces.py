@@ -95,3 +95,22 @@ class StaffResourceProvider(Protocol):
         shift: str,
     ) -> list[dict]:
         ...
+
+
+from agents.core.staff_forecast_models import (
+    StaffForecastRequest,
+)
+
+
+class StaffForecastProvider(Protocol):
+    """Read-only staffing demand forecast provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def predict_staff_demand(
+        self,
+        request: StaffForecastRequest,
+    ) -> dict:
+        ...
