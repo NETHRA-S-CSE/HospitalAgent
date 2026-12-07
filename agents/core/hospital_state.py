@@ -27,6 +27,8 @@ class HospitalState(TypedDict, total=False):
 
     bed_snapshots: Annotated[list[dict], operator.add]
 
+    agent_results: Annotated[list[dict], operator.add]
+
     findings: Annotated[list[dict], operator.add]
 
     proposals: Annotated[list[dict], operator.add]
@@ -54,6 +56,7 @@ def create_initial_state(
         selected_agents=[],
         completed_agents=[],
         bed_snapshots=[],
+        agent_results=[],
         findings=[],
         proposals=[],
         approval_status=ApprovalStatus.NOT_REQUESTED.value,
@@ -61,3 +64,4 @@ def create_initial_state(
         traces=[],
         iteration_count=0,
     )
+
