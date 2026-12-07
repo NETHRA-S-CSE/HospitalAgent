@@ -114,3 +114,22 @@ class StaffForecastProvider(Protocol):
         request: StaffForecastRequest,
     ) -> dict:
         ...
+
+
+from agents.core.staff_optimization_models import (
+    StaffOptimizationRequest,
+)
+
+
+class StaffOptimizationProvider(Protocol):
+    """Read-only staff optimization provider."""
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def optimize_staff(
+        self,
+        request: StaffOptimizationRequest,
+    ) -> dict:
+        ...
