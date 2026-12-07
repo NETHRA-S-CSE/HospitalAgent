@@ -72,3 +72,26 @@ class SimulationProvider(Protocol):
         request: SimulationRequest,
     ) -> dict:
         ...
+
+
+class StaffResourceProvider(Protocol):
+    """Read-only staff resource provider.
+
+    Providers must validate department existence and return
+    complete records for the requested department and shift.
+
+    An empty list represents a confirmed empty shift.
+    Unknown departments and incomplete responses must raise
+    an appropriate AgentError.
+    """
+
+    @property
+    def data_source(self) -> DataSource:
+        ...
+
+    def list_staff(
+        self,
+        department_code: str,
+        shift: str,
+    ) -> list[dict]:
+        ...
