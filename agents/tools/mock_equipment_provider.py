@@ -1,9 +1,9 @@
-﻿"""Synthetic equipment resource provider.
+"""Synthetic equipment resource provider.
 
 Asset identifiers, department assignments, statuses and
 utilization values follow the existing backend seed data.
 
-Display names and equipment categories are provisional
+Equipment categories are provisional
 internal synthetic labels.
 
 No real hospital data or resource modifications are used.
@@ -35,7 +35,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-VENT-001",
-        "ICU Ventilator A1",
+        "ICU Mechanical Ventilator A1",
         "ICU",
         "ventilator",
         "in_use",
@@ -44,7 +44,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-VENT-002",
-        "ICU Ventilator A2",
+        "ICU Mechanical Ventilator A2",
         "ICU",
         "ventilator",
         "available",
@@ -53,7 +53,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-VENT-003",
-        "Emergency Ventilator",
+        "Emergency Transport Ventilator E1",
         "ER",
         "ventilator",
         "available",
@@ -62,7 +62,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-WCH-001",
-        "Emergency Wheelchair",
+        "Standard Patient Wheelchair W1",
         "ER",
         "wheelchair",
         "available",
@@ -71,7 +71,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-WCH-002",
-        "Medicine Wheelchair",
+        "Standard Patient Wheelchair W2",
         "MED",
         "wheelchair",
         "in_use",
@@ -80,7 +80,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-MON-001",
-        "ICU Patient Monitor",
+        "Multi-Parameter Patient Monitor M1",
         "ICU",
         "patient_monitor",
         "in_use",
@@ -89,7 +89,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-MON-002",
-        "Surgery Patient Monitor",
+        "Multi-Parameter Patient Monitor M2",
         "SURG",
         "patient_monitor",
         "available",
@@ -98,7 +98,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-MON-003",
-        "Pediatric Patient Monitor",
+        "Pediatric Patient Monitor M3",
         "PED",
         "patient_monitor",
         "maintenance",
@@ -107,7 +107,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-INF-001",
-        "Medicine Infusion Pump",
+        "Smart Infusion Pump P1",
         "MED",
         "infusion_pump",
         "available",
@@ -116,7 +116,7 @@ EQUIPMENT_FIXTURES = (
 
     (
         "EQ-INF-002",
-        "Surgery Infusion Pump",
+        "Smart Infusion Pump P2",
         "SURG",
         "infusion_pump",
         "in_use",

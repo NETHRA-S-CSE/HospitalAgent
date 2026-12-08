@@ -1,4 +1,4 @@
-﻿"""Validated staffing forecast integration adapter."""
+"""Validated staffing forecast integration adapter."""
 
 from datetime import timedelta
 
@@ -380,5 +380,6 @@ class StaffForecastingAdapter:
             ),
             resource_data_source=snapshot.data_source,
             forecast_data_source=forecast.data_source,
+            forecast_generated_at=forecast.generated_at,
             assumptions=assumptions,
         )

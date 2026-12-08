@@ -1,4 +1,4 @@
-﻿"""Validated forecasting adapter for HospitalAgent."""
+"""Validated forecasting adapter for HospitalAgent."""
 
 from datetime import timedelta
 
@@ -204,6 +204,7 @@ class ForecastingAdapter:
             resource_data_source=snapshot.data_source,
 
             forecast_data_source=forecast.data_source,
+            forecast_generated_at=forecast.generated_at,
 
             assumptions=forecast.assumptions,
         )

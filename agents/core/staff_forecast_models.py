@@ -1,4 +1,4 @@
-﻿"""Internal staffing forecast and assessment models.
+"""Internal staffing forecast and assessment models.
 
 These models support synthetic operational demonstrations.
 They are not approved clinical staffing standards or finalized
@@ -352,6 +352,8 @@ class StaffDemandAssessment(InternalModel):
     assumptions: list[str] = Field(
         min_length=1,
     )
+
+    forecast_generated_at: AwareDatetime | None = None
 
     created_at: AwareDatetime = Field(
         default_factory=utc_now,

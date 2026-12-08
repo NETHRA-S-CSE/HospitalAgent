@@ -1,4 +1,4 @@
-﻿"""Provisional internal forecasting models for HospitalAgent."""
+"""Provisional internal forecasting models for HospitalAgent."""
 
 from typing import Literal
 
@@ -137,6 +137,8 @@ class BedDemandAssessment(InternalModel):
     forecast_data_source: DataSource
 
     assumptions: list[str] = Field(min_length=1)
+
+    forecast_generated_at: AwareDatetime | None = None
 
     created_at: AwareDatetime = Field(
         default_factory=utc_now

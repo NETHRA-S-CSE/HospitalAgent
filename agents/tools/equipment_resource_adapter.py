@@ -1,4 +1,4 @@
-﻿"""Validated read-only equipment resource adapter."""
+"""Validated read-only equipment resource adapter."""
 
 from collections import Counter, defaultdict
 
@@ -226,10 +226,7 @@ class EquipmentResourceAdapter:
                         EquipmentStatus.RESERVED
                     ],
 
-                    average_utilization_pct=round(
-                        average_utilization,
-                        2,
-                    ),
+                    average_utilization_pct=average_utilization,
 
                 )
 
