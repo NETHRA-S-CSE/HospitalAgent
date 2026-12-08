@@ -1,4 +1,4 @@
-﻿"""Staff management agent implemented using LangGraph."""
+"""Staff management agent implemented using LangGraph."""
 
 from langgraph.graph import (
     START,
@@ -63,6 +63,13 @@ from agents.tools.staff_optimization_adapter import (
 )
 
 
+from agents.tools.staff_reasoning_provider import (
+    StaffReasoningProvider,
+)
+
+from uuid import UUID
+
+
 class StaffAgent:
     """Coordinate staff resource analysis and optimization."""
 
@@ -71,6 +78,7 @@ class StaffAgent:
         resources: StaffResourceAdapter,
         forecasts: StaffForecastingAdapter,
         optimizer: StaffOptimizationAdapter | None = None,
+        reasoning_provider: StaffReasoningProvider | None = None,
     ):
 
         self.resources = resources
@@ -78,6 +86,8 @@ class StaffAgent:
         self.forecasts = forecasts
 
         self.optimizer = optimizer
+
+        self.reasoning_provider = reasoning_provider
 
         self.graph = self.build_graph()
 
@@ -483,20 +493,358 @@ class StaffAgent:
 
 
     # --------------------------------------------------
-    # Node 4: Generate deterministic reasoning
+    # Node 4: Generate validated optional reasoning
     # --------------------------------------------------
+
+    @staticmethod
+    def is_reasoning_eligible(
+        state: StaffAgentState,
+    ) -> bool:
+        """Allow external reasoning only for controlled mock evidence."""
+
+        if state.get("outcome") not in (
+            "no_shortage",
+            "shortage_detected",
+            "optimization_infeasible",
+            "synthetic_plan_review",
+        ):
+            return False
+
+        event = state.get("event") or {}
+        snapshot = state.get("snapshot")
+        assessment = state.get("assessment")
+        optimization = state.get("optimization")
+
+        if event.get("synthetic_only") is not True:
+            return False
+
+        if snapshot is None or assessment is None:
+            return False
+
+        if snapshot.get("data_source") != "synthetic_mock":
+            return False
+
+        if assessment.get("resource_data_source") != "synthetic_mock":
+            return False
+
+        if assessment.get("forecast_data_source") != "synthetic_mock":
+            return False
+
+        if assessment.get("synthetic_only") is not True:
+            return False
+
+        if optimization is not None:
+
+            if optimization.get("data_source") != "synthetic_mock":
+                return False
+
+            if optimization.get("synthetic_only") is not True:
+                return False
+
+        # Restrict external requests to known synthetic
+        # departments and role labels.
+
+        if event.get("department_code") not in {
+            "ER", "MED", "ICU", "SURG", "PED"
+        }:
+            return False
+
+        allowed_roles = {"doctor", "nurse", "support"}
+
+        role_groups = [
+            snapshot.get("role_summaries", []),
+            assessment.get("role_assessments", []),
+        ]
+
+        if optimization is not None:
+            role_groups.append(
+                optimization.get("role_coverage", [])
+            )
+
+        for group in role_groups:
+
+            for role in group:
+
+                if role.get("role") not in allowed_roles:
+                    return False
+
+        # Evidence references must use the generated
+        # UUID format rather than arbitrary text.
+
+        try:
+
+            references = StaffAgent.collect_evidence(state)
+
+            for reference in references:
+
+                parsed = UUID(reference)
+
+                if (
+                    parsed.version != 4
+                    or str(parsed) != reference
+                ):
+                    return False
+
+        except (ValueError, TypeError, AttributeError, KeyError):
+            return False
+
+        return True
+
+
+    @staticmethod
+    def build_reasoning_evidence(
+        state: StaffAgentState,
+    ) -> dict:
+        """Build a restricted aggregate evidence payload."""
+
+        if not StaffAgent.is_reasoning_eligible(state):
+
+            raise ValueError(
+                "Staff evidence is not eligible for external reasoning."
+            )
+
+        event = HospitalEvent.model_validate(
+            state["event"]
+        )
+
+        snapshot = StaffCapacitySnapshot.model_validate(
+            state["snapshot"]
+        )
+
+        assessment = StaffDemandAssessment.model_validate(
+            state["assessment"]
+        )
+
+        optimization = (
+            StaffOptimizationResult.model_validate(
+                state["optimization"]
+            )
+            if state.get("optimization") is not None
+            else None
+        )
+
+        # Recheck context before exporting evidence.
+
+        for item in (snapshot, assessment, optimization):
+
+            if item is None:
+                continue
+
+            if (
+                item.department_code != event.department_code
+                or item.shift.value != state["shift"]
+            ):
+                raise ValueError(
+                    "Staff evidence context mismatch."
+                )
+
+        if (
+            assessment.snapshot_id != snapshot.snapshot_id
+            or assessment.forecast_hours != event.forecast_hours
+        ):
+            raise ValueError(
+                "Staff assessment reference mismatch."
+            )
+
+        if optimization is not None:
+
+            if (
+                optimization.assessment_id != assessment.assessment_id
+                or optimization.snapshot_id != snapshot.snapshot_id
+                or optimization.forecast_id != assessment.forecast_id
+                or optimization.forecast_hours != event.forecast_hours
+                or optimization.total_requested_shortage
+                != assessment.total_projected_shortage
+            ):
+                raise ValueError(
+                    "Staff optimization reference mismatch."
+                )
+
+        references = StaffAgent.collect_evidence(state)
+
+        if len(references) != len(set(references)):
+
+            raise ValueError(
+                "Duplicate staff evidence identifiers."
+            )
+
+        return {
+            "synthetic_only": True,
+
+            "department_code": event.department_code,
+
+            "shift": state["shift"],
+
+            "forecast_hours": event.forecast_hours,
+
+            "outcome": state["outcome"],
+
+            "projected_shortage": (
+                assessment.total_projected_shortage
+            ),
+
+            "evidence_refs": references,
+
+            "snapshot": {
+                "total_staff": snapshot.total_staff,
+                "available_staff": snapshot.available_staff,
+                "on_duty_staff": snapshot.on_duty_staff,
+                "busy_staff": snapshot.busy_staff,
+                "off_duty_staff": snapshot.off_duty_staff,
+                "on_leave_staff": snapshot.on_leave_staff,
+                "data_source": snapshot.data_source.value,
+            },
+
+            "assessment": {
+                "total_required_staff": (
+                    assessment.total_required_staff
+                ),
+                "total_assumed_coverage": (
+                    assessment.total_assumed_coverage
+                ),
+                "total_projected_shortage": (
+                    assessment.total_projected_shortage
+                ),
+                "coverage_policy": assessment.coverage_policy,
+                "resource_data_source": (
+                    assessment.resource_data_source.value
+                ),
+                "forecast_data_source": (
+                    assessment.forecast_data_source.value
+                ),
+                "roles": [
+                    {
+                        "role": role.role,
+                        "required_staff": role.required_staff,
+                        "total_staff": role.total_staff,
+                        "available_staff": role.available_staff,
+                        "on_duty_staff": role.on_duty_staff,
+                        "busy_staff": role.busy_staff,
+                        "off_duty_staff": role.off_duty_staff,
+                        "on_leave_staff": role.on_leave_staff,
+                        "assumed_coverage": role.assumed_coverage,
+                        "projected_shortage": role.projected_shortage,
+                        "average_workload_score": (
+                            role.average_workload_score
+                        ),
+                    }
+                    for role in assessment.role_assessments
+                ],
+            },
+
+            "optimization": (
+                {
+                    "status": optimization.status,
+                    "total_requested_shortage": (
+                        optimization.total_requested_shortage
+                    ),
+                    "total_covered_shortage": (
+                        optimization.total_covered_shortage
+                    ),
+                    "total_remaining_shortage": (
+                        optimization.total_remaining_shortage
+                    ),
+                    "data_source": optimization.data_source.value,
+                    "hypothetical": True,
+                    "executable": False,
+                    "execution_performed": False,
+                    "roles": [
+                        {
+                            "role": role.role,
+                            "requested_shortage": (
+                                role.requested_shortage
+                            ),
+                            "covered_shortage": (
+                                role.covered_shortage
+                            ),
+                            "remaining_shortage": (
+                                role.remaining_shortage
+                            ),
+                        }
+                        for role in optimization.role_coverage
+                    ],
+                }
+                if optimization is not None
+                else None
+            ),
+        }
+
+
+    @staticmethod
+    def validate_reasoning_response(
+        response,
+        expected: StaffReasoning,
+    ) -> StaffReasoning:
+        """Reject responses inconsistent with authoritative evidence."""
+
+        if isinstance(response, StaffReasoning):
+
+            response = response.model_dump()
+
+        if not isinstance(response, dict):
+
+            raise TypeError(
+                "Unsupported staff reasoning response."
+            )
+
+        required_fields = {
+            "department_code",
+            "shift",
+            "outcome",
+            "projected_shortage",
+            "recommendation",
+            "evidence_refs",
+        }
+
+        if set(response) != required_fields:
+
+            raise ValueError(
+                "Staff reasoning fields mismatch."
+            )
+
+        validated = StaffReasoning.model_validate(
+            response
+        )
+
+        for field in (
+            "department_code",
+            "shift",
+            "outcome",
+            "projected_shortage",
+            "recommendation",
+        ):
+
+            if getattr(validated, field) != getattr(expected, field):
+
+                raise ValueError(
+                    f"Staff reasoning {field} mismatch."
+                )
+
+        if (
+            set(validated.evidence_refs)
+            != set(expected.evidence_refs)
+            or len(validated.evidence_refs)
+            != len(expected.evidence_refs)
+        ):
+
+            raise ValueError(
+                "Staff reasoning evidence references mismatch."
+            )
+
+        return validated
+
 
     def generate_reasoning(
         self,
         state: StaffAgentState,
     ) -> dict:
+        """Generate optional Groq reasoning with deterministic fallback."""
 
         event = HospitalEvent.model_validate(
             state["event"]
         )
 
         assessment = state.get("assessment")
-
         outcome = state["outcome"]
 
         shortage = (
@@ -505,31 +853,110 @@ class StaffAgent:
             else None
         )
 
-        reasoning = StaffReasoning(
+        fallback = StaffReasoning(
             department_code=event.department_code,
             shift=state["shift"],
             outcome=outcome,
             projected_shortage=shortage,
-            recommendation=OUTCOME_RECOMMENDATIONS[
-                outcome
-            ],
-            evidence_refs=self.collect_evidence(
-                state
-            ),
+            recommendation=OUTCOME_RECOMMENDATIONS[outcome],
+            evidence_refs=self.collect_evidence(state),
         )
 
+        def fallback_update(
+            message,
+            error_code=None,
+        ):
+
+            update = {
+                "reasoning": fallback.model_dump(mode="json"),
+                "reasoning_source": "deterministic_fallback",
+                "traces": self.add_trace(
+                    state,
+                    (
+                        "reasoning_fallback"
+                        if error_code
+                        else "reasoning_generated"
+                    ),
+                    message,
+                ),
+            }
+
+            if error_code is not None:
+
+                update["errors"] = self.add_error(
+                    state,
+                    error_code,
+                    message,
+                )
+
+            return update
+
+        if self.reasoning_provider is None:
+
+            return fallback_update(
+                "Deterministic reasoning generated from "
+                "validated staff evidence."
+            )
+
+        if not self.is_reasoning_eligible(state):
+
+            return fallback_update(
+                "Deterministic reasoning used because external "
+                "reasoning eligibility requirements were not met."
+            )
+
+        try:
+
+            evidence = self.build_reasoning_evidence(
+                state
+            )
+
+        except (ValueError, TypeError, KeyError, AttributeError):
+
+            return fallback_update(
+                "Staff reasoning evidence failed validation.",
+                "invalid_reasoning_evidence",
+            )
+
+        try:
+
+            response = self.reasoning_provider.reason(
+                evidence
+            )
+
+        except Exception:
+
+            return fallback_update(
+                "Optional reasoning provider failed; "
+                "deterministic result preserved.",
+                "llm_failure",
+            )
+
+        try:
+
+            validated = self.validate_reasoning_response(
+                response,
+                fallback,
+            )
+
+        except (ValueError, TypeError):
+
+            return fallback_update(
+                "Inconsistent staff reasoning rejected; "
+                "deterministic result preserved.",
+                "inconsistent_response",
+            )
+
         return {
-            "reasoning": reasoning.model_dump(
-                mode="json"
-            ),
-            "reasoning_source": "deterministic_fallback",
+            "reasoning": validated.model_dump(mode="json"),
+
+            "reasoning_source": "groq",
+
             "traces": self.add_trace(
                 state,
                 "reasoning_generated",
-                (
-                    "Deterministic reasoning generated from "
-                    "validated staff evidence."
-                ),
+                "Structured Groq reasoning matched "
+                "validated staff evidence.",
             ),
         }
 

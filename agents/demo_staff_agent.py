@@ -1,4 +1,4 @@
-﻿"""Command-line demonstration of the Staff Agent."""
+"""Command-line demonstration of the Staff Agent."""
 
 import argparse
 
@@ -13,6 +13,10 @@ from agents.core.staff_agent_models import (
 )
 
 from agents.staff_agent import StaffAgent
+
+from agents.tools.staff_reasoning_provider import (
+    GroqStaffReasoningProvider,
+)
 
 from agents.tools.mock_staff_provider import (
     MockStaffProvider,
@@ -364,6 +368,12 @@ def main():
         action="store_true",
     )
 
+    parser.add_argument(
+        "--groq",
+        action="store_true",
+        help="Enable optional Groq structured reasoning.",
+    )
+
     args = parser.parse_args()
 
     if args.no_optimization and args.fail_optimization:
@@ -424,6 +434,11 @@ def main():
             forecast_provider
         ),
         optimizer=optimizer,
+        reasoning_provider=(
+            GroqStaffReasoningProvider()
+            if args.groq
+            else None
+        ),
     )
 
     try:
