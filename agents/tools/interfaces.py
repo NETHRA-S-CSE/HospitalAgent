@@ -133,3 +133,23 @@ class StaffOptimizationProvider(Protocol):
         request: StaffOptimizationRequest,
     ) -> dict:
         ...
+
+
+class EquipmentResourceProvider(Protocol):
+    """Read-only equipment resource provider contract."""
+
+    @property
+    def data_source(self) -> DataSource:
+        """Identify the resource data source."""
+        ...
+
+    def list_equipment(
+        self,
+        department_code: str,
+    ) -> list[dict]:
+        """Return equipment assigned to the department.
+
+        An empty list represents a confirmed empty result,
+        not a provider failure.
+        """
+        ...
