@@ -1,0 +1,416 @@
+{
+  "model_version": "inventory_xgb_v1.0.0",
+  "selected_architecture": "pooled",
+  "architecture_validation_comparison": {
+    "metric": "mean_per_sku_wape_across_horizons",
+    "mean_wape_by_architecture": {
+      "pooled": 0.1463,
+      "sku_specific": 0.15,
+      "department_specific": 0.1525
+    },
+    "by_horizon": {
+      "1d": {
+        "pooled": 0.2031,
+        "sku_specific": 0.2085,
+        "department_specific": 0.2128
+      },
+      "3d": {
+        "pooled": 0.1353,
+        "sku_specific": 0.1372,
+        "department_specific": 0.1403
+      },
+      "7d": {
+        "pooled": 0.1004,
+        "sku_specific": 0.1042,
+        "department_specific": 0.1043
+      }
+    }
+  },
+  "target_definitions": {
+    "cum_consumed": "Cumulative quantity_consumed during (issue_date, issue_date + h days] per SKU and department, preserving original measurement unit."
+  },
+  "raw_feature_names": [
+    "inventory_item_id",
+    "sku",
+    "category",
+    "unit",
+    "department_id",
+    "department_code",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "weekday_sin",
+    "weekday_cos",
+    "opening_stock",
+    "quantity_consumed",
+    "restocked_quantity",
+    "closing_stock",
+    "reorder_threshold",
+    "reorder_triggered",
+    "dept_mean_occupied_beds",
+    "dept_daily_admissions",
+    "dept_daily_emergency_arrivals",
+    "dept_daily_surge_active",
+    "quantity_consumed_lag_1d",
+    "quantity_consumed_lag_2d",
+    "quantity_consumed_lag_3d",
+    "quantity_consumed_lag_7d",
+    "quantity_consumed_lag_14d",
+    "quantity_consumed_lag_28d",
+    "quantity_consumed_roll_mean_3d",
+    "quantity_consumed_roll_std_3d",
+    "quantity_consumed_roll_mean_7d",
+    "quantity_consumed_roll_std_7d",
+    "quantity_consumed_roll_mean_14d",
+    "quantity_consumed_roll_std_14d",
+    "quantity_consumed_roll_mean_28d",
+    "quantity_consumed_roll_std_28d"
+  ],
+  "encoded_feature_names": [
+    "inventory_item_id",
+    "department_id",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "weekday_sin",
+    "weekday_cos",
+    "opening_stock",
+    "quantity_consumed",
+    "restocked_quantity",
+    "closing_stock",
+    "reorder_threshold",
+    "reorder_triggered",
+    "dept_mean_occupied_beds",
+    "dept_daily_admissions",
+    "dept_daily_emergency_arrivals",
+    "dept_daily_surge_active",
+    "quantity_consumed_lag_1d",
+    "quantity_consumed_lag_2d",
+    "quantity_consumed_lag_3d",
+    "quantity_consumed_lag_7d",
+    "quantity_consumed_lag_14d",
+    "quantity_consumed_lag_28d",
+    "quantity_consumed_roll_mean_3d",
+    "quantity_consumed_roll_std_3d",
+    "quantity_consumed_roll_mean_7d",
+    "quantity_consumed_roll_std_7d",
+    "quantity_consumed_roll_mean_14d",
+    "quantity_consumed_roll_std_14d",
+    "quantity_consumed_roll_mean_28d",
+    "quantity_consumed_roll_std_28d",
+    "sku_SUP-BCT-008",
+    "sku_SUP-GLV-001",
+    "sku_SUP-IVF-004",
+    "sku_SUP-MSK-002",
+    "sku_SUP-OXY-006",
+    "sku_SUP-SAN-007",
+    "sku_SUP-SUT-005",
+    "sku_SUP-SYR-003",
+    "cat_consumables",
+    "cat_diagnostics",
+    "cat_hygiene",
+    "cat_iv_fluids",
+    "cat_ppe",
+    "cat_respiratory",
+    "cat_surgical",
+    "unit_bags",
+    "unit_bottles",
+    "unit_boxes",
+    "unit_packs",
+    "unit_tubes",
+    "unit_units",
+    "dept_ER",
+    "dept_ICU",
+    "dept_MED",
+    "dept_PED",
+    "dept_SURG"
+  ],
+  "forecast_horizons": [
+    1,
+    3,
+    7
+  ],
+  "daily_lags": [
+    1,
+    2,
+    3,
+    7,
+    14,
+    28
+  ],
+  "daily_rolling_windows": [
+    3,
+    7,
+    14,
+    28
+  ],
+  "supported_skus": [
+    "SUP-BCT-008",
+    "SUP-GLV-001",
+    "SUP-IVF-004",
+    "SUP-MSK-002",
+    "SUP-OXY-006",
+    "SUP-SAN-007",
+    "SUP-SUT-005",
+    "SUP-SYR-003"
+  ],
+  "sku_catalog": {
+    "SUP-GLV-001": {
+      "id": 1,
+      "name": "Nitrile Examination Gloves",
+      "category": "ppe",
+      "unit": "boxes"
+    },
+    "SUP-MSK-002": {
+      "id": 2,
+      "name": "N95 Respirator Masks",
+      "category": "ppe",
+      "unit": "boxes"
+    },
+    "SUP-SYR-003": {
+      "id": 3,
+      "name": "Sterile Syringes 10ml",
+      "category": "consumables",
+      "unit": "units"
+    },
+    "SUP-IVF-004": {
+      "id": 4,
+      "name": "IV Normal Saline 0.9% (500ml)",
+      "category": "iv_fluids",
+      "unit": "bags"
+    },
+    "SUP-SUT-005": {
+      "id": 5,
+      "name": "Absorbable Surgical Sutures",
+      "category": "surgical",
+      "unit": "packs"
+    },
+    "SUP-OXY-006": {
+      "id": 6,
+      "name": "Adult Oxygen Face Masks",
+      "category": "respiratory",
+      "unit": "units"
+    },
+    "SUP-SAN-007": {
+      "id": 7,
+      "name": "Alcohol Hand Sanitizer (500ml)",
+      "category": "hygiene",
+      "unit": "bottles"
+    },
+    "SUP-BCT-008": {
+      "id": 8,
+      "name": "Vacuum Blood Collection Tubes",
+      "category": "diagnostics",
+      "unit": "tubes"
+    }
+  },
+  "supported_departments": [
+    "ER",
+    "ICU",
+    "MED",
+    "PED",
+    "SURG"
+  ],
+  "measurement_units": {
+    "SUP-GLV-001": "boxes",
+    "SUP-MSK-002": "boxes",
+    "SUP-SYR-003": "units",
+    "SUP-IVF-004": "bags",
+    "SUP-SUT-005": "packs",
+    "SUP-OXY-006": "units",
+    "SUP-SAN-007": "bottles",
+    "SUP-BCT-008": "tubes"
+  },
+  "sample_counts": {
+    "train": 8800,
+    "validation": 1920,
+    "test": 1920
+  },
+  "date_ranges": {
+    "train": [
+      "2026-01-05 00:00:00+00:00",
+      "2026-08-12 00:00:00+00:00"
+    ],
+    "validation": [
+      "2026-08-20 00:00:00+00:00",
+      "2026-10-06 00:00:00+00:00"
+    ],
+    "test": [
+      "2026-10-14 00:00:00+00:00",
+      "2026-11-30 00:00:00+00:00"
+    ]
+  },
+  "random_seed": 42,
+  "training_duration_seconds": 143.1,
+  "selected_hyperparameters": {
+    "cum_consumed_1d": {
+      "n_estimators": 350,
+      "max_depth": 6,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 2,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 151
+    },
+    "cum_consumed_3d": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 115
+    },
+    "cum_consumed_7d": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 196
+    }
+  },
+  "dependency_versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "dataset_fingerprint_sha256": "ab5573ac29dc0000e14e0719d8865811d7b8f35e78001413febde6610afac9d0",
+  "artifacts": {
+    "cum_consumed_1d": {
+      "filename": "xgb_cum_consumed_1d.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_cum_consumed_1d.joblib",
+      "target_column": "target_cum_consumed_1d",
+      "horizon_days": 1
+    },
+    "cum_consumed_3d": {
+      "filename": "xgb_cum_consumed_3d.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_cum_consumed_3d.joblib",
+      "target_column": "target_cum_consumed_3d",
+      "horizon_days": 3
+    },
+    "cum_consumed_7d": {
+      "filename": "xgb_cum_consumed_7d.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_cum_consumed_7d.joblib",
+      "target_column": "target_cum_consumed_7d",
+      "horizon_days": 7
+    }
+  },
+  "generated_at_utc": "2026-12-08T07:44:16.498468+00:00",
+  "known_limitations": [
+    "Trained on 365-day synthetic consumption data (seed=42); not clinically validated.",
+    "Centralized inventory pool in inventory_items.csv had 0 stockouts in the 365-day simulation.",
+    "If caller history includes stockouts, recorded consumption underestimates unconstrained demand."
+  ],
+  "test_evaluation_summary": {
+    "test_observations": 1920,
+    "best_model_by_horizon": {
+      "1d": "XGBoost",
+      "3d": "XGBoost",
+      "7d": "XGBoost"
+    },
+    "scale_normalized_overall": {
+      "1": {
+        "PrevDayPersistence": {
+          "mean_per_sku_wape": 0.2337,
+          "mean_per_sku_r2": 0.622,
+          "underprediction_rate": 0.3297
+        },
+        "Historical7dAverage": {
+          "mean_per_sku_wape": 0.1905,
+          "mean_per_sku_r2": 0.7395,
+          "underprediction_rate": 0.3036
+        },
+        "SeasonalNaive7d": {
+          "mean_per_sku_wape": 0.2467,
+          "mean_per_sku_r2": 0.5873,
+          "underprediction_rate": 0.3563
+        },
+        "RandomForest": {
+          "mean_per_sku_wape": 0.1792,
+          "mean_per_sku_r2": 0.7631,
+          "underprediction_rate": 0.2875
+        },
+        "XGBoost": {
+          "mean_per_sku_wape": 0.1786,
+          "mean_per_sku_r2": 0.7644,
+          "underprediction_rate": 0.2797
+        }
+      },
+      "3": {
+        "PrevDayPersistence": {
+          "mean_per_sku_wape": 0.219,
+          "mean_per_sku_r2": 0.6621,
+          "underprediction_rate": 0.4255
+        },
+        "Historical7dAverage": {
+          "mean_per_sku_wape": 0.131,
+          "mean_per_sku_r2": 0.8753,
+          "underprediction_rate": 0.3823
+        },
+        "SeasonalNaive7d": {
+          "mean_per_sku_wape": 0.1552,
+          "mean_per_sku_r2": 0.8312,
+          "underprediction_rate": 0.4172
+        },
+        "RandomForest": {
+          "mean_per_sku_wape": 0.1191,
+          "mean_per_sku_r2": 0.8996,
+          "underprediction_rate": 0.387
+        },
+        "XGBoost": {
+          "mean_per_sku_wape": 0.1134,
+          "mean_per_sku_r2": 0.9075,
+          "underprediction_rate": 0.3698
+        }
+      },
+      "7": {
+        "PrevDayPersistence": {
+          "mean_per_sku_wape": 0.2023,
+          "mean_per_sku_r2": 0.7068,
+          "underprediction_rate": 0.4885
+        },
+        "Historical7dAverage": {
+          "mean_per_sku_wape": 0.1016,
+          "mean_per_sku_r2": 0.9267,
+          "underprediction_rate": 0.4443
+        },
+        "SeasonalNaive7d": {
+          "mean_per_sku_wape": 0.1016,
+          "mean_per_sku_r2": 0.9267,
+          "underprediction_rate": 0.4443
+        },
+        "RandomForest": {
+          "mean_per_sku_wape": 0.0886,
+          "mean_per_sku_r2": 0.9444,
+          "underprediction_rate": 0.4818
+        },
+        "XGBoost": {
+          "mean_per_sku_wape": 0.0799,
+          "mean_per_sku_r2": 0.954,
+          "underprediction_rate": 0.451
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# HospitalAgent — Consolidated Member 2 Limitations (STEP 12)
+
+1. **Synthetic Data Only (`is_clinically_validated=False`):** Trained/evaluated exclusively on seeded synthetic hospital operations (`seed=42`, `101..110`); not clinically validated.
+2. **Missing Shared Contracts:** `contracts/api_contracts.json` and `contracts/data_schema.json` remain unapproved; `max_weekly_hours=48h`, `12h` rest, and compatibility rules remain provisional synthetic policies.
+3. **No Independent Waiting-Time Forecast Model:** Waiting times are measured inside SimPy scenarios, not predicted by a standalone trained ML regressor.
+4. **Forecast Data & Target Weaknesses:** Zero historical inventory stockouts (stockouts are stress tests); stochastic 8% staff absences yield negative R²; unannounced surges underpredicted; `forecast_assisted` shares historical dataset window.
+5. **Audit Defects Logged for STEP 13:** (a) Unbounded `waiting_time_penalty_per_min=2` breaks lexicographic fulfillment dominance above ~49,925 min wait AND penalizes longer waiting time instead of rewarding queue aging (which favors fresher equal-priority requests over longer-waiting ones); (b) `waiting_list[:25]` global FIFO batch slice in `digital_twin.py` causes head-of-line starvation during prolonged multi-day saturation; (c) `solve_cp_model` previously timed only `solver.Solve` vs E2E baseline latency.
+6. **Pending Cross-Team Integration:** End-to-end LangGraph recommendation acceptance rates require live joint testing with Members 1 and 3.

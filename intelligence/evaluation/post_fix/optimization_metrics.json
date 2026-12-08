@@ -1,0 +1,455 @@
+{
+  "evaluation_timestamp_utc": "2026-12-08T10:14:24.369857+00:00",
+  "synthetic_only": true,
+  "is_clinically_validated": false,
+  "scenarios": {
+    "Scenario_A_Normal_Operations": {
+      "description": "Sufficient compatible beds, qualified staff, and equipment across departments.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 5,
+        "unfulfilled_requests": 0,
+        "fulfillment_rate": 1.0,
+        "bed_utilization_pct": 50.0,
+        "staff_coverage_count": 2,
+        "staff_workload_distribution": {
+          "min_hours": 32.0,
+          "mean_hours": 32.0,
+          "max_hours": 32.0
+        },
+        "equipment_utilization_pct": 50.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 6.814,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      },
+      "baseline": {
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 5,
+        "fulfillment_rate": 1.0,
+        "execution_time_ms": 1.156,
+        "hard_constraint_violations": 0,
+        "proposed_transfers": 0
+      }
+    },
+    "Scenario_B_Bed_Shortage": {
+      "description": "More eligible bed requests (5) than compatible available beds (3); FIFO baseline vs priority-weighted CP-SAT.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 3,
+        "unfulfilled_requests": 2,
+        "fulfillment_rate": 0.6,
+        "bed_utilization_pct": 80.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 3.68,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": 19.999999999999996,
+        "best_objective_bound": 19.999999999999996,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 3,
+        "unfulfilled_requests": 2,
+        "fulfillment_rate": 0.6,
+        "bed_utilization_pct": 80.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 1,
+        "execution_time_ms": 0.279,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_C_Staff_Shortage": {
+      "description": "Confirmed available qualified staff fewer than required shift slots (unconfirmed off-duty & on-leave rejected).",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 1,
+        "unfulfilled_requests": 2,
+        "fulfillment_rate": 0.3333,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 1,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 13.33,
+          "max_hours": 24.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 1.329,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": -1440.0,
+        "best_objective_bound": -1440.0,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 1,
+        "unfulfilled_requests": 2,
+        "fulfillment_rate": 0.3333,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 1,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 13.33,
+          "max_hours": 24.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 0.354,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_D_Working_Hour_Constraints": {
+      "description": "56h already-worked nurse excluded from new shifts (historical violation logged); 40h & 24h nurses balanced under 48h cap and 12h rest.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 2,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 0,
+        "fulfillment_rate": 1.0,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 2,
+        "staff_workload_distribution": {
+          "min_hours": 40.0,
+          "mean_hours": 45.33,
+          "max_hours": 56.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 2,
+        "execution_time_ms": 2.313,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 1,
+        "validation_passed": true,
+        "objective_value": -2725.0,
+        "best_objective_bound": -2725.0,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 2,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 0,
+        "fulfillment_rate": 1.0,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 2,
+        "staff_workload_distribution": {
+          "min_hours": 32.0,
+          "mean_hours": 45.33,
+          "max_hours": 56.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 1,
+        "execution_time_ms": 0.449,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 1,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      },
+      "staff_hours_detail": {
+        "NUR-D-OVER56": {
+          "prior_committed_hours": 56.0,
+          "newly_assigned_hours": 0.0,
+          "projected_weekly_hours": 56.0,
+          "weekly_limit_hours": 48.0,
+          "remaining_permitted_hours": 0.0
+        },
+        "NUR-D-AT40": {
+          "prior_committed_hours": 40.0,
+          "newly_assigned_hours": 0.0,
+          "projected_weekly_hours": 40.0,
+          "weekly_limit_hours": 48.0,
+          "remaining_permitted_hours": 8.0
+        },
+        "NUR-D-AT24": {
+          "prior_committed_hours": 24.0,
+          "newly_assigned_hours": 16.0,
+          "projected_weekly_hours": 40.0,
+          "weekly_limit_hours": 48.0,
+          "remaining_permitted_hours": 8.0
+        }
+      }
+    },
+    "Scenario_E_Equipment_Failure": {
+      "description": "Ventilators under maintenance/patient-support rejected; non-portable ER unit stays in ER; SURG portable transfers cleanly.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 2,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 0,
+        "fulfillment_rate": 1.0,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 75.0,
+        "proposed_transfers": 1,
+        "execution_time_ms": 1.626,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": -165.0,
+        "best_objective_bound": -165.0,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "COMPLETE",
+        "total_eligible_requests": 2,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 0,
+        "fulfillment_rate": 1.0,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 75.0,
+        "proposed_transfers": 1,
+        "execution_time_ms": 0.447,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_F_Emergency_Surge": {
+      "description": "3 simultaneous emergency bundles competing for 2 critical beds, doctors, nurses, and 2 ventilators; joint CP-SAT preserves critical bundles.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 1,
+        "fulfillment_rate": 0.6667,
+        "bed_utilization_pct": 66.67,
+        "staff_coverage_count": 4,
+        "staff_workload_distribution": {
+          "min_hours": 20.0,
+          "mean_hours": 20.0,
+          "max_hours": 20.0
+        },
+        "equipment_utilization_pct": 66.67,
+        "proposed_transfers": 0,
+        "execution_time_ms": 5.417,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": 16000.0,
+        "best_objective_bound": 16000.0,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 1,
+        "fulfillment_rate": 0.6667,
+        "bed_utilization_pct": 66.67,
+        "staff_coverage_count": 4,
+        "staff_workload_distribution": {
+          "min_hours": 20.0,
+          "mean_hours": 20.0,
+          "max_hours": 20.0
+        },
+        "equipment_utilization_pct": 66.67,
+        "proposed_transfers": 3,
+        "execution_time_ms": 0.691,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_G_Conflicting_Resource_Requests": {
+      "description": "3 departments request 2 scarce portable ventilators simultaneously; CP-SAT prioritizes highest external weights (ICU & ER).",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "OPTIMAL",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 1,
+        "fulfillment_rate": 0.6667,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 100.0,
+        "proposed_transfers": 2,
+        "execution_time_ms": 2.688,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": -330.0,
+        "best_objective_bound": -330.0,
+        "optimality_gap": 0.0
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "FEASIBLE",
+        "fulfillment_status": "PARTIAL",
+        "total_eligible_requests": 3,
+        "fulfilled_requests": 2,
+        "unfulfilled_requests": 1,
+        "fulfillment_rate": 0.6667,
+        "bed_utilization_pct": 0.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 100.0,
+        "proposed_transfers": 2,
+        "execution_time_ms": 0.393,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_H_Infeasible_Strict_State": {
+      "description": "Strict fulfillment mode with 5 requests and 3 compatible beds -> proven INFEASIBLE, 0 fabricated beds.",
+      "ortools": {
+        "solver_engine": "ortools_cp_sat",
+        "solver_status": "INFEASIBLE",
+        "fulfillment_status": "INFEASIBLE",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 0,
+        "unfulfilled_requests": 5,
+        "fulfillment_rate": 0.0,
+        "bed_utilization_pct": 20.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 1.168,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      },
+      "baseline": {
+        "solver_engine": "rule_based_greedy_baseline",
+        "solver_status": "INFEASIBLE",
+        "fulfillment_status": "INFEASIBLE",
+        "total_eligible_requests": 5,
+        "fulfilled_requests": 0,
+        "unfulfilled_requests": 5,
+        "fulfillment_rate": 0.0,
+        "bed_utilization_pct": 20.0,
+        "staff_coverage_count": 0,
+        "staff_workload_distribution": {
+          "min_hours": 0.0,
+          "mean_hours": 0.0,
+          "max_hours": 0.0
+        },
+        "equipment_utilization_pct": 0.0,
+        "proposed_transfers": 0,
+        "execution_time_ms": 0.258,
+        "hard_constraint_violations": 0,
+        "historical_violations_detected": 0,
+        "validation_passed": true,
+        "objective_value": null,
+        "best_objective_bound": null,
+        "optimality_gap": null
+      }
+    },
+    "Scenario_I_Missing_Policy": {
+      "description": "Unconfigured compatibility / staffing policies fail fast with MissingOptimizationPolicyError instead of inventing defaults.",
+      "expected_error_raised": true,
+      "error_type": "MissingOptimizationPolicyError",
+      "error_message": "Bed allocation requires 'bed_compatibility_rules' and 'critical_bed_policy_configured=True' in policy."
+    },
+    "Scenario_J_Stale_Snapshot_And_Revalidation": {
+      "description": "Detects stale snapshot age and rejects previously valid plan when live bed status changes to occupied.",
+      "stale_error_raised": true,
+      "stale_error_message": "Snapshot 'scen-A' is stale (180.0 mins old > 60.0 mins max).",
+      "revalidation_violations_detected": 1,
+      "revalidation_codes": [
+        "bed_occupied"
+      ]
+    }
+  },
+  "plot_paths": []
+}

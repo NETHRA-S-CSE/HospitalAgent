@@ -1,0 +1,147 @@
+{
+  "benchmark_config": {
+    "benchmark_version": "step12_benchmark_v1.0.0",
+    "exploratory_seed": 42,
+    "main_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "multiday_seeds": [
+      101,
+      102,
+      103
+    ],
+    "forecast_assisted_seeds": [
+      101,
+      102,
+      103
+    ],
+    "scenarios_24h": [
+      "normal_operations",
+      "emergency_surge",
+      "bed_shortage",
+      "staff_absence",
+      "equipment_failure",
+      "inventory_shortage",
+      "combined_crisis",
+      "capacity_expansion",
+      "prolonged_high_demand",
+      "infeasible_resource_state"
+    ],
+    "multiday_scenarios": [
+      "normal_operations",
+      "emergency_surge",
+      "combined_crisis",
+      "prolonged_high_demand"
+    ],
+    "main_duration_hours": 24.0,
+    "multiday_durations_hours": [
+      72.0,
+      168.0
+    ],
+    "multiday_batch_mins": 15.0,
+    "strategies": [
+      "rule_based",
+      "optimized"
+    ],
+    "scalability_request_counts": [
+      10,
+      25,
+      50,
+      100,
+      200
+    ],
+    "scalability_repeats": 3,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "solver_time_limit_seconds": 2.0,
+    "solver_num_workers": 1,
+    "metric_definitions": {
+      "admission_fulfillment_rate": "admitted_patients / total_incoming_requests",
+      "immediate_admission_rate": "admitted_with_zero_wait / total_incoming_requests",
+      "mean_admitted_waiting_time_mins": "mean waiting_time_mins among admitted patients only",
+      "mean_waiting_censored_elapsed_mins": "mean (duration_minutes - arrival_minute) among unresolved waiting patients",
+      "mean_all_arrival_restricted_waiting_time_mins": "mean (min(admitted_minute, duration_minutes) - arrival_minute) across all incoming arrivals",
+      "time_weighted_avg_queue_length": "integral(queue_length(t) dt) / duration_minutes",
+      "time_weighted_bed_utilization_pct": "integral(occupied_plus_reserved_beds(t) dt) / (total_physical_beds * duration_minutes) * 100",
+      "percentage_point_change": "optimized_rate_pct - baseline_rate_pct",
+      "relative_reduction_pct": "((baseline - optimized) / baseline) * 100 for lower-is-better metrics (null when baseline == 0)",
+      "relative_increase_pct": "((optimized - baseline) / baseline) * 100 for higher-is-better metrics (null when baseline == 0)"
+    }
+  },
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "dependency_versions": {
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "ortools": "9.15.6755",
+      "simpy": "4.1.2",
+      "pydantic": "2.14.4",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0"
+    },
+    "input_dataset_fingerprint_sha256": "b088fc9cc274d83c0f8e353aa3268ca817319a31612eef08082d8fb6336f9274",
+    "raw_table_row_counts": {
+      "departments": 5,
+      "beds": 130,
+      "staff_members": 78,
+      "staff_shift_history": 28470,
+      "equipment_items": 68,
+      "equipment_availability_history": 24820,
+      "inventory_items": 8,
+      "inventory_consumption_history": 14600,
+      "patient_admissions": 25671,
+      "bed_occupancy_history": 43800,
+      "emergency_demand_history": 8760,
+      "waiting_time_observations": 21918
+    },
+    "trained_models": {
+      "bed_forecast": {
+        "model_version": "bed_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "d00eb95de1879c44bd640229d40fe41b27718e3bf6f402df03017ae16a811147",
+        "test_date_range": [
+          "2026-10-14 06:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "admission_forecast": {
+        "model_version": "admission_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "87cd60c3867328ae18dbdb8ab36b60ac0ade94304e9e8c6cf0c4aaf85b453cae",
+        "test_date_range": [
+          "2026-10-14 06:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "staff_forecast": {
+        "model_version": "staff_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "457fe564d1db1d637793978b0c55bba6f1ba1f26f32ab6a997405071acf0f768",
+        "test_date_range": [
+          "2026-10-14 07:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "inventory_forecast": {
+        "model_version": "inventory_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "ab5573ac29dc0000e14e0719d8865811d7b8f35e78001413febde6610afac9d0",
+        "test_date_range": [
+          "2026-10-14 00:00:00+00:00",
+          "2026-11-30 00:00:00+00:00"
+        ]
+      }
+    },
+    "config_fingerprint_sha256": "cd38c31a015aca5a41115be459f00e96a36e8b07f8b868294d2881db51fdf826"
+  }
+}

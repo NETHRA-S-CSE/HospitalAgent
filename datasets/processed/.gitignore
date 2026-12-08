@@ -1,0 +1,5 @@
+# Ignore generated processed datasets; preserve .gitkeep and docs
+*
+!.gitignore
+!.gitkeep
+!*.md

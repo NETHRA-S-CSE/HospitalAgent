@@ -1,0 +1,824 @@
+{
+  "model_version": "bed_xgb_v1.0.0",
+  "architecture": "Pooled cross-department direct multi-horizon XGBRegressor models (separate model per target and horizon; one-hot department indicators + capacity features).",
+  "target_definitions": {
+    "occupied_beds": "Instantaneous occupied bed count at issue_timestamp + horizon hours, clipped to [0, total_capacity].",
+    "unmet_bed_demand": "Hourly rejected/overflow arrival requests during [target_ts, target_ts + 1h), rounded >= 0."
+  },
+  "raw_feature_names": [
+    "department_id",
+    "department_code",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "total_capacity",
+    "occupied_beds",
+    "available_beds",
+    "reserved_beds",
+    "maintenance_beds",
+    "occupancy_rate_pct",
+    "admissions_count",
+    "discharges_count",
+    "unmet_bed_demand",
+    "surge_active",
+    "occupied_beds_lag_1h",
+    "occupied_beds_lag_3h",
+    "occupied_beds_lag_6h",
+    "occupied_beds_lag_12h",
+    "occupied_beds_lag_24h",
+    "occupied_beds_lag_48h",
+    "occupied_beds_lag_168h",
+    "occupied_beds_roll_mean_3h",
+    "occupied_beds_roll_std_3h",
+    "occupied_beds_roll_mean_6h",
+    "occupied_beds_roll_std_6h",
+    "occupied_beds_roll_mean_12h",
+    "occupied_beds_roll_std_12h",
+    "occupied_beds_roll_mean_24h",
+    "occupied_beds_roll_std_24h",
+    "occupied_beds_roll_mean_168h",
+    "occupied_beds_roll_std_168h",
+    "admissions_count_lag_1h",
+    "admissions_count_lag_3h",
+    "admissions_count_lag_6h",
+    "admissions_count_lag_12h",
+    "admissions_count_lag_24h",
+    "admissions_count_lag_48h",
+    "admissions_count_lag_168h",
+    "admissions_count_roll_mean_3h",
+    "admissions_count_roll_std_3h",
+    "admissions_count_roll_mean_6h",
+    "admissions_count_roll_std_6h",
+    "admissions_count_roll_mean_12h",
+    "admissions_count_roll_std_12h",
+    "admissions_count_roll_mean_24h",
+    "admissions_count_roll_std_24h",
+    "admissions_count_roll_mean_168h",
+    "admissions_count_roll_std_168h",
+    "discharges_count_lag_1h",
+    "discharges_count_lag_3h",
+    "discharges_count_lag_6h",
+    "discharges_count_lag_12h",
+    "discharges_count_lag_24h",
+    "discharges_count_lag_48h",
+    "discharges_count_lag_168h",
+    "discharges_count_roll_mean_3h",
+    "discharges_count_roll_std_3h",
+    "discharges_count_roll_mean_6h",
+    "discharges_count_roll_std_6h",
+    "discharges_count_roll_mean_12h",
+    "discharges_count_roll_std_12h",
+    "discharges_count_roll_mean_24h",
+    "discharges_count_roll_std_24h",
+    "discharges_count_roll_mean_168h",
+    "discharges_count_roll_std_168h",
+    "unmet_bed_demand_lag_1h",
+    "unmet_bed_demand_lag_3h",
+    "unmet_bed_demand_lag_6h",
+    "unmet_bed_demand_lag_12h",
+    "unmet_bed_demand_lag_24h",
+    "unmet_bed_demand_lag_48h",
+    "unmet_bed_demand_lag_168h",
+    "unmet_bed_demand_roll_mean_3h",
+    "unmet_bed_demand_roll_std_3h",
+    "unmet_bed_demand_roll_mean_6h",
+    "unmet_bed_demand_roll_std_6h",
+    "unmet_bed_demand_roll_mean_12h",
+    "unmet_bed_demand_roll_std_12h",
+    "unmet_bed_demand_roll_mean_24h",
+    "unmet_bed_demand_roll_std_24h",
+    "unmet_bed_demand_roll_mean_168h",
+    "unmet_bed_demand_roll_std_168h"
+  ],
+  "encoded_feature_names": [
+    "department_id",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "total_capacity",
+    "occupied_beds",
+    "available_beds",
+    "reserved_beds",
+    "maintenance_beds",
+    "occupancy_rate_pct",
+    "admissions_count",
+    "discharges_count",
+    "unmet_bed_demand",
+    "surge_active",
+    "occupied_beds_lag_1h",
+    "occupied_beds_lag_3h",
+    "occupied_beds_lag_6h",
+    "occupied_beds_lag_12h",
+    "occupied_beds_lag_24h",
+    "occupied_beds_lag_48h",
+    "occupied_beds_lag_168h",
+    "occupied_beds_roll_mean_3h",
+    "occupied_beds_roll_std_3h",
+    "occupied_beds_roll_mean_6h",
+    "occupied_beds_roll_std_6h",
+    "occupied_beds_roll_mean_12h",
+    "occupied_beds_roll_std_12h",
+    "occupied_beds_roll_mean_24h",
+    "occupied_beds_roll_std_24h",
+    "occupied_beds_roll_mean_168h",
+    "occupied_beds_roll_std_168h",
+    "admissions_count_lag_1h",
+    "admissions_count_lag_3h",
+    "admissions_count_lag_6h",
+    "admissions_count_lag_12h",
+    "admissions_count_lag_24h",
+    "admissions_count_lag_48h",
+    "admissions_count_lag_168h",
+    "admissions_count_roll_mean_3h",
+    "admissions_count_roll_std_3h",
+    "admissions_count_roll_mean_6h",
+    "admissions_count_roll_std_6h",
+    "admissions_count_roll_mean_12h",
+    "admissions_count_roll_std_12h",
+    "admissions_count_roll_mean_24h",
+    "admissions_count_roll_std_24h",
+    "admissions_count_roll_mean_168h",
+    "admissions_count_roll_std_168h",
+    "discharges_count_lag_1h",
+    "discharges_count_lag_3h",
+    "discharges_count_lag_6h",
+    "discharges_count_lag_12h",
+    "discharges_count_lag_24h",
+    "discharges_count_lag_48h",
+    "discharges_count_lag_168h",
+    "discharges_count_roll_mean_3h",
+    "discharges_count_roll_std_3h",
+    "discharges_count_roll_mean_6h",
+    "discharges_count_roll_std_6h",
+    "discharges_count_roll_mean_12h",
+    "discharges_count_roll_std_12h",
+    "discharges_count_roll_mean_24h",
+    "discharges_count_roll_std_24h",
+    "discharges_count_roll_mean_168h",
+    "discharges_count_roll_std_168h",
+    "unmet_bed_demand_lag_1h",
+    "unmet_bed_demand_lag_3h",
+    "unmet_bed_demand_lag_6h",
+    "unmet_bed_demand_lag_12h",
+    "unmet_bed_demand_lag_24h",
+    "unmet_bed_demand_lag_48h",
+    "unmet_bed_demand_lag_168h",
+    "unmet_bed_demand_roll_mean_3h",
+    "unmet_bed_demand_roll_std_3h",
+    "unmet_bed_demand_roll_mean_6h",
+    "unmet_bed_demand_roll_std_6h",
+    "unmet_bed_demand_roll_mean_12h",
+    "unmet_bed_demand_roll_std_12h",
+    "unmet_bed_demand_roll_mean_24h",
+    "unmet_bed_demand_roll_std_24h",
+    "unmet_bed_demand_roll_mean_168h",
+    "unmet_bed_demand_roll_std_168h",
+    "dept_ER",
+    "dept_ICU",
+    "dept_MED",
+    "dept_PED",
+    "dept_SURG"
+  ],
+  "forecast_horizons": [
+    1,
+    6,
+    12,
+    24
+  ],
+  "supported_departments": [
+    "ER",
+    "ICU",
+    "MED",
+    "PED",
+    "SURG"
+  ],
+  "sample_counts": {
+    "train": 29700,
+    "validation": 6450,
+    "test": 6450
+  },
+  "date_ranges": {
+    "train": [
+      "2025-12-15 00:00:00+00:00",
+      "2026-08-19 11:00:00+00:00"
+    ],
+    "validation": [
+      "2026-08-20 12:00:00+00:00",
+      "2026-10-13 05:00:00+00:00"
+    ],
+    "test": [
+      "2026-10-14 06:00:00+00:00",
+      "2026-12-06 23:00:00+00:00"
+    ]
+  },
+  "random_seed": 42,
+  "training_duration_seconds": 215.96,
+  "selected_hyperparameters": {
+    "occupied_beds_1h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 141
+    },
+    "occupied_beds_6h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 1,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 103
+    },
+    "occupied_beds_12h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 1,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 60
+    },
+    "occupied_beds_24h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 1,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 48
+    },
+    "unmet_bed_demand_1h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 1,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 115
+    },
+    "unmet_bed_demand_6h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 115
+    },
+    "unmet_bed_demand_12h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 77
+    },
+    "unmet_bed_demand_24h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 144
+    }
+  },
+  "event_thresholds": {
+    "1": 0.18,
+    "6": 0.08,
+    "12": 0.08,
+    "24": 0.12
+  },
+  "validation_metrics": {
+    "occupied_beds_1h": {
+      "val_mae": 0.6726,
+      "val_rmse": 1.0533
+    },
+    "occupied_beds_6h": {
+      "val_mae": 1.7753,
+      "val_rmse": 2.3521
+    },
+    "occupied_beds_12h": {
+      "val_mae": 2.289,
+      "val_rmse": 2.9528
+    },
+    "occupied_beds_24h": {
+      "val_mae": 2.715,
+      "val_rmse": 3.4419
+    },
+    "unmet_bed_demand_1h": {
+      "val_mae": 0.0194,
+      "val_rmse": 0.1721,
+      "selected_event_threshold": 0.18,
+      "val_event_detection": {
+        "positive_events": 86,
+        "precision": 0.2706,
+        "recall": 0.5349,
+        "f1": 0.3594,
+        "false_negatives": 40
+      }
+    },
+    "unmet_bed_demand_6h": {
+      "val_mae": 0.0181,
+      "val_rmse": 0.1739,
+      "selected_event_threshold": 0.08,
+      "val_event_detection": {
+        "positive_events": 86,
+        "precision": 0.0294,
+        "recall": 0.0698,
+        "f1": 0.0414,
+        "false_negatives": 80
+      }
+    },
+    "unmet_bed_demand_12h": {
+      "val_mae": 0.0181,
+      "val_rmse": 0.1739,
+      "selected_event_threshold": 0.08,
+      "val_event_detection": {
+        "positive_events": 86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_negatives": 86
+      }
+    },
+    "unmet_bed_demand_24h": {
+      "val_mae": 0.0181,
+      "val_rmse": 0.1739,
+      "selected_event_threshold": 0.12,
+      "val_event_detection": {
+        "positive_events": 86,
+        "precision": 0.0513,
+        "recall": 0.0465,
+        "f1": 0.0488,
+        "false_negatives": 82
+      }
+    }
+  },
+  "dependency_versions": {
+    "python-dateutil": "4.0.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "preprocessing_config": {
+    "hourly_horizons": [
+      1,
+      6,
+      12,
+      24
+    ],
+    "hourly_lags": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      168
+    ],
+    "hourly_rolling_windows": [
+      3,
+      6,
+      12,
+      24,
+      168
+    ]
+  },
+  "dataset_fingerprint_sha256": "d00eb95de1879c44bd640229d40fe41b27718e3bf6f402df03017ae16a811147",
+  "artifacts": {
+    "occupied_beds_1h": {
+      "filename": "xgb_occupied_beds_1h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_occupied_beds_1h.joblib",
+      "target_column": "target_occupied_beds_1h",
+      "horizon_hours": 1
+    },
+    "occupied_beds_6h": {
+      "filename": "xgb_occupied_beds_6h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_occupied_beds_6h.joblib",
+      "target_column": "target_occupied_beds_6h",
+      "horizon_hours": 6
+    },
+    "occupied_beds_12h": {
+      "filename": "xgb_occupied_beds_12h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_occupied_beds_12h.joblib",
+      "target_column": "target_occupied_beds_12h",
+      "horizon_hours": 12
+    },
+    "occupied_beds_24h": {
+      "filename": "xgb_occupied_beds_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_occupied_beds_24h.joblib",
+      "target_column": "target_occupied_beds_24h",
+      "horizon_hours": 24
+    },
+    "unmet_bed_demand_1h": {
+      "filename": "xgb_unmet_bed_demand_1h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_unmet_bed_demand_1h.joblib",
+      "target_column": "target_unmet_bed_demand_1h",
+      "horizon_hours": 1
+    },
+    "unmet_bed_demand_6h": {
+      "filename": "xgb_unmet_bed_demand_6h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_unmet_bed_demand_6h.joblib",
+      "target_column": "target_unmet_bed_demand_6h",
+      "horizon_hours": 6
+    },
+    "unmet_bed_demand_12h": {
+      "filename": "xgb_unmet_bed_demand_12h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_unmet_bed_demand_12h.joblib",
+      "target_column": "target_unmet_bed_demand_12h",
+      "horizon_hours": 12
+    },
+    "unmet_bed_demand_24h": {
+      "filename": "xgb_unmet_bed_demand_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_unmet_bed_demand_24h.joblib",
+      "target_column": "target_unmet_bed_demand_24h",
+      "horizon_hours": 24
+    }
+  },
+  "generated_at_utc": "2026-12-08T07:06:55.176538+00:00",
+  "known_limitations": [
+    "Trained on 365-day synthetic operational data (seed=42); not clinically validated.",
+    "unmet_bed_demand overflow rate is sparse (~1% overall, 0 test positives in MED).",
+    "Assumes caller-supplied physical total_capacity unless explicit schedule changes are provided."
+  ],
+  "test_evaluation_summary": {
+    "test_observations": 6450,
+    "best_model_by_target_horizon": {
+      "occupied_beds_1h": "XGBoost",
+      "occupied_beds_6h": "XGBoost",
+      "occupied_beds_12h": "XGBoost",
+      "occupied_beds_24h": "XGBoost",
+      "unmet_bed_demand_1h": "XGBoost",
+      "unmet_bed_demand_6h": "XGBoost",
+      "unmet_bed_demand_12h": "XGBoost",
+      "unmet_bed_demand_24h": "XGBoost"
+    },
+    "occupied_beds_overall": {
+      "1": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 0.6626,
+          "rmse": 1.0697,
+          "wape": 0.0372,
+          "r2": 0.9869,
+          "mape_nonzero_pct": 4.47,
+          "mape_excluded_zero_targets": 0
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.1598,
+          "rmse": 4.1283,
+          "wape": 0.1773,
+          "r2": 0.8046,
+          "mape_nonzero_pct": 20.96,
+          "mape_excluded_zero_targets": 0
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.6622,
+          "rmse": 1.0575,
+          "wape": 0.0372,
+          "r2": 0.9872,
+          "mape_nonzero_pct": 4.44,
+          "mape_excluded_zero_targets": 0
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.6566,
+          "rmse": 1.045,
+          "wape": 0.0368,
+          "r2": 0.9875,
+          "mape_nonzero_pct": 4.46,
+          "mape_excluded_zero_targets": 0
+        }
+      },
+      "6": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 2.0617,
+          "rmse": 2.8384,
+          "wape": 0.1157,
+          "r2": 0.9075,
+          "mape_nonzero_pct": 14.12,
+          "mape_excluded_zero_targets": 0
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.1499,
+          "rmse": 4.1189,
+          "wape": 0.1768,
+          "r2": 0.8052,
+          "mape_nonzero_pct": 20.92,
+          "mape_excluded_zero_targets": 0
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 1.7715,
+          "rmse": 2.3685,
+          "wape": 0.0994,
+          "r2": 0.9356,
+          "mape_nonzero_pct": 11.98,
+          "mape_excluded_zero_targets": 0
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 1.7118,
+          "rmse": 2.2927,
+          "wape": 0.0961,
+          "r2": 0.9396,
+          "mape_nonzero_pct": 11.68,
+          "mape_excluded_zero_targets": 0
+        }
+      },
+      "12": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 2.7823,
+          "rmse": 3.7471,
+          "wape": 0.1563,
+          "r2": 0.8384,
+          "mape_nonzero_pct": 19.25,
+          "mape_excluded_zero_targets": 0
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.1411,
+          "rmse": 4.1025,
+          "wape": 0.1765,
+          "r2": 0.8063,
+          "mape_nonzero_pct": 20.92,
+          "mape_excluded_zero_targets": 0
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 2.2288,
+          "rmse": 2.9003,
+          "wape": 0.1252,
+          "r2": 0.9032,
+          "mape_nonzero_pct": 15.28,
+          "mape_excluded_zero_targets": 0
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 2.1595,
+          "rmse": 2.8145,
+          "wape": 0.1213,
+          "r2": 0.9088,
+          "mape_nonzero_pct": 15.08,
+          "mape_excluded_zero_targets": 0
+        }
+      },
+      "24": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 3.1327,
+          "rmse": 4.0865,
+          "wape": 0.1762,
+          "r2": 0.8065,
+          "mape_nonzero_pct": 20.93,
+          "mape_excluded_zero_targets": 0
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.1327,
+          "rmse": 4.0865,
+          "wape": 0.1762,
+          "r2": 0.8065,
+          "mape_nonzero_pct": 20.93,
+          "mape_excluded_zero_targets": 0
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 2.6546,
+          "rmse": 3.4462,
+          "wape": 0.1493,
+          "r2": 0.8624,
+          "mape_nonzero_pct": 18.42,
+          "mape_excluded_zero_targets": 0
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 2.6149,
+          "rmse": 3.3513,
+          "wape": 0.1471,
+          "r2": 0.8699,
+          "mape_nonzero_pct": 18.5,
+          "mape_excluded_zero_targets": 0
+        }
+      }
+    },
+    "unmet_bed_demand_overall": {
+      "1": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 0.0242,
+          "rmse": 0.212,
+          "wape": 1.6082,
+          "r2": -0.6152,
+          "mape_nonzero_pct": 85.42,
+          "mape_excluded_zero_targets": 6382
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.0288,
+          "rmse": 0.2303,
+          "wape": 1.9175,
+          "r2": -0.9049,
+          "mape_nonzero_pct": 100.25,
+          "mape_excluded_zero_targets": 6382
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.0206,
+          "rmse": 0.1774,
+          "wape": 1.3711,
+          "r2": -0.1307,
+          "mape_nonzero_pct": 80.15,
+          "mape_excluded_zero_targets": 6382
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.0166,
+          "rmse": 0.1666,
+          "wape": 1.1031,
+          "r2": 0.003,
+          "mape_nonzero_pct": 91.54,
+          "mape_excluded_zero_targets": 6382
+        }
+      },
+      "6": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 0.0295,
+          "rmse": 0.2356,
+          "wape": 1.9588,
+          "r2": -0.994,
+          "mape_nonzero_pct": 97.06,
+          "mape_excluded_zero_targets": 6382
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.0288,
+          "rmse": 0.2303,
+          "wape": 1.9175,
+          "r2": -0.9049,
+          "mape_nonzero_pct": 100.25,
+          "mape_excluded_zero_targets": 6382
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.0175,
+          "rmse": 0.1748,
+          "wape": 1.1649,
+          "r2": -0.0972,
+          "mape_nonzero_pct": 100.0,
+          "mape_excluded_zero_targets": 6382
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.015,
+          "rmse": 0.1675,
+          "wape": 1.0,
+          "r2": -0.0081,
+          "mape_nonzero_pct": 100.0,
+          "mape_excluded_zero_targets": 6382
+        }
+      },
+      "12": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 0.029,
+          "rmse": 0.2306,
+          "wape": 2.0326,
+          "r2": -1.1083,
+          "mape_nonzero_pct": 98.48,
+          "mape_excluded_zero_targets": 6384
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.0281,
+          "rmse": 0.2245,
+          "wape": 1.9674,
+          "r2": -0.9977,
+          "mape_nonzero_pct": 100.25,
+          "mape_excluded_zero_targets": 6384
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.0158,
+          "rmse": 0.1633,
+          "wape": 1.1087,
+          "r2": -0.0572,
+          "mape_nonzero_pct": 97.73,
+          "mape_excluded_zero_targets": 6384
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.0143,
+          "rmse": 0.1595,
+          "wape": 1.0,
+          "r2": -0.0081,
+          "mape_nonzero_pct": 100.0,
+          "mape_excluded_zero_targets": 6384
+        }
+      },
+      "24": {
+        "Persistence": {
+          "n_observations": 6450,
+          "mae": 0.0281,
+          "rmse": 0.2245,
+          "wape": 1.9674,
+          "r2": -0.9977,
+          "mape_nonzero_pct": 100.25,
+          "mape_excluded_zero_targets": 6384
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.0281,
+          "rmse": 0.2245,
+          "wape": 1.9674,
+          "r2": -0.9977,
+          "mape_nonzero_pct": 100.25,
+          "mape_excluded_zero_targets": 6384
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.015,
+          "rmse": 0.1619,
+          "wape": 1.0543,
+          "r2": -0.0388,
+          "mape_nonzero_pct": 100.0,
+          "mape_excluded_zero_targets": 6384
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.0143,
+          "rmse": 0.1595,
+          "wape": 1.0,
+          "r2": -0.0081,
+          "mape_nonzero_pct": 100.0,
+          "mape_excluded_zero_targets": 6384
+        }
+      }
+    }
+  }
+}

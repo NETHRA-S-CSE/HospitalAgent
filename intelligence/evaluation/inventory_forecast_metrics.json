@@ -1,0 +1,2668 @@
+{
+  "model_version": "inventory_xgb_v1.0.0",
+  "selected_architecture": "pooled",
+  "test_observations": 1920,
+  "test_date_range": [
+    "2026-10-14 00:00:00+00:00",
+    "2026-11-30 00:00:00+00:00"
+  ],
+  "best_model_by_horizon": {
+    "1d": "XGBoost",
+    "3d": "XGBoost",
+    "7d": "XGBoost"
+  },
+  "results": {
+    "by_horizon": {
+      "1": {
+        "best_model_by_mean_wape": "XGBoost",
+        "scale_normalized_overall": {
+          "PrevDayPersistence": {
+            "mean_per_sku_wape": 0.2337,
+            "mean_per_sku_r2": 0.622,
+            "underprediction_rate": 0.3297
+          },
+          "Historical7dAverage": {
+            "mean_per_sku_wape": 0.1905,
+            "mean_per_sku_r2": 0.7395,
+            "underprediction_rate": 0.3036
+          },
+          "SeasonalNaive7d": {
+            "mean_per_sku_wape": 0.2467,
+            "mean_per_sku_r2": 0.5873,
+            "underprediction_rate": 0.3563
+          },
+          "RandomForest": {
+            "mean_per_sku_wape": 0.1792,
+            "mean_per_sku_r2": 0.7631,
+            "underprediction_rate": 0.2875
+          },
+          "XGBoost": {
+            "mean_per_sku_wape": 0.1786,
+            "mean_per_sku_r2": 0.7644,
+            "underprediction_rate": 0.2797
+          }
+        },
+        "by_sku": {
+          "SUP-BCT-008": {
+            "unit": "tubes",
+            "category": "diagnostics",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 3.3125,
+                "rmse": 4.6632,
+                "wape": 0.2512,
+                "r2": 0.6107,
+                "mape_nonzero_pct": 27.24,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0625,
+                "underprediction_rate": 0.425
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 2.5083,
+                "rmse": 3.5059,
+                "wape": 0.1902,
+                "r2": 0.7799,
+                "mape_nonzero_pct": 20.99,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1,
+                "underprediction_rate": 0.3708
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 3.575,
+                "rmse": 4.8218,
+                "wape": 0.2711,
+                "r2": 0.5837,
+                "mape_nonzero_pct": 30.86,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0667,
+                "underprediction_rate": 0.4833
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 2.525,
+                "rmse": 3.3776,
+                "wape": 0.1915,
+                "r2": 0.7957,
+                "mape_nonzero_pct": 21.65,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.175,
+                "underprediction_rate": 0.4042
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 2.4708,
+                "rmse": 3.377,
+                "wape": 0.1874,
+                "r2": 0.7958,
+                "mape_nonzero_pct": 20.9,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1792,
+                "underprediction_rate": 0.3958
+              }
+            }
+          },
+          "SUP-GLV-001": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 1.7542,
+                "rmse": 2.4126,
+                "wape": 0.2184,
+                "r2": 0.691,
+                "mape_nonzero_pct": 26.16,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0375,
+                "underprediction_rate": 0.4208
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.4208,
+                "rmse": 1.944,
+                "wape": 0.1769,
+                "r2": 0.7994,
+                "mape_nonzero_pct": 20.59,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0125,
+                "underprediction_rate": 0.3708
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.8667,
+                "rmse": 2.5528,
+                "wape": 0.2324,
+                "r2": 0.6541,
+                "mape_nonzero_pct": 27.23,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0,
+                "underprediction_rate": 0.4375
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.3625,
+                "rmse": 1.8786,
+                "wape": 0.1696,
+                "r2": 0.8127,
+                "mape_nonzero_pct": 20.26,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0625,
+                "underprediction_rate": 0.3333
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.325,
+                "rmse": 1.8552,
+                "wape": 0.1649,
+                "r2": 0.8173,
+                "mape_nonzero_pct": 19.27,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0417,
+                "underprediction_rate": 0.3542
+              }
+            }
+          },
+          "SUP-IVF-004": {
+            "unit": "bags",
+            "category": "iv_fluids",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 1.4958,
+                "rmse": 2.0787,
+                "wape": 0.2509,
+                "r2": 0.595,
+                "mape_nonzero_pct": 26.36,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0208,
+                "underprediction_rate": 0.3708
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.1708,
+                "rmse": 1.7308,
+                "wape": 0.1964,
+                "r2": 0.7192,
+                "mape_nonzero_pct": 21.12,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0208,
+                "underprediction_rate": 0.3208
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.5542,
+                "rmse": 2.2314,
+                "wape": 0.2607,
+                "r2": 0.5333,
+                "mape_nonzero_pct": 28.22,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.3917
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.0958,
+                "rmse": 1.6444,
+                "wape": 0.1838,
+                "r2": 0.7465,
+                "mape_nonzero_pct": 19.97,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0125,
+                "underprediction_rate": 0.3208
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.0875,
+                "rmse": 1.6292,
+                "wape": 0.1824,
+                "r2": 0.7512,
+                "mape_nonzero_pct": 19.75,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0208,
+                "underprediction_rate": 0.3083
+              }
+            }
+          },
+          "SUP-MSK-002": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 0.7708,
+                "rmse": 1.1124,
+                "wape": 0.2245,
+                "r2": 0.6045,
+                "mape_nonzero_pct": 27.06,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0125,
+                "underprediction_rate": 0.2833
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 0.6167,
+                "rmse": 0.9083,
+                "wape": 0.1796,
+                "r2": 0.7363,
+                "mape_nonzero_pct": 23.22,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0,
+                "underprediction_rate": 0.2583
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 0.7708,
+                "rmse": 1.1049,
+                "wape": 0.2245,
+                "r2": 0.6098,
+                "mape_nonzero_pct": 28.74,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0208,
+                "underprediction_rate": 0.2958
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 0.625,
+                "rmse": 0.9174,
+                "wape": 0.182,
+                "r2": 0.731,
+                "mape_nonzero_pct": 22.79,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.025,
+                "underprediction_rate": 0.2667
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.5917,
+                "rmse": 0.8708,
+                "wape": 0.1723,
+                "r2": 0.7576,
+                "mape_nonzero_pct": 22.77,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0667,
+                "underprediction_rate": 0.2208
+              }
+            }
+          },
+          "SUP-OXY-006": {
+            "unit": "units",
+            "category": "respiratory",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 0.6917,
+                "rmse": 1.0042,
+                "wape": 0.2164,
+                "r2": 0.644,
+                "mape_nonzero_pct": 24.5,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0,
+                "underprediction_rate": 0.2625
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 0.65,
+                "rmse": 0.8944,
+                "wape": 0.2034,
+                "r2": 0.7176,
+                "mape_nonzero_pct": 23.63,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0167,
+                "underprediction_rate": 0.3042
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 0.7625,
+                "rmse": 1.0665,
+                "wape": 0.2386,
+                "r2": 0.5984,
+                "mape_nonzero_pct": 28.31,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0292,
+                "underprediction_rate": 0.3042
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 0.5417,
+                "rmse": 0.8165,
+                "wape": 0.1695,
+                "r2": 0.7646,
+                "mape_nonzero_pct": 18.21,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.1417,
+                "underprediction_rate": 0.3083
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.55,
+                "rmse": 0.8114,
+                "wape": 0.1721,
+                "r2": 0.7676,
+                "mape_nonzero_pct": 20.63,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.075,
+                "underprediction_rate": 0.2875
+              }
+            }
+          },
+          "SUP-SAN-007": {
+            "unit": "bottles",
+            "category": "hygiene",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 0.4333,
+                "rmse": 0.6952,
+                "wape": 0.2,
+                "r2": 0.5963,
+                "mape_nonzero_pct": 21.53,
+                "mape_excluded_zero_targets": 1,
+                "mean_signed_error": 0.0167,
+                "underprediction_rate": 0.1958
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 0.3958,
+                "rmse": 0.6551,
+                "wape": 0.1827,
+                "r2": 0.6415,
+                "mape_nonzero_pct": 19.76,
+                "mape_excluded_zero_targets": 1,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.1875
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 0.4542,
+                "rmse": 0.7274,
+                "wape": 0.2096,
+                "r2": 0.558,
+                "mape_nonzero_pct": 21.92,
+                "mape_excluded_zero_targets": 1,
+                "mean_signed_error": 0.0375,
+                "underprediction_rate": 0.1958
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 0.3458,
+                "rmse": 0.6021,
+                "wape": 0.1596,
+                "r2": 0.6972,
+                "mape_nonzero_pct": 17.65,
+                "mape_excluded_zero_targets": 1,
+                "mean_signed_error": 0.0625,
+                "underprediction_rate": 0.1375
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.375,
+                "rmse": 0.6325,
+                "wape": 0.1731,
+                "r2": 0.6659,
+                "mape_nonzero_pct": 20.7,
+                "mape_excluded_zero_targets": 1,
+                "mean_signed_error": 0.1083,
+                "underprediction_rate": 0.125
+              }
+            }
+          },
+          "SUP-SUT-005": {
+            "unit": "packs",
+            "category": "surgical",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 0.6542,
+                "rmse": 0.9725,
+                "wape": 0.2661,
+                "r2": 0.6227,
+                "mape_nonzero_pct": 28.47,
+                "mape_excluded_zero_targets": 7,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.2542
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 0.5,
+                "rmse": 0.7853,
+                "wape": 0.2034,
+                "r2": 0.754,
+                "mape_nonzero_pct": 22.99,
+                "mape_excluded_zero_targets": 7,
+                "mean_signed_error": 0.05,
+                "underprediction_rate": 0.1875
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 0.6667,
+                "rmse": 1.0083,
+                "wape": 0.2712,
+                "r2": 0.5944,
+                "mape_nonzero_pct": 29.26,
+                "mape_excluded_zero_targets": 7,
+                "mean_signed_error": -0.0083,
+                "underprediction_rate": 0.2875
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 0.4875,
+                "rmse": 0.7665,
+                "wape": 0.1983,
+                "r2": 0.7656,
+                "mape_nonzero_pct": 22.59,
+                "mape_excluded_zero_targets": 7,
+                "mean_signed_error": 0.1375,
+                "underprediction_rate": 0.1458
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.475,
+                "rmse": 0.7583,
+                "wape": 0.1932,
+                "r2": 0.7706,
+                "mape_nonzero_pct": 23.13,
+                "mape_excluded_zero_targets": 7,
+                "mean_signed_error": 0.1667,
+                "underprediction_rate": 0.125
+              }
+            }
+          },
+          "SUP-SYR-003": {
+            "unit": "units",
+            "category": "consumables",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 4.6042,
+                "rmse": 6.4236,
+                "wape": 0.2423,
+                "r2": 0.6116,
+                "mape_nonzero_pct": 25.22,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.425
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 3.6375,
+                "rmse": 4.9653,
+                "wape": 0.1914,
+                "r2": 0.768,
+                "mape_nonzero_pct": 21.6,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0292,
+                "underprediction_rate": 0.4292
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 5.05,
+                "rmse": 6.7872,
+                "wape": 0.2658,
+                "r2": 0.5664,
+                "mape_nonzero_pct": 29.64,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1,
+                "underprediction_rate": 0.4542
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 3.4125,
+                "rmse": 4.7068,
+                "wape": 0.1796,
+                "r2": 0.7915,
+                "mape_nonzero_pct": 20.16,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0958,
+                "underprediction_rate": 0.3833
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 3.4792,
+                "rmse": 4.7342,
+                "wape": 0.1831,
+                "r2": 0.7891,
+                "mape_nonzero_pct": 20.62,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.3208,
+                "underprediction_rate": 0.4208
+              }
+            }
+          }
+        },
+        "by_department": {
+          "ER": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2297,
+                "underprediction_rate": 0.3932
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1854,
+                "underprediction_rate": 0.3828
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2457,
+                "underprediction_rate": 0.4323
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1743,
+                "underprediction_rate": 0.4271
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1723,
+                "underprediction_rate": 0.4036
+              }
+            }
+          },
+          "ICU": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.253,
+                "underprediction_rate": 0.2396
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.2168,
+                "underprediction_rate": 0.2188
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.3298,
+                "underprediction_rate": 0.3203
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.2038,
+                "underprediction_rate": 0.1979
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.2105,
+                "underprediction_rate": 0.1953
+              }
+            }
+          },
+          "MED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1937,
+                "underprediction_rate": 0.3516
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1618,
+                "underprediction_rate": 0.3151
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2072,
+                "underprediction_rate": 0.3229
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1636,
+                "underprediction_rate": 0.2734
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.159,
+                "underprediction_rate": 0.2812
+              }
+            }
+          },
+          "PED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2951,
+                "underprediction_rate": 0.3464
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.2461,
+                "underprediction_rate": 0.3438
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.284,
+                "underprediction_rate": 0.3542
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.2229,
+                "underprediction_rate": 0.2969
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.2297,
+                "underprediction_rate": 0.2734
+              }
+            }
+          },
+          "SURG": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2534,
+                "underprediction_rate": 0.3177
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1936,
+                "underprediction_rate": 0.2578
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2455,
+                "underprediction_rate": 0.3516
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1703,
+                "underprediction_rate": 0.2422
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1683,
+                "underprediction_rate": 0.2448
+              }
+            }
+          }
+        },
+        "by_category": {
+          "consumables": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2423,
+                "underprediction_rate": 0.425
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1914,
+                "underprediction_rate": 0.4292
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2658,
+                "underprediction_rate": 0.4542
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1796,
+                "underprediction_rate": 0.3833
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1831,
+                "underprediction_rate": 0.4208
+              }
+            }
+          },
+          "diagnostics": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2512,
+                "underprediction_rate": 0.425
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1902,
+                "underprediction_rate": 0.3708
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2711,
+                "underprediction_rate": 0.4833
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1915,
+                "underprediction_rate": 0.4042
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1874,
+                "underprediction_rate": 0.3958
+              }
+            }
+          },
+          "hygiene": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2,
+                "underprediction_rate": 0.1958
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1827,
+                "underprediction_rate": 0.1875
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2096,
+                "underprediction_rate": 0.1958
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1596,
+                "underprediction_rate": 0.1375
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1731,
+                "underprediction_rate": 0.125
+              }
+            }
+          },
+          "iv_fluids": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2509,
+                "underprediction_rate": 0.3708
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1964,
+                "underprediction_rate": 0.3208
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2607,
+                "underprediction_rate": 0.3917
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1838,
+                "underprediction_rate": 0.3208
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1824,
+                "underprediction_rate": 0.3083
+              }
+            }
+          },
+          "ppe": {
+            "n_observations": 480,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2214,
+                "underprediction_rate": 0.3521
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1782,
+                "underprediction_rate": 0.3146
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2284,
+                "underprediction_rate": 0.3667
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1758,
+                "underprediction_rate": 0.3
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1686,
+                "underprediction_rate": 0.2875
+              }
+            }
+          },
+          "respiratory": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2164,
+                "underprediction_rate": 0.2625
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.2034,
+                "underprediction_rate": 0.3042
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2386,
+                "underprediction_rate": 0.3042
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1695,
+                "underprediction_rate": 0.3083
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1721,
+                "underprediction_rate": 0.2875
+              }
+            }
+          },
+          "surgical": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2661,
+                "underprediction_rate": 0.2542
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.2034,
+                "underprediction_rate": 0.1875
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2712,
+                "underprediction_rate": 0.2875
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1983,
+                "underprediction_rate": 0.1458
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1932,
+                "underprediction_rate": 0.125
+              }
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "PrevDayPersistence": {
+              "n_observations": 1640,
+              "mean_per_sku_wape": 0.228,
+              "underprediction_rate": 0.3238
+            },
+            "Historical7dAverage": {
+              "n_observations": 1640,
+              "mean_per_sku_wape": 0.1872,
+              "underprediction_rate": 0.2939
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 1640,
+              "mean_per_sku_wape": 0.2487,
+              "underprediction_rate": 0.3555
+            },
+            "RandomForest": {
+              "n_observations": 1640,
+              "mean_per_sku_wape": 0.1741,
+              "underprediction_rate": 0.2774
+            },
+            "XGBoost": {
+              "n_observations": 1640,
+              "mean_per_sku_wape": 0.1739,
+              "underprediction_rate": 0.2677
+            }
+          },
+          "surge": {
+            "PrevDayPersistence": {
+              "n_observations": 280,
+              "mean_per_sku_wape": 0.2651,
+              "underprediction_rate": 0.3643
+            },
+            "Historical7dAverage": {
+              "n_observations": 280,
+              "mean_per_sku_wape": 0.2081,
+              "underprediction_rate": 0.3607
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 280,
+              "mean_per_sku_wape": 0.2349,
+              "underprediction_rate": 0.3607
+            },
+            "RandomForest": {
+              "n_observations": 280,
+              "mean_per_sku_wape": 0.2071,
+              "underprediction_rate": 0.3464
+            },
+            "XGBoost": {
+              "n_observations": 280,
+              "mean_per_sku_wape": 0.204,
+              "underprediction_rate": 0.35
+            }
+          }
+        }
+      },
+      "3": {
+        "best_model_by_mean_wape": "XGBoost",
+        "scale_normalized_overall": {
+          "PrevDayPersistence": {
+            "mean_per_sku_wape": 0.219,
+            "mean_per_sku_r2": 0.6621,
+            "underprediction_rate": 0.4255
+          },
+          "Historical7dAverage": {
+            "mean_per_sku_wape": 0.131,
+            "mean_per_sku_r2": 0.8753,
+            "underprediction_rate": 0.3823
+          },
+          "SeasonalNaive7d": {
+            "mean_per_sku_wape": 0.1552,
+            "mean_per_sku_r2": 0.8312,
+            "underprediction_rate": 0.4172
+          },
+          "RandomForest": {
+            "mean_per_sku_wape": 0.1191,
+            "mean_per_sku_r2": 0.8996,
+            "underprediction_rate": 0.387
+          },
+          "XGBoost": {
+            "mean_per_sku_wape": 0.1134,
+            "mean_per_sku_r2": 0.9075,
+            "underprediction_rate": 0.3698
+          }
+        },
+        "by_sku": {
+          "SUP-BCT-008": {
+            "unit": "tubes",
+            "category": "diagnostics",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 9.0417,
+                "rmse": 12.0513,
+                "wape": 0.2282,
+                "r2": 0.6659,
+                "mape_nonzero_pct": 23.57,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1333,
+                "underprediction_rate": 0.4833
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 4.9958,
+                "rmse": 6.6178,
+                "wape": 0.1261,
+                "r2": 0.8992,
+                "mape_nonzero_pct": 13.92,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1708,
+                "underprediction_rate": 0.4
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 6.0792,
+                "rmse": 7.9966,
+                "wape": 0.1534,
+                "r2": 0.8529,
+                "mape_nonzero_pct": 17.77,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2042,
+                "underprediction_rate": 0.45
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 4.4583,
+                "rmse": 5.7583,
+                "wape": 0.1125,
+                "r2": 0.9237,
+                "mape_nonzero_pct": 12.8,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.675,
+                "underprediction_rate": 0.4083
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 4.0917,
+                "rmse": 5.2868,
+                "wape": 0.1033,
+                "r2": 0.9357,
+                "mape_nonzero_pct": 12.01,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1083,
+                "underprediction_rate": 0.4
+              }
+            }
+          },
+          "SUP-GLV-001": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 4.7042,
+                "rmse": 6.515,
+                "wape": 0.1953,
+                "r2": 0.718,
+                "mape_nonzero_pct": 21.17,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.1042,
+                "underprediction_rate": 0.4708
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 2.8667,
+                "rmse": 4.0774,
+                "wape": 0.119,
+                "r2": 0.8895,
+                "mape_nonzero_pct": 13.26,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0167,
+                "underprediction_rate": 0.4042
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 3.4083,
+                "rmse": 4.7214,
+                "wape": 0.1415,
+                "r2": 0.8519,
+                "mape_nonzero_pct": 15.98,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.05,
+                "underprediction_rate": 0.4375
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 2.6667,
+                "rmse": 3.4617,
+                "wape": 0.1107,
+                "r2": 0.9204,
+                "mape_nonzero_pct": 12.58,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0917,
+                "underprediction_rate": 0.4292
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 2.6583,
+                "rmse": 3.6583,
+                "wape": 0.1103,
+                "r2": 0.9111,
+                "mape_nonzero_pct": 12.19,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.1083,
+                "underprediction_rate": 0.4667
+              }
+            }
+          },
+          "SUP-IVF-004": {
+            "unit": "bags",
+            "category": "iv_fluids",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 4.1792,
+                "rmse": 5.9122,
+                "wape": 0.2339,
+                "r2": 0.571,
+                "mape_nonzero_pct": 23.08,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0792,
+                "underprediction_rate": 0.4292
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 2.7083,
+                "rmse": 3.8503,
+                "wape": 0.1516,
+                "r2": 0.8181,
+                "mape_nonzero_pct": 15.81,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0083,
+                "underprediction_rate": 0.4292
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 3.1833,
+                "rmse": 4.4637,
+                "wape": 0.1781,
+                "r2": 0.7555,
+                "mape_nonzero_pct": 18.76,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0167,
+                "underprediction_rate": 0.4625
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 2.225,
+                "rmse": 3.2927,
+                "wape": 0.1245,
+                "r2": 0.867,
+                "mape_nonzero_pct": 12.31,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.4333,
+                "underprediction_rate": 0.4208
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 2.2667,
+                "rmse": 3.1807,
+                "wape": 0.1268,
+                "r2": 0.8759,
+                "mape_nonzero_pct": 13.06,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.2083,
+                "underprediction_rate": 0.4167
+              }
+            }
+          },
+          "SUP-MSK-002": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 2.1,
+                "rmse": 2.731,
+                "wape": 0.204,
+                "r2": 0.6939,
+                "mape_nonzero_pct": 23.7,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0417,
+                "underprediction_rate": 0.3833
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.2625,
+                "rmse": 1.6215,
+                "wape": 0.1226,
+                "r2": 0.8921,
+                "mape_nonzero_pct": 15.26,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0125,
+                "underprediction_rate": 0.3583
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.4708,
+                "rmse": 1.8585,
+                "wape": 0.1429,
+                "r2": 0.8582,
+                "mape_nonzero_pct": 18.26,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0542,
+                "underprediction_rate": 0.4
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.1083,
+                "rmse": 1.4577,
+                "wape": 0.1076,
+                "r2": 0.9128,
+                "mape_nonzero_pct": 12.99,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0833,
+                "underprediction_rate": 0.3958
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.1208,
+                "rmse": 1.4592,
+                "wape": 0.1089,
+                "r2": 0.9126,
+                "mape_nonzero_pct": 14.09,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0875,
+                "underprediction_rate": 0.3625
+              }
+            }
+          },
+          "SUP-OXY-006": {
+            "unit": "units",
+            "category": "respiratory",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 2.0208,
+                "rmse": 2.6465,
+                "wape": 0.2116,
+                "r2": 0.6826,
+                "mape_nonzero_pct": 23.53,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0375,
+                "underprediction_rate": 0.4042
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.2458,
+                "rmse": 1.5956,
+                "wape": 0.1305,
+                "r2": 0.8846,
+                "mape_nonzero_pct": 16.56,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0292,
+                "underprediction_rate": 0.4
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.4458,
+                "rmse": 1.8405,
+                "wape": 0.1514,
+                "r2": 0.8465,
+                "mape_nonzero_pct": 19.15,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0458,
+                "underprediction_rate": 0.4167
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.1083,
+                "rmse": 1.4318,
+                "wape": 0.1161,
+                "r2": 0.9071,
+                "mape_nonzero_pct": 13.54,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.2083,
+                "underprediction_rate": 0.4292
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.05,
+                "rmse": 1.3964,
+                "wape": 0.1099,
+                "r2": 0.9116,
+                "mape_nonzero_pct": 13.78,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.05,
+                "underprediction_rate": 0.3667
+              }
+            }
+          },
+          "SUP-SAN-007": {
+            "unit": "bottles",
+            "category": "hygiene",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 1.3333,
+                "rmse": 1.7795,
+                "wape": 0.2049,
+                "r2": 0.6607,
+                "mape_nonzero_pct": 21.34,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0417,
+                "underprediction_rate": 0.3667
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 0.7833,
+                "rmse": 1.169,
+                "wape": 0.1204,
+                "r2": 0.8536,
+                "mape_nonzero_pct": 12.83,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.05,
+                "underprediction_rate": 0.2875
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 0.9333,
+                "rmse": 1.3632,
+                "wape": 0.1434,
+                "r2": 0.8009,
+                "mape_nonzero_pct": 15.5,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1,
+                "underprediction_rate": 0.2958
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 0.7917,
+                "rmse": 1.1438,
+                "wape": 0.1216,
+                "r2": 0.8598,
+                "mape_nonzero_pct": 13.01,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1167,
+                "underprediction_rate": 0.2708
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.7,
+                "rmse": 1.0288,
+                "wape": 0.1076,
+                "r2": 0.8866,
+                "mape_nonzero_pct": 12.16,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1333,
+                "underprediction_rate": 0.2375
+              }
+            }
+          },
+          "SUP-SUT-005": {
+            "unit": "packs",
+            "category": "surgical",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 1.9292,
+                "rmse": 2.618,
+                "wape": 0.2619,
+                "r2": 0.6439,
+                "mape_nonzero_pct": 31.05,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0208,
+                "underprediction_rate": 0.3833
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.0583,
+                "rmse": 1.4748,
+                "wape": 0.1437,
+                "r2": 0.887,
+                "mape_nonzero_pct": 18.48,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0333,
+                "underprediction_rate": 0.325
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.2583,
+                "rmse": 1.698,
+                "wape": 0.1708,
+                "r2": 0.8502,
+                "mape_nonzero_pct": 21.25,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0333,
+                "underprediction_rate": 0.3958
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.0625,
+                "rmse": 1.4098,
+                "wape": 0.1442,
+                "r2": 0.8967,
+                "mape_nonzero_pct": 18.14,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2042,
+                "underprediction_rate": 0.2833
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 0.9083,
+                "rmse": 1.2281,
+                "wape": 0.1233,
+                "r2": 0.9216,
+                "mape_nonzero_pct": 16.44,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2583,
+                "underprediction_rate": 0.2333
+              }
+            }
+          },
+          "SUP-SYR-003": {
+            "unit": "units",
+            "category": "consumables",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 12.1083,
+                "rmse": 16.7035,
+                "wape": 0.2124,
+                "r2": 0.6606,
+                "mape_nonzero_pct": 21.41,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0167,
+                "underprediction_rate": 0.4833
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 7.6583,
+                "rmse": 10.0037,
+                "wape": 0.1344,
+                "r2": 0.8783,
+                "mape_nonzero_pct": 14.88,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1,
+                "underprediction_rate": 0.4542
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 9.1333,
+                "rmse": 11.71,
+                "wape": 0.1602,
+                "r2": 0.8332,
+                "mape_nonzero_pct": 18.47,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1833,
+                "underprediction_rate": 0.4792
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 6.5958,
+                "rmse": 8.6311,
+                "wape": 0.1157,
+                "r2": 0.9094,
+                "mape_nonzero_pct": 13.08,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.4458,
+                "underprediction_rate": 0.4583
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 6.6792,
+                "rmse": 8.8358,
+                "wape": 0.1172,
+                "r2": 0.905,
+                "mape_nonzero_pct": 13.11,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.3875,
+                "underprediction_rate": 0.475
+              }
+            }
+          }
+        },
+        "by_department": {
+          "ER": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2102,
+                "underprediction_rate": 0.4609
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1129,
+                "underprediction_rate": 0.3932
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1337,
+                "underprediction_rate": 0.4323
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.102,
+                "underprediction_rate": 0.5391
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0953,
+                "underprediction_rate": 0.4818
+              }
+            }
+          },
+          "ICU": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2463,
+                "underprediction_rate": 0.3464
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1964,
+                "underprediction_rate": 0.3594
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2568,
+                "underprediction_rate": 0.4245
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1584,
+                "underprediction_rate": 0.263
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1671,
+                "underprediction_rate": 0.2682
+              }
+            }
+          },
+          "MED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1962,
+                "underprediction_rate": 0.4609
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1203,
+                "underprediction_rate": 0.3307
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1351,
+                "underprediction_rate": 0.3672
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1154,
+                "underprediction_rate": 0.2812
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1046,
+                "underprediction_rate": 0.3099
+              }
+            }
+          },
+          "PED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2781,
+                "underprediction_rate": 0.4427
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1763,
+                "underprediction_rate": 0.4479
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.2024,
+                "underprediction_rate": 0.4531
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1449,
+                "underprediction_rate": 0.3411
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1469,
+                "underprediction_rate": 0.3307
+              }
+            }
+          },
+          "SURG": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2165,
+                "underprediction_rate": 0.4167
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1184,
+                "underprediction_rate": 0.3802
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1462,
+                "underprediction_rate": 0.4089
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1224,
+                "underprediction_rate": 0.5104
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1133,
+                "underprediction_rate": 0.4583
+              }
+            }
+          }
+        },
+        "by_category": {
+          "consumables": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2124,
+                "underprediction_rate": 0.4833
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1344,
+                "underprediction_rate": 0.4542
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1602,
+                "underprediction_rate": 0.4792
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1157,
+                "underprediction_rate": 0.4583
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1172,
+                "underprediction_rate": 0.475
+              }
+            }
+          },
+          "diagnostics": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2282,
+                "underprediction_rate": 0.4833
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1261,
+                "underprediction_rate": 0.4
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1534,
+                "underprediction_rate": 0.45
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1125,
+                "underprediction_rate": 0.4083
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1033,
+                "underprediction_rate": 0.4
+              }
+            }
+          },
+          "hygiene": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2049,
+                "underprediction_rate": 0.3667
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1204,
+                "underprediction_rate": 0.2875
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1434,
+                "underprediction_rate": 0.2958
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1216,
+                "underprediction_rate": 0.2708
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1076,
+                "underprediction_rate": 0.2375
+              }
+            }
+          },
+          "iv_fluids": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2339,
+                "underprediction_rate": 0.4292
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1516,
+                "underprediction_rate": 0.4292
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1781,
+                "underprediction_rate": 0.4625
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1245,
+                "underprediction_rate": 0.4208
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1268,
+                "underprediction_rate": 0.4167
+              }
+            }
+          },
+          "ppe": {
+            "n_observations": 480,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1996,
+                "underprediction_rate": 0.4271
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1208,
+                "underprediction_rate": 0.3812
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1422,
+                "underprediction_rate": 0.4188
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1092,
+                "underprediction_rate": 0.4125
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1096,
+                "underprediction_rate": 0.4146
+              }
+            }
+          },
+          "respiratory": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2116,
+                "underprediction_rate": 0.4042
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1305,
+                "underprediction_rate": 0.4
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1514,
+                "underprediction_rate": 0.4167
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1161,
+                "underprediction_rate": 0.4292
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1099,
+                "underprediction_rate": 0.3667
+              }
+            }
+          },
+          "surgical": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2619,
+                "underprediction_rate": 0.3833
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1437,
+                "underprediction_rate": 0.325
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1708,
+                "underprediction_rate": 0.3958
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1442,
+                "underprediction_rate": 0.2833
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.1233,
+                "underprediction_rate": 0.2333
+              }
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "PrevDayPersistence": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.2138,
+              "underprediction_rate": 0.3968
+            },
+            "Historical7dAverage": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1325,
+              "underprediction_rate": 0.354
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1579,
+              "underprediction_rate": 0.3879
+            },
+            "RandomForest": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1182,
+              "underprediction_rate": 0.3629
+            },
+            "XGBoost": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1122,
+              "underprediction_rate": 0.3315
+            }
+          },
+          "surge": {
+            "PrevDayPersistence": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.2282,
+              "underprediction_rate": 0.4779
+            },
+            "Historical7dAverage": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1284,
+              "underprediction_rate": 0.4338
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1505,
+              "underprediction_rate": 0.4706
+            },
+            "RandomForest": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1209,
+              "underprediction_rate": 0.4309
+            },
+            "XGBoost": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1156,
+              "underprediction_rate": 0.4397
+            }
+          }
+        }
+      },
+      "7": {
+        "best_model_by_mean_wape": "XGBoost",
+        "scale_normalized_overall": {
+          "PrevDayPersistence": {
+            "mean_per_sku_wape": 0.2023,
+            "mean_per_sku_r2": 0.7068,
+            "underprediction_rate": 0.4885
+          },
+          "Historical7dAverage": {
+            "mean_per_sku_wape": 0.1016,
+            "mean_per_sku_r2": 0.9267,
+            "underprediction_rate": 0.4443
+          },
+          "SeasonalNaive7d": {
+            "mean_per_sku_wape": 0.1016,
+            "mean_per_sku_r2": 0.9267,
+            "underprediction_rate": 0.4443
+          },
+          "RandomForest": {
+            "mean_per_sku_wape": 0.0886,
+            "mean_per_sku_r2": 0.9444,
+            "underprediction_rate": 0.4818
+          },
+          "XGBoost": {
+            "mean_per_sku_wape": 0.0799,
+            "mean_per_sku_r2": 0.954,
+            "underprediction_rate": 0.451
+          }
+        },
+        "by_sku": {
+          "SUP-BCT-008": {
+            "unit": "tubes",
+            "category": "diagnostics",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 19.3458,
+                "rmse": 25.3638,
+                "wape": 0.2085,
+                "r2": 0.7171,
+                "mape_nonzero_pct": 21.79,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0208,
+                "underprediction_rate": 0.55
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 8.8875,
+                "rmse": 11.4074,
+                "wape": 0.0958,
+                "r2": 0.9428,
+                "mape_nonzero_pct": 11.25,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0458,
+                "underprediction_rate": 0.4667
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 8.8875,
+                "rmse": 11.4074,
+                "wape": 0.0958,
+                "r2": 0.9428,
+                "mape_nonzero_pct": 11.25,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0458,
+                "underprediction_rate": 0.4667
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 7.0583,
+                "rmse": 9.0457,
+                "wape": 0.0761,
+                "r2": 0.964,
+                "mape_nonzero_pct": 9.55,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.35,
+                "underprediction_rate": 0.4833
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 6.1875,
+                "rmse": 7.8419,
+                "wape": 0.0667,
+                "r2": 0.973,
+                "mape_nonzero_pct": 8.54,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.9042,
+                "underprediction_rate": 0.4792
+              }
+            }
+          },
+          "SUP-GLV-001": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 10.1125,
+                "rmse": 13.6618,
+                "wape": 0.1796,
+                "r2": 0.7602,
+                "mape_nonzero_pct": 19.32,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.3208,
+                "underprediction_rate": 0.5167
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 5.2917,
+                "rmse": 6.9588,
+                "wape": 0.094,
+                "r2": 0.9378,
+                "mape_nonzero_pct": 10.75,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0667,
+                "underprediction_rate": 0.4625
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 5.2917,
+                "rmse": 6.9588,
+                "wape": 0.094,
+                "r2": 0.9378,
+                "mape_nonzero_pct": 10.75,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0667,
+                "underprediction_rate": 0.4625
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 4.2583,
+                "rmse": 5.5347,
+                "wape": 0.0756,
+                "r2": 0.9606,
+                "mape_nonzero_pct": 8.87,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.8833,
+                "underprediction_rate": 0.475
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 4.3375,
+                "rmse": 5.6785,
+                "wape": 0.0771,
+                "r2": 0.9586,
+                "mape_nonzero_pct": 8.59,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.8875,
+                "underprediction_rate": 0.5208
+              }
+            }
+          },
+          "SUP-IVF-004": {
+            "unit": "bags",
+            "category": "iv_fluids",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 8.8083,
+                "rmse": 12.2185,
+                "wape": 0.2114,
+                "r2": 0.6367,
+                "mape_nonzero_pct": 21.39,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2083,
+                "underprediction_rate": 0.475
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 4.8167,
+                "rmse": 6.5714,
+                "wape": 0.1156,
+                "r2": 0.8949,
+                "mape_nonzero_pct": 12.14,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.025,
+                "underprediction_rate": 0.45
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 4.8167,
+                "rmse": 6.5714,
+                "wape": 0.1156,
+                "r2": 0.8949,
+                "mape_nonzero_pct": 12.14,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.025,
+                "underprediction_rate": 0.45
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 3.5917,
+                "rmse": 5.005,
+                "wape": 0.0862,
+                "r2": 0.939,
+                "mape_nonzero_pct": 8.91,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -1.4333,
+                "underprediction_rate": 0.5542
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 3.3083,
+                "rmse": 4.6494,
+                "wape": 0.0794,
+                "r2": 0.9474,
+                "mape_nonzero_pct": 8.18,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.6667,
+                "underprediction_rate": 0.525
+              }
+            }
+          },
+          "SUP-MSK-002": {
+            "unit": "boxes",
+            "category": "ppe",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 4.6667,
+                "rmse": 5.9882,
+                "wape": 0.1937,
+                "r2": 0.7218,
+                "mape_nonzero_pct": 22.68,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.025,
+                "underprediction_rate": 0.4667
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 2.4375,
+                "rmse": 2.9517,
+                "wape": 0.1012,
+                "r2": 0.9324,
+                "mape_nonzero_pct": 12.7,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.4333
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 2.4375,
+                "rmse": 2.9517,
+                "wape": 0.1012,
+                "r2": 0.9324,
+                "mape_nonzero_pct": 12.7,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0042,
+                "underprediction_rate": 0.4333
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 2.2125,
+                "rmse": 2.7591,
+                "wape": 0.0918,
+                "r2": 0.9409,
+                "mape_nonzero_pct": 10.52,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.6708,
+                "underprediction_rate": 0.5375
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.9042,
+                "rmse": 2.4023,
+                "wape": 0.079,
+                "r2": 0.9552,
+                "mape_nonzero_pct": 9.47,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1542,
+                "underprediction_rate": 0.3917
+              }
+            }
+          },
+          "SUP-OXY-006": {
+            "unit": "units",
+            "category": "respiratory",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 4.4833,
+                "rmse": 5.6347,
+                "wape": 0.2004,
+                "r2": 0.7249,
+                "mape_nonzero_pct": 23.09,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0,
+                "underprediction_rate": 0.5
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.9417,
+                "rmse": 2.6061,
+                "wape": 0.0868,
+                "r2": 0.9412,
+                "mape_nonzero_pct": 11.6,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.1417,
+                "underprediction_rate": 0.4167
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.9417,
+                "rmse": 2.6061,
+                "wape": 0.0868,
+                "r2": 0.9412,
+                "mape_nonzero_pct": 11.6,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.1417,
+                "underprediction_rate": 0.4167
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.8125,
+                "rmse": 2.3211,
+                "wape": 0.081,
+                "r2": 0.9533,
+                "mape_nonzero_pct": 8.78,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.6875,
+                "underprediction_rate": 0.525
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.7208,
+                "rmse": 2.1842,
+                "wape": 0.0769,
+                "r2": 0.9587,
+                "mape_nonzero_pct": 9.11,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.3208,
+                "underprediction_rate": 0.5083
+              }
+            }
+          },
+          "SUP-SAN-007": {
+            "unit": "bottles",
+            "category": "hygiene",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 2.9625,
+                "rmse": 3.9057,
+                "wape": 0.1952,
+                "r2": 0.6821,
+                "mape_nonzero_pct": 20.27,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1042,
+                "underprediction_rate": 0.4375
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.6542,
+                "rmse": 2.2519,
+                "wape": 0.109,
+                "r2": 0.8943,
+                "mape_nonzero_pct": 11.42,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1542,
+                "underprediction_rate": 0.375
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.6542,
+                "rmse": 2.2519,
+                "wape": 0.109,
+                "r2": 0.8943,
+                "mape_nonzero_pct": 11.42,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1542,
+                "underprediction_rate": 0.375
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.7625,
+                "rmse": 2.2537,
+                "wape": 0.1161,
+                "r2": 0.8942,
+                "mape_nonzero_pct": 11.81,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.1458,
+                "underprediction_rate": 0.3417
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.475,
+                "rmse": 1.9685,
+                "wape": 0.0972,
+                "r2": 0.9193,
+                "mape_nonzero_pct": 10.56,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.4167,
+                "underprediction_rate": 0.3
+              }
+            }
+          },
+          "SUP-SUT-005": {
+            "unit": "packs",
+            "category": "surgical",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 3.95,
+                "rmse": 5.3502,
+                "wape": 0.2299,
+                "r2": 0.7122,
+                "mape_nonzero_pct": 27.3,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.0583,
+                "underprediction_rate": 0.4292
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 1.8625,
+                "rmse": 2.3283,
+                "wape": 0.1084,
+                "r2": 0.9455,
+                "mape_nonzero_pct": 13.51,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0292,
+                "underprediction_rate": 0.4625
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 1.8625,
+                "rmse": 2.3283,
+                "wape": 0.1084,
+                "r2": 0.9455,
+                "mape_nonzero_pct": 13.51,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -0.0292,
+                "underprediction_rate": 0.4625
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 1.5667,
+                "rmse": 1.9896,
+                "wape": 0.0912,
+                "r2": 0.9602,
+                "mape_nonzero_pct": 11.61,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.4667,
+                "underprediction_rate": 0.2917
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 1.35,
+                "rmse": 1.7272,
+                "wape": 0.0786,
+                "r2": 0.97,
+                "mape_nonzero_pct": 10.63,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.525,
+                "underprediction_rate": 0.2792
+              }
+            }
+          },
+          "SUP-SYR-003": {
+            "unit": "units",
+            "category": "consumables",
+            "models": {
+              "PrevDayPersistence": {
+                "n_observations": 240,
+                "mae": 26.5833,
+                "rmse": 35.6069,
+                "wape": 0.2,
+                "r2": 0.6993,
+                "mape_nonzero_pct": 20.62,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.125,
+                "underprediction_rate": 0.5333
+              },
+              "Historical7dAverage": {
+                "n_observations": 240,
+                "mae": 13.5333,
+                "rmse": 17.8258,
+                "wape": 0.1018,
+                "r2": 0.9246,
+                "mape_nonzero_pct": 11.97,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2917,
+                "underprediction_rate": 0.4875
+              },
+              "SeasonalNaive7d": {
+                "n_observations": 240,
+                "mae": 13.5333,
+                "rmse": 17.8258,
+                "wape": 0.1018,
+                "r2": 0.9246,
+                "mape_nonzero_pct": 11.97,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": 0.2917,
+                "underprediction_rate": 0.4875
+              },
+              "RandomForest": {
+                "n_observations": 240,
+                "mae": 12.0667,
+                "rmse": 15.4588,
+                "wape": 0.0908,
+                "r2": 0.9433,
+                "mape_nonzero_pct": 10.45,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -6.025,
+                "underprediction_rate": 0.6458
+              },
+              "XGBoost": {
+                "n_observations": 240,
+                "mae": 11.1542,
+                "rmse": 14.5068,
+                "wape": 0.0839,
+                "r2": 0.9501,
+                "mape_nonzero_pct": 9.63,
+                "mape_excluded_zero_targets": 0,
+                "mean_signed_error": -4.0375,
+                "underprediction_rate": 0.6042
+              }
+            }
+          }
+        },
+        "by_department": {
+          "ER": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.186,
+                "underprediction_rate": 0.4792
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.0808,
+                "underprediction_rate": 0.4375
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.0808,
+                "underprediction_rate": 0.4375
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0763,
+                "underprediction_rate": 0.7318
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0665,
+                "underprediction_rate": 0.6276
+              }
+            }
+          },
+          "ICU": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.251,
+                "underprediction_rate": 0.4557
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1831,
+                "underprediction_rate": 0.4661
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1831,
+                "underprediction_rate": 0.4661
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1405,
+                "underprediction_rate": 0.2943
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.136,
+                "underprediction_rate": 0.3125
+              }
+            }
+          },
+          "MED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1769,
+                "underprediction_rate": 0.526
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.0902,
+                "underprediction_rate": 0.3646
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.0902,
+                "underprediction_rate": 0.3646
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0756,
+                "underprediction_rate": 0.2552
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0682,
+                "underprediction_rate": 0.3125
+              }
+            }
+          },
+          "PED": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2651,
+                "underprediction_rate": 0.513
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1239,
+                "underprediction_rate": 0.4766
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1239,
+                "underprediction_rate": 0.4766
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0827,
+                "underprediction_rate": 0.4453
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0834,
+                "underprediction_rate": 0.3854
+              }
+            }
+          },
+          "SURG": {
+            "n_observations": 384,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2062,
+                "underprediction_rate": 0.4688
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1065,
+                "underprediction_rate": 0.4766
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1065,
+                "underprediction_rate": 0.4766
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1183,
+                "underprediction_rate": 0.6823
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.099,
+                "underprediction_rate": 0.6172
+              }
+            }
+          }
+        },
+        "by_category": {
+          "consumables": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2,
+                "underprediction_rate": 0.5333
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1018,
+                "underprediction_rate": 0.4875
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1018,
+                "underprediction_rate": 0.4875
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0908,
+                "underprediction_rate": 0.6458
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0839,
+                "underprediction_rate": 0.6042
+              }
+            }
+          },
+          "diagnostics": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2085,
+                "underprediction_rate": 0.55
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.0958,
+                "underprediction_rate": 0.4667
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.0958,
+                "underprediction_rate": 0.4667
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0761,
+                "underprediction_rate": 0.4833
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0667,
+                "underprediction_rate": 0.4792
+              }
+            }
+          },
+          "hygiene": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1952,
+                "underprediction_rate": 0.4375
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.109,
+                "underprediction_rate": 0.375
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.109,
+                "underprediction_rate": 0.375
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.1161,
+                "underprediction_rate": 0.3417
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0972,
+                "underprediction_rate": 0.3
+              }
+            }
+          },
+          "iv_fluids": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2114,
+                "underprediction_rate": 0.475
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1156,
+                "underprediction_rate": 0.45
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1156,
+                "underprediction_rate": 0.45
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0862,
+                "underprediction_rate": 0.5542
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0794,
+                "underprediction_rate": 0.525
+              }
+            }
+          },
+          "ppe": {
+            "n_observations": 480,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.1867,
+                "underprediction_rate": 0.4917
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.0976,
+                "underprediction_rate": 0.4479
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.0976,
+                "underprediction_rate": 0.4479
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0837,
+                "underprediction_rate": 0.5062
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.078,
+                "underprediction_rate": 0.4562
+              }
+            }
+          },
+          "respiratory": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2004,
+                "underprediction_rate": 0.5
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.0868,
+                "underprediction_rate": 0.4167
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.0868,
+                "underprediction_rate": 0.4167
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.081,
+                "underprediction_rate": 0.525
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0769,
+                "underprediction_rate": 0.5083
+              }
+            }
+          },
+          "surgical": {
+            "n_observations": 240,
+            "models": {
+              "PrevDayPersistence": {
+                "mean_per_sku_wape": 0.2299,
+                "underprediction_rate": 0.4292
+              },
+              "Historical7dAverage": {
+                "mean_per_sku_wape": 0.1084,
+                "underprediction_rate": 0.4625
+              },
+              "SeasonalNaive7d": {
+                "mean_per_sku_wape": 0.1084,
+                "underprediction_rate": 0.4625
+              },
+              "RandomForest": {
+                "mean_per_sku_wape": 0.0912,
+                "underprediction_rate": 0.2917
+              },
+              "XGBoost": {
+                "mean_per_sku_wape": 0.0786,
+                "underprediction_rate": 0.2792
+              }
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "PrevDayPersistence": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.2032,
+              "underprediction_rate": 0.4603
+            },
+            "Historical7dAverage": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1035,
+              "underprediction_rate": 0.3912
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.1035,
+              "underprediction_rate": 0.3912
+            },
+            "RandomForest": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.0807,
+              "underprediction_rate": 0.4721
+            },
+            "XGBoost": {
+              "n_observations": 680,
+              "mean_per_sku_wape": 0.0776,
+              "underprediction_rate": 0.4206
+            }
+          },
+          "surge": {
+            "PrevDayPersistence": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.2019,
+              "underprediction_rate": 0.504
+            },
+            "Historical7dAverage": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1006,
+              "underprediction_rate": 0.4734
+            },
+            "SeasonalNaive7d": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.1006,
+              "underprediction_rate": 0.4734
+            },
+            "RandomForest": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.0929,
+              "underprediction_rate": 0.4871
+            },
+            "XGBoost": {
+              "n_observations": 1240,
+              "mean_per_sku_wape": 0.081,
+              "underprediction_rate": 0.4677
+            }
+          }
+        }
+      }
+    }
+  },
+  "plot_paths": [
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_actual_vs_predicted.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_error_by_sku.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_error_by_department.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_error_by_horizon.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_baseline_vs_xgboost.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_normal_vs_surge.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_feature_importance.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\inventory_depletion_scenarios.png"
+  ]
+}

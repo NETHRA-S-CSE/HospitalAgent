@@ -1,0 +1,16 @@
+# Ignore binary model artifacts while keeping metadata, docs, and .gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.bin
+*.ubj
+*.model
+*.onnx
+*.h5
+*.pt
+*.ptl
+!.gitignore
+!.gitkeep
+!*.md
+!metadata.json
+!*_metadata.json

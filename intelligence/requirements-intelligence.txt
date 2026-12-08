@@ -1,0 +1,13 @@
+# HospitalAgent — Member 2 (ML & Optimization) Direct Dependencies
+# Verified on Python 3.12.16 alongside root requirements.txt (no shared pins altered)
+pandas==3.1.2
+numpy==2.5.5
+faker==40.69.0
+scikit-learn==1.9.1
+xgboost==3.4.1
+ortools==9.15.6755
+simpy==4.1.2
+joblib==1.6.0
+jupyter==1.1.1
+matplotlib==3.11.2
+pytest==9.2.0

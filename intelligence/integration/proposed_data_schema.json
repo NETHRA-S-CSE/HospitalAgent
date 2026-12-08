@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1.0-provisional",
+  "contract_status": "proposed_pending_team_approval",
+  "notice": "Provisional operational + historical schema derived from datasets/generate_data.py, intelligence/optimization/schemas.py, and intelligence/simulation/schemas.py. Pending cross-team approval before modifying contracts/data_schema.json.",
+  "synthetic_only": true,
+  "is_clinically_validated": false,
+  "enums": {
+    "department_code": ["ER", "MED", "ICU", "SURG", "PED"],
+    "ward_type": ["emergency", "general", "icu", "surgical", "pediatric"],
+    "bed_status": ["available", "occupied", "reserved", "maintenance"],
+    "staff_role": ["doctor", "nurse", "support"],
+    "staff_shift": ["day", "evening", "night"],
+    "staff_availability_status": ["available", "on_duty", "busy", "off_duty", "on_leave"],
+    "equipment_status": ["available", "in_use", "maintenance", "reserved"],
+    "equipment_type": ["ventilator", "patient_monitor", "infusion_pump", "wheelchair"],
+    "priority_level": ["critical", "urgent", "standard", "scheduled"],
+    "inventory_skus": {
+      "SUP-GLV-001": {"unit": "boxes", "category": "ppe"},
+      "SUP-MSK-002": {"unit": "boxes", "category": "ppe"},
+      "SUP-SYR-003": {"unit": "units", "category": "consumables"},
+      "SUP-IVF-004": {"unit": "bags", "category": "iv_fluids"},
+      "SUP-SUT-005": {"unit": "packs", "category": "surgical"},
+      "SUP-OXY-006": {"unit": "units", "category": "respiratory"},
+      "SUP-SAN-007": {"unit": "bottles", "category": "hygiene"},
+      "SUP-BCT-008": {"unit": "tubes", "category": "diagnostics"}
+    }
+  },
+  "operational_snapshot_entities": {
+    "departments": {
+      "source_module": "intelligence.optimization.schemas.DepartmentInfo",
+      "required": ["code", "bed_capacity"],
+      "optional": ["id", "name", "floor", "ward_type"],
+      "db_gaps_vs_member3": ["ward_type", "bed_capacity"]
+    },
+    "beds": {
+      "source_module": "intelligence.optimization.schemas.BedResource",
+      "required": ["bed_number", "department_code"],
+      "optional": ["id", "department_id", "ward_type", "status", "is_critical", "reserved_for_request_id", "locked_for_request_id", "confirmed_available_from", "existing_bookings", "updated_at"],
+      "db_gaps_vs_member3": ["reserved_for_request_id", "locked_for_request_id", "existing_bookings"]
+    },
+    "staff_members": {
+      "source_module": "intelligence.optimization.schemas.StaffResource",
+      "required": ["employee_code", "role", "department_code"],
+      "optional": ["id", "full_name", "department_id", "home_shift", "availability_status", "confirmed_available", "confirmed_available_intervals", "is_on_leave_or_absent", "qualifications", "hours_worked_week_to_date", "committed_hours_outside_horizon", "max_weekly_hours", "last_shift_end_utc", "existing_shift_intervals", "workload_score", "allowed_departments"],
+      "db_gaps_vs_member3": ["confirmed_available", "qualifications", "hours_worked_week_to_date", "max_weekly_hours", "last_shift_end_utc", "allowed_departments"]
+    },
+    "equipment_items": {
+      "source_module": "intelligence.optimization.schemas.EquipmentResource",
+      "required": ["asset_tag", "equipment_type", "department_code"],
+      "optional": ["id", "name", "department_id", "is_portable", "status", "utilization_pct", "supporting_patient_id", "reserved_for_request_id", "locked_for_request_id", "maintenance_intervals", "existing_bookings", "transfer_setup_mins", "allowed_transfer_departments", "updated_at"],
+      "db_gaps_vs_member3": ["equipment_type", "is_portable", "maintenance_intervals", "existing_bookings"]
+    },
+    "inventory_items": {
+      "ownership": "centralized_hospital_pool_without_department_fk",
+      "required": ["sku", "quantity", "reorder_threshold", "unit"],
+      "optional": ["id", "name", "category", "updated_at"],
+      "db_gaps_vs_member3": []
+    }
+  },
+  "historical_datasets_proposed": [
+    {"name": "bed_occupancy_history.csv", "rows_seed42": 43800, "grain": "1h per department", "db_status": "missing_in_member3_orm"},
+    {"name": "patient_admissions.csv", "rows_seed42": 25671, "grain": "event-level", "db_status": "missing_in_member3_orm"},
+    {"name": "staff_shift_history.csv", "rows_seed42": 28470, "grain": "8h shift per staff", "known_issue": "Contains 2,211 staff-week records > 48h synthetic limit", "db_status": "missing_in_member3_orm"},
+    {"name": "equipment_availability_history.csv", "rows_seed42": 24820, "grain": "1d per asset", "db_status": "missing_in_member3_orm"},
+    {"name": "inventory_consumption_history.csv", "rows_seed42": 14600, "grain": "1d per (sku, department)", "db_status": "missing_in_member3_orm"},
+    {"name": "emergency_demand_history.csv", "rows_seed42": 8760, "grain": "1h ER", "db_status": "missing_in_member3_orm"},
+    {"name": "waiting_time_observations.csv", "rows_seed42": 21918, "grain": "admission arrival", "db_status": "missing_in_member3_orm"}
+  ]
+}

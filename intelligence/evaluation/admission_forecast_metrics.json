@@ -1,0 +1,2777 @@
+{
+  "model_version": "admission_xgb_v1.0.0",
+  "selected_architecture": "department_specific",
+  "test_observations": 6450,
+  "test_date_range": [
+    "2026-10-14 06:00:00+00:00",
+    "2026-12-06 23:00:00+00:00"
+  ],
+  "best_model_by_target_horizon": {
+    "cum_admissions_1h": "XGBoost",
+    "cum_admissions_6h": "XGBoost",
+    "cum_admissions_12h": "XGBoost",
+    "cum_admissions_24h": "XGBoost",
+    "cum_incoming_requests_1h": "RandomForest",
+    "cum_incoming_requests_6h": "XGBoost",
+    "cum_incoming_requests_12h": "XGBoost",
+    "cum_incoming_requests_24h": "XGBoost"
+  },
+  "results": {
+    "cum_admissions": {
+      "1": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 0.5279,
+            "rmse": 0.8853,
+            "wape": 0.9265,
+            "r2": 0.019,
+            "mape_nonzero_pct": 59.97,
+            "mape_excluded_zero_targets": 3965,
+            "mean_signed_error": -0.1338
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.6611,
+            "rmse": 1.0744,
+            "wape": 1.1603,
+            "r2": -0.445,
+            "mape_nonzero_pct": 75.98,
+            "mape_excluded_zero_targets": 3965,
+            "mean_signed_error": 0.0003
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.4915,
+            "rmse": 0.8242,
+            "wape": 0.8626,
+            "r2": 0.1496,
+            "mape_nonzero_pct": 56.13,
+            "mape_excluded_zero_targets": 3965,
+            "mean_signed_error": -0.0812
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.4828,
+            "rmse": 0.8136,
+            "wape": 0.8473,
+            "r2": 0.1714,
+            "mape_nonzero_pct": 55.73,
+            "mape_excluded_zero_targets": 3965,
+            "mean_signed_error": -0.0865
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.9752,
+              "rmse": 1.3376,
+              "wape": 0.7297,
+              "r2": -0.1426,
+              "mape_nonzero_pct": 39.1,
+              "mape_excluded_zero_targets": 357,
+              "mean_signed_error": -0.093
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.2171,
+              "rmse": 1.671,
+              "wape": 0.9107,
+              "r2": -0.7832,
+              "mape_nonzero_pct": 75.26,
+              "mape_excluded_zero_targets": 357,
+              "mean_signed_error": -0.0031
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.886,
+              "rmse": 1.2069,
+              "wape": 0.663,
+              "r2": 0.0698,
+              "mape_nonzero_pct": 38.38,
+              "mape_excluded_zero_targets": 357,
+              "mean_signed_error": 0.0891
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.8752,
+              "rmse": 1.1927,
+              "wape": 0.6549,
+              "r2": 0.0916,
+              "mape_nonzero_pct": 37.31,
+              "mape_excluded_zero_targets": 357,
+              "mean_signed_error": 0.086
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.1589,
+              "rmse": 0.4213,
+              "wape": 1.0,
+              "r2": -0.1659,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1097,
+              "mean_signed_error": -0.1589
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.2667,
+              "rmse": 0.547,
+              "wape": 1.678,
+              "r2": -0.9652,
+              "mape_nonzero_pct": 84.46,
+              "mape_excluded_zero_targets": 1097,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.1612,
+              "rmse": 0.4241,
+              "wape": 1.0146,
+              "r2": -0.1811,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1097,
+              "mean_signed_error": -0.1566
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.1589,
+              "rmse": 0.4213,
+              "wape": 1.0,
+              "r2": -0.1659,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1097,
+              "mean_signed_error": -0.1589
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.7295,
+              "rmse": 0.9609,
+              "wape": 1.1378,
+              "r2": -0.3163,
+              "mape_nonzero_pct": 36.45,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.1465
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.7783,
+              "rmse": 1.1275,
+              "wape": 1.214,
+              "r2": -0.8125,
+              "mape_nonzero_pct": 73.49,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.0031
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.6186,
+              "rmse": 0.8707,
+              "wape": 0.9649,
+              "r2": -0.0809,
+              "mape_nonzero_pct": 30.7,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.107
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.6155,
+              "rmse": 0.8645,
+              "wape": 0.9601,
+              "r2": -0.0654,
+              "mape_nonzero_pct": 29.6,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.1178
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.3581,
+              "rmse": 0.682,
+              "wape": 1.0548,
+              "r2": -0.4042,
+              "mape_nonzero_pct": 95.79,
+              "mape_excluded_zero_targets": 910,
+              "mean_signed_error": -0.2961
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.5023,
+              "rmse": 0.8089,
+              "wape": 1.4795,
+              "r2": -0.9753,
+              "mape_nonzero_pct": 77.19,
+              "mape_excluded_zero_targets": 910,
+              "mean_signed_error": 0.0016
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.369,
+              "rmse": 0.6786,
+              "wape": 1.0868,
+              "r2": -0.3902,
+              "mape_nonzero_pct": 88.4,
+              "mape_excluded_zero_targets": 910,
+              "mean_signed_error": -0.2357
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.3434,
+              "rmse": 0.6595,
+              "wape": 1.0114,
+              "r2": -0.3129,
+              "mape_nonzero_pct": 90.5,
+              "mape_excluded_zero_targets": 910,
+              "mean_signed_error": -0.2736
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.4178,
+              "rmse": 0.7507,
+              "wape": 1.1206,
+              "r2": -0.4435,
+              "mape_nonzero_pct": 90.87,
+              "mape_excluded_zero_targets": 901,
+              "mean_signed_error": -0.2674
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.5411,
+              "rmse": 0.8689,
+              "wape": 1.4511,
+              "r2": -0.9339,
+              "mape_nonzero_pct": 76.09,
+              "mape_excluded_zero_targets": 901,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.4225,
+              "rmse": 0.7361,
+              "wape": 1.1331,
+              "r2": -0.3879,
+              "mape_nonzero_pct": 83.98,
+              "mape_excluded_zero_targets": 901,
+              "mean_signed_error": -0.2101
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.4209,
+              "rmse": 0.7266,
+              "wape": 1.1289,
+              "r2": -0.3521,
+              "mape_nonzero_pct": 83.63,
+              "mape_excluded_zero_targets": 901,
+              "mean_signed_error": -0.2039
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 6295,
+              "mae": 0.5218,
+              "rmse": 0.8673,
+              "wape": 0.9343,
+              "r2": 0.0065,
+              "mape_nonzero_pct": 60.01,
+              "mape_excluded_zero_targets": 3893,
+              "mean_signed_error": -0.1247
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 6295,
+              "mae": 0.6521,
+              "rmse": 1.0525,
+              "wape": 1.1675,
+              "r2": -0.463,
+              "mape_nonzero_pct": 75.81,
+              "mape_excluded_zero_targets": 3893,
+              "mean_signed_error": 0.0052
+            },
+            "RandomForest": {
+              "n_observations": 6295,
+              "mae": 0.4844,
+              "rmse": 0.8087,
+              "wape": 0.8672,
+              "r2": 0.1362,
+              "mape_nonzero_pct": 55.9,
+              "mape_excluded_zero_targets": 3893,
+              "mean_signed_error": -0.0761
+            },
+            "XGBoost": {
+              "n_observations": 6295,
+              "mae": 0.4775,
+              "rmse": 0.8003,
+              "wape": 0.8549,
+              "r2": 0.154,
+              "mape_nonzero_pct": 55.6,
+              "mape_excluded_zero_targets": 3893,
+              "mean_signed_error": -0.0788
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 155,
+              "mae": 0.7742,
+              "rmse": 1.4368,
+              "wape": 0.7547,
+              "r2": 0.0958,
+              "mape_nonzero_pct": 59.08,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.5032
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 155,
+              "mae": 1.0258,
+              "rmse": 1.7469,
+              "wape": 1.0,
+              "r2": -0.3365,
+              "mape_nonzero_pct": 80.94,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.2
+            },
+            "RandomForest": {
+              "n_observations": 155,
+              "mae": 0.7806,
+              "rmse": 1.3075,
+              "wape": 0.761,
+              "r2": 0.2512,
+              "mape_nonzero_pct": 62.82,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.2903
+            },
+            "XGBoost": {
+              "n_observations": 155,
+              "mae": 0.6968,
+              "rmse": 1.2391,
+              "wape": 0.6792,
+              "r2": 0.3275,
+              "mape_nonzero_pct": 59.61,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.4
+            }
+          }
+        }
+      },
+      "6": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 1.7226,
+            "rmse": 2.3886,
+            "wape": 0.5049,
+            "r2": 0.4762,
+            "mape_nonzero_pct": 60.07,
+            "mape_excluded_zero_targets": 905,
+            "mean_signed_error": -0.0153
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 1.833,
+            "rmse": 2.5177,
+            "wape": 0.5372,
+            "r2": 0.418,
+            "mape_nonzero_pct": 67.7,
+            "mape_excluded_zero_targets": 905,
+            "mean_signed_error": 0.0011
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 1.3533,
+            "rmse": 1.853,
+            "wape": 0.3966,
+            "r2": 0.6848,
+            "mape_nonzero_pct": 47.39,
+            "mape_excluded_zero_targets": 905,
+            "mean_signed_error": 0.0231
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 1.3532,
+            "rmse": 1.843,
+            "wape": 0.3966,
+            "r2": 0.6882,
+            "mape_nonzero_pct": 46.75,
+            "mape_excluded_zero_targets": 905,
+            "mean_signed_error": 0.0143
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.1093,
+              "rmse": 3.844,
+              "wape": 0.388,
+              "r2": -0.134,
+              "mape_nonzero_pct": 60.55,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.024
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.9899,
+              "rmse": 3.7318,
+              "wape": 0.3731,
+              "r2": -0.0688,
+              "mape_nonzero_pct": 49.77,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.0271
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.1527,
+              "rmse": 2.7774,
+              "wape": 0.2686,
+              "r2": 0.408,
+              "mape_nonzero_pct": 37.39,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.2752
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.1388,
+              "rmse": 2.7561,
+              "wape": 0.2669,
+              "r2": 0.417,
+              "mape_nonzero_pct": 38.13,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.2395
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.855,
+              "rmse": 1.1809,
+              "wape": 0.9004,
+              "r2": -0.4629,
+              "mape_nonzero_pct": 47.55,
+              "mape_excluded_zero_targets": 496,
+              "mean_signed_error": -0.0566
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.9233,
+              "rmse": 1.318,
+              "wape": 0.9722,
+              "r2": -0.8224,
+              "mape_nonzero_pct": 64.84,
+              "mape_excluded_zero_targets": 496,
+              "mean_signed_error": 0.0008
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.7651,
+              "rmse": 1.0012,
+              "wape": 0.8057,
+              "r2": -0.0515,
+              "mape_nonzero_pct": 32.99,
+              "mape_excluded_zero_targets": 496,
+              "mean_signed_error": 0.2426
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.7434,
+              "rmse": 1.0058,
+              "wape": 0.7829,
+              "r2": -0.0612,
+              "mape_nonzero_pct": 25.13,
+              "mape_excluded_zero_targets": 496,
+              "mean_signed_error": 0.114
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.0264,
+              "rmse": 2.5396,
+              "wape": 0.5302,
+              "r2": -0.2559,
+              "mape_nonzero_pct": 74.55,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.0357
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.1721,
+              "rmse": 2.8003,
+              "wape": 0.5684,
+              "r2": -0.5269,
+              "mape_nonzero_pct": 76.96,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.0295
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.6039,
+              "rmse": 2.0302,
+              "wape": 0.4197,
+              "r2": 0.1974,
+              "mape_nonzero_pct": 60.31,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.1527
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.6093,
+              "rmse": 2.0143,
+              "wape": 0.4211,
+              "r2": 0.21,
+              "mape_nonzero_pct": 61.7,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.1674
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.2318,
+              "rmse": 1.6328,
+              "wape": 0.6044,
+              "r2": -0.2464,
+              "mape_nonzero_pct": 52.98,
+              "mape_excluded_zero_targets": 169,
+              "mean_signed_error": -0.0116
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.3992,
+              "rmse": 1.8754,
+              "wape": 0.6866,
+              "r2": -0.6444,
+              "mape_nonzero_pct": 69.16,
+              "mape_excluded_zero_targets": 169,
+              "mean_signed_error": 0.007
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.0922,
+              "rmse": 1.4281,
+              "wape": 0.5359,
+              "r2": 0.0464,
+              "mape_nonzero_pct": 54.29,
+              "mape_excluded_zero_targets": 169,
+              "mean_signed_error": 0.0767
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.1101,
+              "rmse": 1.4397,
+              "wape": 0.5447,
+              "r2": 0.0309,
+              "mape_nonzero_pct": 51.87,
+              "mape_excluded_zero_targets": 169,
+              "mean_signed_error": 0.0047
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.3907,
+              "rmse": 1.8001,
+              "wape": 0.6216,
+              "r2": -0.2793,
+              "mape_nonzero_pct": 59.62,
+              "mape_excluded_zero_targets": 171,
+              "mean_signed_error": -0.0202
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.6806,
+              "rmse": 2.1613,
+              "wape": 0.7512,
+              "r2": -0.8443,
+              "mape_nonzero_pct": 78.65,
+              "mape_excluded_zero_targets": 171,
+              "mean_signed_error": -0.0047
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.1527,
+              "rmse": 1.5135,
+              "wape": 0.5152,
+              "r2": 0.0956,
+              "mape_nonzero_pct": 47.95,
+              "mape_excluded_zero_targets": 171,
+              "mean_signed_error": -0.0814
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.1643,
+              "rmse": 1.4983,
+              "wape": 0.5204,
+              "r2": 0.1137,
+              "mape_nonzero_pct": 50.44,
+              "mape_excluded_zero_targets": 171,
+              "mean_signed_error": 0.0248
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 6120,
+              "mae": 1.7021,
+              "rmse": 2.3323,
+              "wape": 0.5089,
+              "r2": 0.466,
+              "mape_nonzero_pct": 60.17,
+              "mape_excluded_zero_targets": 886,
+              "mean_signed_error": 0.044
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 6120,
+              "mae": 1.8077,
+              "rmse": 2.4741,
+              "wape": 0.5405,
+              "r2": 0.3991,
+              "mape_nonzero_pct": 67.38,
+              "mape_excluded_zero_targets": 886,
+              "mean_signed_error": 0.0237
+            },
+            "RandomForest": {
+              "n_observations": 6120,
+              "mae": 1.3304,
+              "rmse": 1.7961,
+              "wape": 0.3978,
+              "r2": 0.6833,
+              "mape_nonzero_pct": 47.21,
+              "mape_excluded_zero_targets": 886,
+              "mean_signed_error": 0.0598
+            },
+            "XGBoost": {
+              "n_observations": 6120,
+              "mae": 1.3289,
+              "rmse": 1.7822,
+              "wape": 0.3974,
+              "r2": 0.6882,
+              "mape_nonzero_pct": 46.63,
+              "mape_excluded_zero_targets": 886,
+              "mean_signed_error": 0.0577
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 330,
+              "mae": 2.103,
+              "rmse": 3.2604,
+              "wape": 0.4509,
+              "r2": 0.5236,
+              "mape_nonzero_pct": 58.48,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -1.1152
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 330,
+              "mae": 2.303,
+              "rmse": 3.2211,
+              "wape": 0.4938,
+              "r2": 0.535,
+              "mape_nonzero_pct": 73.09,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.4182
+            },
+            "RandomForest": {
+              "n_observations": 330,
+              "mae": 1.7788,
+              "rmse": 2.6996,
+              "wape": 0.3814,
+              "r2": 0.6734,
+              "mape_nonzero_pct": 50.44,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.6576
+            },
+            "XGBoost": {
+              "n_observations": 330,
+              "mae": 1.803,
+              "rmse": 2.7353,
+              "wape": 0.3866,
+              "r2": 0.6647,
+              "mape_nonzero_pct": 48.77,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.7909
+            }
+          }
+        }
+      },
+      "12": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 2.545,
+            "rmse": 3.4773,
+            "wape": 0.3733,
+            "r2": 0.6362,
+            "mape_nonzero_pct": 56.62,
+            "mape_excluded_zero_targets": 229,
+            "mean_signed_error": 0.0051
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 2.5465,
+            "rmse": 3.4288,
+            "wape": 0.3735,
+            "r2": 0.6463,
+            "mape_nonzero_pct": 58.11,
+            "mape_excluded_zero_targets": 229,
+            "mean_signed_error": 0.0076
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 1.865,
+            "rmse": 2.5066,
+            "wape": 0.2736,
+            "r2": 0.811,
+            "mape_nonzero_pct": 45.44,
+            "mape_excluded_zero_targets": 229,
+            "mean_signed_error": 0.0997
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 1.8434,
+            "rmse": 2.476,
+            "wape": 0.2704,
+            "r2": 0.8156,
+            "mape_nonzero_pct": 44.48,
+            "mape_excluded_zero_targets": 229,
+            "mean_signed_error": 0.071
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 4.3984,
+              "rmse": 5.4655,
+              "wape": 0.2746,
+              "r2": -0.2733,
+              "mape_nonzero_pct": 34.15,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0403
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.9279,
+              "rmse": 4.9627,
+              "wape": 0.2452,
+              "r2": -0.0498,
+              "mape_nonzero_pct": 29.37,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0395
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.9016,
+              "rmse": 3.7149,
+              "wape": 0.1811,
+              "r2": 0.4117,
+              "mape_nonzero_pct": 21.65,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.6101
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.9031,
+              "rmse": 3.6787,
+              "wape": 0.1812,
+              "r2": 0.4232,
+              "mape_nonzero_pct": 22.05,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.438
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.2729,
+              "rmse": 1.7141,
+              "wape": 0.6727,
+              "r2": -0.5597,
+              "mape_nonzero_pct": 60.55,
+              "mape_excluded_zero_targets": 195,
+              "mean_signed_error": 0.014
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.4047,
+              "rmse": 1.8896,
+              "wape": 0.7423,
+              "r2": -0.8955,
+              "mape_nonzero_pct": 72.7,
+              "mape_excluded_zero_targets": 195,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.107,
+              "rmse": 1.4483,
+              "wape": 0.585,
+              "r2": -0.1136,
+              "mape_nonzero_pct": 57.3,
+              "mape_excluded_zero_targets": 195,
+              "mean_signed_error": 0.4527
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.024,
+              "rmse": 1.3569,
+              "wape": 0.5412,
+              "r2": 0.0226,
+              "mape_nonzero_pct": 49.61,
+              "mape_excluded_zero_targets": 195,
+              "mean_signed_error": 0.2814
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.9481,
+              "rmse": 3.6725,
+              "wape": 0.3861,
+              "r2": -0.4962,
+              "mape_nonzero_pct": 54.45,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0736
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.9574,
+              "rmse": 3.7355,
+              "wape": 0.3873,
+              "r2": -0.5479,
+              "mape_nonzero_pct": 50.98,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0798
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.1767,
+              "rmse": 2.7189,
+              "wape": 0.2851,
+              "r2": 0.18,
+              "mape_nonzero_pct": 42.09,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.5147
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.1581,
+              "rmse": 2.7031,
+              "wape": 0.2827,
+              "r2": 0.1894,
+              "mape_nonzero_pct": 42.62,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.3473
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.9279,
+              "rmse": 2.4967,
+              "wape": 0.4725,
+              "r2": -0.4544,
+              "mape_nonzero_pct": 64.11,
+              "mape_excluded_zero_targets": 22,
+              "mean_signed_error": -0.0163
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.0287,
+              "rmse": 2.6526,
+              "wape": 0.4972,
+              "r2": -0.6418,
+              "mape_nonzero_pct": 64.82,
+              "mape_excluded_zero_targets": 22,
+              "mean_signed_error": -0.0023
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.5403,
+              "rmse": 1.95,
+              "wape": 0.3775,
+              "r2": 0.1128,
+              "mape_nonzero_pct": 57.2,
+              "mape_excluded_zero_targets": 22,
+              "mean_signed_error": 0.2426
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.5473,
+              "rmse": 1.9517,
+              "wape": 0.3793,
+              "r2": 0.1112,
+              "mape_nonzero_pct": 57.18,
+              "mape_excluded_zero_targets": 22,
+              "mean_signed_error": 0.2171
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.1775,
+              "rmse": 2.8159,
+              "wape": 0.4883,
+              "r2": -0.6205,
+              "mape_nonzero_pct": 70.68,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": -0.0054
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.414,
+              "rmse": 3.0971,
+              "wape": 0.5413,
+              "r2": -0.9603,
+              "mape_nonzero_pct": 75.18,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.5992,
+              "rmse": 2.0792,
+              "wape": 0.3586,
+              "r2": 0.1165,
+              "mape_nonzero_pct": 51.01,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": -0.1016
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.5845,
+              "rmse": 2.0403,
+              "wape": 0.3553,
+              "r2": 0.1493,
+              "mape_nonzero_pct": 52.03,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": -0.0527
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 5910,
+              "mae": 2.5091,
+              "rmse": 3.4129,
+              "wape": 0.3749,
+              "r2": 0.6246,
+              "mape_nonzero_pct": 56.68,
+              "mape_excluded_zero_targets": 216,
+              "mean_signed_error": 0.1071
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 5910,
+              "mae": 2.5042,
+              "rmse": 3.3651,
+              "wape": 0.3742,
+              "r2": 0.635,
+              "mape_nonzero_pct": 57.46,
+              "mape_excluded_zero_targets": 216,
+              "mean_signed_error": 0.0626
+            },
+            "RandomForest": {
+              "n_observations": 5910,
+              "mae": 1.814,
+              "rmse": 2.4079,
+              "wape": 0.271,
+              "r2": 0.8131,
+              "mape_nonzero_pct": 45.63,
+              "mape_excluded_zero_targets": 216,
+              "mean_signed_error": 0.1897
+            },
+            "XGBoost": {
+              "n_observations": 5910,
+              "mae": 1.8014,
+              "rmse": 2.3871,
+              "wape": 0.2691,
+              "r2": 0.8163,
+              "mape_nonzero_pct": 44.95,
+              "mape_excluded_zero_targets": 216,
+              "mean_signed_error": 0.1689
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 540,
+              "mae": 2.937,
+              "rmse": 4.1168,
+              "wape": 0.3591,
+              "r2": 0.6945,
+              "mape_nonzero_pct": 55.96,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -1.1111
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 540,
+              "mae": 3.0093,
+              "rmse": 4.0604,
+              "wape": 0.368,
+              "r2": 0.7028,
+              "mape_nonzero_pct": 65.2,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -0.5944
+            },
+            "RandomForest": {
+              "n_observations": 540,
+              "mae": 2.4222,
+              "rmse": 3.4048,
+              "wape": 0.2962,
+              "r2": 0.791,
+              "mape_nonzero_pct": 43.42,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -0.8852
+            },
+            "XGBoost": {
+              "n_observations": 540,
+              "mae": 2.3037,
+              "rmse": 3.2959,
+              "wape": 0.2817,
+              "r2": 0.8042,
+              "mape_nonzero_pct": 39.5,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -1.0
+            }
+          }
+        }
+      },
+      "24": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 3.6764,
+            "rmse": 4.8528,
+            "wape": 0.2693,
+            "r2": 0.7845,
+            "mape_nonzero_pct": 41.68,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0017
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.6764,
+            "rmse": 4.8528,
+            "wape": 0.2693,
+            "r2": 0.7845,
+            "mape_nonzero_pct": 41.68,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0017
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 2.7318,
+            "rmse": 3.6114,
+            "wape": 0.2001,
+            "r2": 0.8806,
+            "mape_nonzero_pct": 34.24,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": -0.0285
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 2.516,
+            "rmse": 3.3216,
+            "wape": 0.1843,
+            "r2": 0.899,
+            "mape_nonzero_pct": 30.89,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0425
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 5.6062,
+              "rmse": 7.1034,
+              "wape": 0.1746,
+              "r2": -1.0783,
+              "mape_nonzero_pct": 18.45,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.1147
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 5.6062,
+              "rmse": 7.1034,
+              "wape": 0.1746,
+              "r2": -1.0783,
+              "mape_nonzero_pct": 18.45,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.1147
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 4.1039,
+              "rmse": 5.268,
+              "wape": 0.1278,
+              "r2": -0.143,
+              "mape_nonzero_pct": 13.26,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.9395
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 4.0597,
+              "rmse": 5.0501,
+              "wape": 0.1264,
+              "r2": -0.0504,
+              "mape_nonzero_pct": 13.06,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.1062
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.1194,
+              "rmse": 2.6272,
+              "wape": 0.563,
+              "r2": -1.1908,
+              "mape_nonzero_pct": 70.06,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.0248
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.1194,
+              "rmse": 2.6272,
+              "wape": 0.563,
+              "r2": -1.1908,
+              "mape_nonzero_pct": 70.06,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.0248
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.7078,
+              "rmse": 2.1272,
+              "wape": 0.4537,
+              "r2": -0.4361,
+              "mape_nonzero_pct": 70.63,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.8674
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.455,
+              "rmse": 1.8213,
+              "wape": 0.3865,
+              "r2": -0.0528,
+              "mape_nonzero_pct": 56.75,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.2907
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 4.062,
+              "rmse": 5.0876,
+              "wape": 0.2661,
+              "r2": -1.3299,
+              "mape_nonzero_pct": 28.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1566
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.062,
+              "rmse": 5.0876,
+              "wape": 0.2661,
+              "r2": -1.3299,
+              "mape_nonzero_pct": 28.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1566
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 3.2202,
+              "rmse": 4.017,
+              "wape": 0.2109,
+              "r2": -0.4525,
+              "mape_nonzero_pct": 22.25,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.2047
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.7287,
+              "rmse": 3.4132,
+              "wape": 0.1788,
+              "r2": -0.0486,
+              "mape_nonzero_pct": 20.11,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.7349
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.0837,
+              "rmse": 3.8583,
+              "wape": 0.3751,
+              "r2": -1.1417,
+              "mape_nonzero_pct": 44.75,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0744
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.0837,
+              "rmse": 3.8583,
+              "wape": 0.3751,
+              "r2": -1.1417,
+              "mape_nonzero_pct": 44.75,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0744
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.2016,
+              "rmse": 2.7325,
+              "wape": 0.2678,
+              "r2": -0.0742,
+              "mape_nonzero_pct": 34.43,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.2822
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.0938,
+              "rmse": 2.6004,
+              "wape": 0.2547,
+              "r2": 0.0272,
+              "mape_nonzero_pct": 33.46,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1992
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.5109,
+              "rmse": 4.4289,
+              "wape": 0.3942,
+              "r2": -1.4749,
+              "mape_nonzero_pct": 46.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0163
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.5109,
+              "rmse": 4.4289,
+              "wape": 0.3942,
+              "r2": -1.4749,
+              "mape_nonzero_pct": 46.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0163
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.4256,
+              "rmse": 3.0544,
+              "wape": 0.2723,
+              "r2": -0.1772,
+              "mape_nonzero_pct": 30.84,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.5574
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.2426,
+              "rmse": 2.8168,
+              "wape": 0.2518,
+              "r2": -0.0011,
+              "mape_nonzero_pct": 31.2,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0938
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 5500,
+              "mae": 3.5796,
+              "rmse": 4.7326,
+              "wape": 0.2659,
+              "r2": 0.7811,
+              "mape_nonzero_pct": 40.97,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.1375
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 5500,
+              "mae": 3.5796,
+              "rmse": 4.7326,
+              "wape": 0.2659,
+              "r2": 0.7811,
+              "mape_nonzero_pct": 40.97,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.1375
+            },
+            "RandomForest": {
+              "n_observations": 5500,
+              "mae": 2.5713,
+              "rmse": 3.3335,
+              "wape": 0.191,
+              "r2": 0.8914,
+              "mape_nonzero_pct": 33.89,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.1633
+            },
+            "XGBoost": {
+              "n_observations": 5500,
+              "mae": 2.4024,
+              "rmse": 3.1141,
+              "wape": 0.1784,
+              "r2": 0.9052,
+              "mape_nonzero_pct": 30.82,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.2235
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 950,
+              "mae": 4.2368,
+              "rmse": 5.4971,
+              "wape": 0.2874,
+              "r2": 0.7961,
+              "mape_nonzero_pct": 45.83,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.7842
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 950,
+              "mae": 4.2368,
+              "rmse": 5.4971,
+              "wape": 0.2874,
+              "r2": 0.7961,
+              "mape_nonzero_pct": 45.83,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.7842
+            },
+            "RandomForest": {
+              "n_observations": 950,
+              "mae": 3.6611,
+              "rmse": 4.9206,
+              "wape": 0.2483,
+              "r2": 0.8366,
+              "mape_nonzero_pct": 36.27,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.1389
+            },
+            "XGBoost": {
+              "n_observations": 950,
+              "mae": 3.1737,
+              "rmse": 4.3319,
+              "wape": 0.2153,
+              "r2": 0.8734,
+              "mape_nonzero_pct": 31.26,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.0053
+            }
+          }
+        }
+      }
+    },
+    "cum_incoming_requests": {
+      "1": {
+        "best_model_by_rmse": "RandomForest",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 0.5468,
+            "rmse": 0.9025,
+            "wape": 0.935,
+            "r2": 0.0305,
+            "mape_nonzero_pct": 60.92,
+            "mape_excluded_zero_targets": 3941,
+            "mean_signed_error": -0.1208
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.6757,
+            "rmse": 1.0967,
+            "wape": 1.1554,
+            "r2": -0.4319,
+            "mape_nonzero_pct": 76.35,
+            "mape_excluded_zero_targets": 3941,
+            "mean_signed_error": 0.0003
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.4998,
+            "rmse": 0.8386,
+            "wape": 0.8547,
+            "r2": 0.1628,
+            "mape_nonzero_pct": 56.74,
+            "mape_excluded_zero_targets": 3941,
+            "mean_signed_error": -0.0812
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.5147,
+            "rmse": 0.8487,
+            "wape": 0.8802,
+            "r2": 0.1425,
+            "mape_nonzero_pct": 56.28,
+            "mape_excluded_zero_targets": 3941,
+            "mean_signed_error": -0.0707
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.0271,
+              "rmse": 1.3745,
+              "wape": 0.7431,
+              "r2": -0.1311,
+              "mape_nonzero_pct": 42.48,
+              "mape_excluded_zero_targets": 355,
+              "mean_signed_error": -0.0457
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.2465,
+              "rmse": 1.7154,
+              "wape": 0.9019,
+              "r2": -0.7618,
+              "mape_nonzero_pct": 75.8,
+              "mape_excluded_zero_targets": 355,
+              "mean_signed_error": -0.0031
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.924,
+              "rmse": 1.2439,
+              "wape": 0.6685,
+              "r2": 0.0736,
+              "mape_nonzero_pct": 40.68,
+              "mape_excluded_zero_targets": 355,
+              "mean_signed_error": 0.1163
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.9132,
+              "rmse": 1.2433,
+              "wape": 0.6607,
+              "r2": 0.0745,
+              "mape_nonzero_pct": 39.12,
+              "mape_excluded_zero_targets": 355,
+              "mean_signed_error": 0.0868
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.169,
+              "rmse": 0.4367,
+              "wape": 1.0,
+              "r2": -0.1761,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1086,
+              "mean_signed_error": -0.169
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.2822,
+              "rmse": 0.5665,
+              "wape": 1.6697,
+              "r2": -0.9793,
+              "mape_nonzero_pct": 83.82,
+              "mape_excluded_zero_targets": 1086,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.1698,
+              "rmse": 0.4376,
+              "wape": 1.0046,
+              "r2": -0.1809,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1086,
+              "mean_signed_error": -0.1682
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.169,
+              "rmse": 0.4367,
+              "wape": 1.0,
+              "r2": -0.1761,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1086,
+              "mean_signed_error": -0.169
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.7295,
+              "rmse": 0.9609,
+              "wape": 1.1378,
+              "r2": -0.3163,
+              "mape_nonzero_pct": 36.45,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.1465
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.7783,
+              "rmse": 1.1275,
+              "wape": 1.214,
+              "r2": -0.8125,
+              "mape_nonzero_pct": 73.49,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.0031
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.6194,
+              "rmse": 0.872,
+              "wape": 0.9661,
+              "r2": -0.0842,
+              "mape_nonzero_pct": 30.28,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.1109
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.7209,
+              "rmse": 0.9099,
+              "wape": 1.1245,
+              "r2": -0.1803,
+              "mape_nonzero_pct": 18.02,
+              "mape_excluded_zero_targets": 700,
+              "mean_signed_error": 0.3411
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.3682,
+              "rmse": 0.6893,
+              "wape": 1.0698,
+              "r2": -0.4151,
+              "mape_nonzero_pct": 95.05,
+              "mape_excluded_zero_targets": 906,
+              "mean_signed_error": -0.2891
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.5101,
+              "rmse": 0.8165,
+              "wape": 1.482,
+              "r2": -0.9853,
+              "mape_nonzero_pct": 77.43,
+              "mape_excluded_zero_targets": 906,
+              "mean_signed_error": 0.0016
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.362,
+              "rmse": 0.6734,
+              "wape": 1.0518,
+              "r2": -0.3505,
+              "mape_nonzero_pct": 87.22,
+              "mape_excluded_zero_targets": 906,
+              "mean_signed_error": -0.2426
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.3527,
+              "rmse": 0.6746,
+              "wape": 1.0248,
+              "r2": -0.3551,
+              "mape_nonzero_pct": 95.62,
+              "mape_excluded_zero_targets": 906,
+              "mean_signed_error": -0.3062
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.4403,
+              "rmse": 0.7706,
+              "wape": 1.136,
+              "r2": -0.4076,
+              "mape_nonzero_pct": 87.69,
+              "mape_excluded_zero_targets": 894,
+              "mean_signed_error": -0.2465
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.5612,
+              "rmse": 0.9013,
+              "wape": 1.448,
+              "r2": -0.9258,
+              "mape_nonzero_pct": 77.0,
+              "mape_excluded_zero_targets": 894,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.424,
+              "rmse": 0.7507,
+              "wape": 1.094,
+              "r2": -0.3359,
+              "mape_nonzero_pct": 82.26,
+              "mape_excluded_zero_targets": 894,
+              "mean_signed_error": -0.2225
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.4178,
+              "rmse": 0.763,
+              "wape": 1.078,
+              "r2": -0.38,
+              "mape_nonzero_pct": 93.14,
+              "mape_excluded_zero_targets": 894,
+              "mean_signed_error": -0.3062
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 6295,
+              "mae": 0.5403,
+              "rmse": 0.8829,
+              "wape": 0.9432,
+              "r2": 0.0155,
+              "mape_nonzero_pct": 60.99,
+              "mape_excluded_zero_targets": 3869,
+              "mean_signed_error": -0.111
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 6295,
+              "mae": 0.6662,
+              "rmse": 1.0735,
+              "wape": 1.1631,
+              "r2": -0.4554,
+              "mape_nonzero_pct": 76.17,
+              "mape_excluded_zero_targets": 3869,
+              "mean_signed_error": 0.006
+            },
+            "RandomForest": {
+              "n_observations": 6295,
+              "mae": 0.4921,
+              "rmse": 0.8209,
+              "wape": 0.8591,
+              "r2": 0.1489,
+              "mape_nonzero_pct": 56.47,
+              "mape_excluded_zero_targets": 3869,
+              "mean_signed_error": -0.074
+            },
+            "XGBoost": {
+              "n_observations": 6295,
+              "mae": 0.5075,
+              "rmse": 0.8298,
+              "wape": 0.886,
+              "r2": 0.1303,
+              "mape_nonzero_pct": 55.95,
+              "mape_excluded_zero_targets": 3869,
+              "mean_signed_error": -0.0612
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 155,
+              "mae": 0.8129,
+              "rmse": 1.4941,
+              "wape": 0.759,
+              "r2": 0.1267,
+              "mape_nonzero_pct": 58.93,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.5161
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 155,
+              "mae": 1.0581,
+              "rmse": 1.8032,
+              "wape": 0.988,
+              "r2": -0.272,
+              "mape_nonzero_pct": 81.37,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.2323
+            },
+            "RandomForest": {
+              "n_observations": 155,
+              "mae": 0.8129,
+              "rmse": 1.3772,
+              "wape": 0.759,
+              "r2": 0.258,
+              "mape_nonzero_pct": 64.66,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.3742
+            },
+            "XGBoost": {
+              "n_observations": 155,
+              "mae": 0.8065,
+              "rmse": 1.4165,
+              "wape": 0.753,
+              "r2": 0.2151,
+              "mape_nonzero_pct": 66.07,
+              "mape_excluded_zero_targets": 72,
+              "mean_signed_error": -0.4581
+            }
+          }
+        }
+      },
+      "6": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 1.7847,
+            "rmse": 2.4891,
+            "wape": 0.5096,
+            "r2": 0.4735,
+            "mape_nonzero_pct": 61.44,
+            "mape_excluded_zero_targets": 876,
+            "mean_signed_error": -0.0132
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 1.9102,
+            "rmse": 2.6515,
+            "wape": 0.5454,
+            "r2": 0.4026,
+            "mape_nonzero_pct": 68.82,
+            "mape_excluded_zero_targets": 876,
+            "mean_signed_error": 0.0011
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 1.4047,
+            "rmse": 1.9372,
+            "wape": 0.4011,
+            "r2": 0.6811,
+            "mape_nonzero_pct": 49.02,
+            "mape_excluded_zero_targets": 876,
+            "mean_signed_error": 0.0738
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 1.4051,
+            "rmse": 1.9349,
+            "wape": 0.4012,
+            "r2": 0.6818,
+            "mape_nonzero_pct": 48.21,
+            "mape_excluded_zero_targets": 876,
+            "mean_signed_error": 0.051
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.3047,
+              "rmse": 4.1013,
+              "wape": 0.3987,
+              "r2": -0.127,
+              "mape_nonzero_pct": 62.79,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.0256
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.2364,
+              "rmse": 4.079,
+              "wape": 0.3905,
+              "r2": -0.1147,
+              "mape_nonzero_pct": 51.68,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.0271
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.3023,
+              "rmse": 2.9876,
+              "wape": 0.2778,
+              "r2": 0.402,
+              "mape_nonzero_pct": 39.06,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.1612
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.2977,
+              "rmse": 2.9868,
+              "wape": 0.2772,
+              "r2": 0.4023,
+              "mape_nonzero_pct": 40.38,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": -0.2078
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 0.8977,
+              "rmse": 1.2187,
+              "wape": 0.8887,
+              "r2": -0.3697,
+              "mape_nonzero_pct": 48.73,
+              "mape_excluded_zero_targets": 480,
+              "mean_signed_error": -0.0496
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.9868,
+              "rmse": 1.4029,
+              "wape": 0.977,
+              "r2": -0.815,
+              "mape_nonzero_pct": 65.96,
+              "mape_excluded_zero_targets": 480,
+              "mean_signed_error": 0.0008
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.8349,
+              "rmse": 1.0844,
+              "wape": 0.8266,
+              "r2": -0.0844,
+              "mape_nonzero_pct": 37.32,
+              "mape_excluded_zero_targets": 480,
+              "mean_signed_error": 0.2984
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.7922,
+              "rmse": 1.0536,
+              "wape": 0.7843,
+              "r2": -0.0237,
+              "mape_nonzero_pct": 29.43,
+              "mape_excluded_zero_targets": 480,
+              "mean_signed_error": 0.1721
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.0264,
+              "rmse": 2.5396,
+              "wape": 0.5302,
+              "r2": -0.2559,
+              "mape_nonzero_pct": 74.55,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.0357
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.1721,
+              "rmse": 2.8003,
+              "wape": 0.5684,
+              "r2": -0.5269,
+              "mape_nonzero_pct": 76.96,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.0295
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.6031,
+              "rmse": 2.0319,
+              "wape": 0.4195,
+              "r2": 0.1961,
+              "mape_nonzero_pct": 60.85,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.1953
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.6093,
+              "rmse": 2.0128,
+              "wape": 0.4211,
+              "r2": 0.2112,
+              "mape_nonzero_pct": 62.25,
+              "mape_excluded_zero_targets": 61,
+              "mean_signed_error": 0.1891
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.2395,
+              "rmse": 1.6403,
+              "wape": 0.6,
+              "r2": -0.2533,
+              "mape_nonzero_pct": 54.28,
+              "mape_excluded_zero_targets": 162,
+              "mean_signed_error": -0.0101
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.4178,
+              "rmse": 1.891,
+              "wape": 0.6863,
+              "r2": -0.6657,
+              "mape_nonzero_pct": 70.65,
+              "mape_excluded_zero_targets": 162,
+              "mean_signed_error": 0.007
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.076,
+              "rmse": 1.4065,
+              "wape": 0.5208,
+              "r2": 0.0785,
+              "mape_nonzero_pct": 54.75,
+              "mape_excluded_zero_targets": 162,
+              "mean_signed_error": 0.1039
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.1,
+              "rmse": 1.4362,
+              "wape": 0.5325,
+              "r2": 0.0391,
+              "mape_nonzero_pct": 51.02,
+              "mape_excluded_zero_targets": 162,
+              "mean_signed_error": 0.0457
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.455,
+              "rmse": 1.8795,
+              "wape": 0.6257,
+              "r2": -0.2239,
+              "mape_nonzero_pct": 61.93,
+              "mape_excluded_zero_targets": 165,
+              "mean_signed_error": -0.0163
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.738,
+              "rmse": 2.2643,
+              "wape": 0.7473,
+              "r2": -0.7764,
+              "mape_nonzero_pct": 79.69,
+              "mape_excluded_zero_targets": 165,
+              "mean_signed_error": -0.0047
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.207,
+              "rmse": 1.5987,
+              "wape": 0.519,
+              "r2": 0.1145,
+              "mape_nonzero_pct": 50.11,
+              "mape_excluded_zero_targets": 165,
+              "mean_signed_error": -0.0674
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.2264,
+              "rmse": 1.6047,
+              "wape": 0.5273,
+              "r2": 0.1078,
+              "mape_nonzero_pct": 52.5,
+              "mape_excluded_zero_targets": 165,
+              "mean_signed_error": 0.0558
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 6120,
+              "mae": 1.7523,
+              "rmse": 2.4123,
+              "wape": 0.5114,
+              "r2": 0.4649,
+              "mape_nonzero_pct": 61.28,
+              "mape_excluded_zero_targets": 857,
+              "mean_signed_error": 0.0533
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 6120,
+              "mae": 1.873,
+              "rmse": 2.5879,
+              "wape": 0.5467,
+              "r2": 0.3842,
+              "mape_nonzero_pct": 68.3,
+              "mape_excluded_zero_targets": 857,
+              "mean_signed_error": 0.0302
+            },
+            "RandomForest": {
+              "n_observations": 6120,
+              "mae": 1.3729,
+              "rmse": 1.8611,
+              "wape": 0.4007,
+              "r2": 0.6815,
+              "mape_nonzero_pct": 48.66,
+              "mape_excluded_zero_targets": 857,
+              "mean_signed_error": 0.1147
+            },
+            "XGBoost": {
+              "n_observations": 6120,
+              "mae": 1.3755,
+              "rmse": 1.8557,
+              "wape": 0.4014,
+              "r2": 0.6834,
+              "mape_nonzero_pct": 48.09,
+              "mape_excluded_zero_targets": 857,
+              "mean_signed_error": 0.1016
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 330,
+              "mae": 2.3848,
+              "rmse": 3.6311,
+              "wape": 0.4858,
+              "r2": 0.4974,
+              "mape_nonzero_pct": 64.25,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -1.2455
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 330,
+              "mae": 2.6,
+              "rmse": 3.634,
+              "wape": 0.5296,
+              "r2": 0.4966,
+              "mape_nonzero_pct": 77.62,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.5394
+            },
+            "RandomForest": {
+              "n_observations": 330,
+              "mae": 1.9939,
+              "rmse": 3.0191,
+              "wape": 0.4062,
+              "r2": 0.6525,
+              "mape_nonzero_pct": 55.15,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.6848
+            },
+            "XGBoost": {
+              "n_observations": 330,
+              "mae": 1.9545,
+              "rmse": 3.0526,
+              "wape": 0.3981,
+              "r2": 0.6448,
+              "mape_nonzero_pct": 50.21,
+              "mape_excluded_zero_targets": 19,
+              "mean_signed_error": -0.8879
+            }
+          }
+        }
+      },
+      "12": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 2.6674,
+            "rmse": 3.6661,
+            "wape": 0.3813,
+            "r2": 0.6266,
+            "mape_nonzero_pct": 58.19,
+            "mape_excluded_zero_targets": 215,
+            "mean_signed_error": 0.0098
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 2.6902,
+            "rmse": 3.6466,
+            "wape": 0.3845,
+            "r2": 0.6305,
+            "mape_nonzero_pct": 59.61,
+            "mape_excluded_zero_targets": 215,
+            "mean_signed_error": 0.009
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 1.9823,
+            "rmse": 2.6844,
+            "wape": 0.2833,
+            "r2": 0.7998,
+            "mape_nonzero_pct": 48.67,
+            "mape_excluded_zero_targets": 215,
+            "mean_signed_error": 0.1988
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 1.9414,
+            "rmse": 2.6327,
+            "wape": 0.2775,
+            "r2": 0.8074,
+            "mape_nonzero_pct": 45.59,
+            "mape_excluded_zero_targets": 215,
+            "mean_signed_error": 0.0949
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 4.7721,
+              "rmse": 5.9369,
+              "wape": 0.2881,
+              "r2": -0.2561,
+              "mape_nonzero_pct": 35.99,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0264
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.3953,
+              "rmse": 5.5256,
+              "wape": 0.2654,
+              "r2": -0.0881,
+              "mape_nonzero_pct": 31.52,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0326
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 3.131,
+              "rmse": 4.0792,
+              "wape": 0.189,
+              "r2": 0.407,
+              "mape_nonzero_pct": 22.81,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.4643
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 3.1868,
+              "rmse": 4.0527,
+              "wape": 0.1924,
+              "r2": 0.4147,
+              "mape_nonzero_pct": 23.55,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.3791
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.3667,
+              "rmse": 1.8483,
+              "wape": 0.6789,
+              "r2": -0.5245,
+              "mape_nonzero_pct": 62.41,
+              "mape_excluded_zero_targets": 186,
+              "mean_signed_error": 0.0178
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.507,
+              "rmse": 2.0554,
+              "wape": 0.7486,
+              "r2": -0.8853,
+              "mape_nonzero_pct": 73.81,
+              "mape_excluded_zero_targets": 186,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.3155,
+              "rmse": 1.6582,
+              "wape": 0.6534,
+              "r2": -0.227,
+              "mape_nonzero_pct": 69.5,
+              "mape_excluded_zero_targets": 186,
+              "mean_signed_error": 0.7264
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.0845,
+              "rmse": 1.4427,
+              "wape": 0.5387,
+              "r2": 0.0712,
+              "mape_nonzero_pct": 49.89,
+              "mape_excluded_zero_targets": 186,
+              "mean_signed_error": 0.2039
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.9481,
+              "rmse": 3.6725,
+              "wape": 0.3861,
+              "r2": -0.4962,
+              "mape_nonzero_pct": 54.45,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0736
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.9574,
+              "rmse": 3.7355,
+              "wape": 0.3873,
+              "r2": -0.5479,
+              "mape_nonzero_pct": 50.98,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0798
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.1705,
+              "rmse": 2.7186,
+              "wape": 0.2843,
+              "r2": 0.1802,
+              "mape_nonzero_pct": 42.07,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.5488
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.1465,
+              "rmse": 2.6739,
+              "wape": 0.2811,
+              "r2": 0.2069,
+              "mape_nonzero_pct": 42.27,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.4721
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 1.9519,
+              "rmse": 2.5129,
+              "wape": 0.472,
+              "r2": -0.4538,
+              "mape_nonzero_pct": 66.47,
+              "mape_excluded_zero_targets": 17,
+              "mean_signed_error": -0.0186
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.0581,
+              "rmse": 2.6892,
+              "wape": 0.4977,
+              "r2": -0.6649,
+              "mape_nonzero_pct": 67.3,
+              "mape_excluded_zero_targets": 17,
+              "mean_signed_error": -0.0023
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.5589,
+              "rmse": 1.9784,
+              "wape": 0.3769,
+              "r2": 0.0989,
+              "mape_nonzero_pct": 58.8,
+              "mape_excluded_zero_targets": 17,
+              "mean_signed_error": 0.331
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.5659,
+              "rmse": 1.9703,
+              "wape": 0.3786,
+              "r2": 0.1062,
+              "mape_nonzero_pct": 59.48,
+              "mape_excluded_zero_targets": 17,
+              "mean_signed_error": 0.3039
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.2984,
+              "rmse": 2.9556,
+              "wape": 0.4957,
+              "r2": -0.5081,
+              "mape_nonzero_pct": 72.47,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": 0.0023
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.5333,
+              "rmse": 3.2472,
+              "wape": 0.5464,
+              "r2": -0.8203,
+              "mape_nonzero_pct": 76.77,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": 0.0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.7357,
+              "rmse": 2.3102,
+              "wape": 0.3744,
+              "r2": 0.0786,
+              "mape_nonzero_pct": 53.33,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": -0.1481
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.7233,
+              "rmse": 2.2624,
+              "wape": 0.3717,
+              "r2": 0.1164,
+              "mape_nonzero_pct": 53.62,
+              "mape_excluded_zero_targets": 12,
+              "mean_signed_error": -0.1264
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 5910,
+              "mae": 2.6117,
+              "rmse": 3.5703,
+              "wape": 0.3811,
+              "r2": 0.6162,
+              "mape_nonzero_pct": 57.9,
+              "mape_excluded_zero_targets": 202,
+              "mean_signed_error": 0.1254
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 5910,
+              "mae": 2.6244,
+              "rmse": 3.5419,
+              "wape": 0.3829,
+              "r2": 0.6223,
+              "mape_nonzero_pct": 58.87,
+              "mape_excluded_zero_targets": 202,
+              "mean_signed_error": 0.0761
+            },
+            "RandomForest": {
+              "n_observations": 5910,
+              "mae": 1.9093,
+              "rmse": 2.5444,
+              "wape": 0.2786,
+              "r2": 0.8051,
+              "mape_nonzero_pct": 48.53,
+              "mape_excluded_zero_targets": 202,
+              "mean_signed_error": 0.3015
+            },
+            "XGBoost": {
+              "n_observations": 5910,
+              "mae": 1.8816,
+              "rmse": 2.5064,
+              "wape": 0.2745,
+              "r2": 0.8109,
+              "mape_nonzero_pct": 45.77,
+              "mape_excluded_zero_targets": 202,
+              "mean_signed_error": 0.2024
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 540,
+              "mae": 3.2778,
+              "rmse": 4.585,
+              "wape": 0.383,
+              "r2": 0.6698,
+              "mape_nonzero_pct": 61.25,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -1.2556
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 540,
+              "mae": 3.4111,
+              "rmse": 4.6404,
+              "wape": 0.3985,
+              "r2": 0.6617,
+              "mape_nonzero_pct": 67.65,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -0.7259
+            },
+            "RandomForest": {
+              "n_observations": 540,
+              "mae": 2.7815,
+              "rmse": 3.9016,
+              "wape": 0.325,
+              "r2": 0.7609,
+              "mape_nonzero_pct": 50.16,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -0.9259
+            },
+            "XGBoost": {
+              "n_observations": 540,
+              "mae": 2.5963,
+              "rmse": 3.7461,
+              "wape": 0.3033,
+              "r2": 0.7795,
+              "mape_nonzero_pct": 43.63,
+              "mape_excluded_zero_targets": 13,
+              "mean_signed_error": -1.0815
+            }
+          }
+        }
+      },
+      "24": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "RatePersistence24h": {
+            "n_observations": 6450,
+            "mae": 3.9222,
+            "rmse": 5.2127,
+            "wape": 0.2801,
+            "r2": 0.7692,
+            "mape_nonzero_pct": 43.22,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0124
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.9222,
+            "rmse": 5.2127,
+            "wape": 0.2801,
+            "r2": 0.7692,
+            "mape_nonzero_pct": 43.22,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0124
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 2.9777,
+            "rmse": 3.8998,
+            "wape": 0.2126,
+            "r2": 0.8708,
+            "mape_nonzero_pct": 38.7,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.0416
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 2.7629,
+            "rmse": 3.6842,
+            "wape": 0.1973,
+            "r2": 0.8847,
+            "mape_nonzero_pct": 33.86,
+            "mape_excluded_zero_targets": 8,
+            "mean_signed_error": 0.2129
+          }
+        },
+        "by_department": {
+          "ER": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 6.3403,
+              "rmse": 7.969,
+              "wape": 0.1913,
+              "r2": -0.9019,
+              "mape_nonzero_pct": 20.2,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0612
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 6.3403,
+              "rmse": 7.969,
+              "wape": 0.1913,
+              "r2": -0.9019,
+              "mape_nonzero_pct": 20.2,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0612
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 4.5256,
+              "rmse": 5.7758,
+              "wape": 0.1365,
+              "r2": 0.0009,
+              "mape_nonzero_pct": 14.14,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.076
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 4.6814,
+              "rmse": 5.8069,
+              "wape": 0.1412,
+              "r2": -0.0099,
+              "mape_nonzero_pct": 14.7,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.8519
+            }
+          },
+          "ICU": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 2.3163,
+              "rmse": 2.8892,
+              "wape": 0.5782,
+              "r2": -1.1272,
+              "mape_nonzero_pct": 74.4,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.0248
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.3163,
+              "rmse": 2.8892,
+              "wape": 0.5782,
+              "r2": -1.1272,
+              "mape_nonzero_pct": 74.4,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.0248
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.2922,
+              "rmse": 2.7414,
+              "wape": 0.5722,
+              "r2": -0.9153,
+              "mape_nonzero_pct": 92.01,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 1.7264
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.7186,
+              "rmse": 2.1169,
+              "wape": 0.429,
+              "r2": -0.142,
+              "mape_nonzero_pct": 66.85,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.7419
+            }
+          },
+          "MED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 4.062,
+              "rmse": 5.0876,
+              "wape": 0.2661,
+              "r2": -1.3299,
+              "mape_nonzero_pct": 28.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1566
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.062,
+              "rmse": 5.0876,
+              "wape": 0.2661,
+              "r2": -1.3299,
+              "mape_nonzero_pct": 28.67,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1566
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 3.1581,
+              "rmse": 3.9403,
+              "wape": 0.2069,
+              "r2": -0.3975,
+              "mape_nonzero_pct": 21.93,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.245
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.7287,
+              "rmse": 3.4132,
+              "wape": 0.1788,
+              "r2": -0.0486,
+              "mape_nonzero_pct": 20.11,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.7349
+            }
+          },
+          "PED": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.1225,
+              "rmse": 3.9221,
+              "wape": 0.3747,
+              "r2": -1.1438,
+              "mape_nonzero_pct": 45.0,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0744
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.1225,
+              "rmse": 3.9221,
+              "wape": 0.3747,
+              "r2": -1.1438,
+              "mape_nonzero_pct": 45.0,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.0744
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.2922,
+              "rmse": 2.793,
+              "wape": 0.2751,
+              "r2": -0.0871,
+              "mape_nonzero_pct": 34.93,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.1543
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.2202,
+              "rmse": 2.7605,
+              "wape": 0.2664,
+              "r2": -0.0619,
+              "mape_nonzero_pct": 36.43,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.6667
+            }
+          },
+          "SURG": {
+            "RatePersistence24h": {
+              "n_observations": 1290,
+              "mae": 3.7698,
+              "rmse": 4.7688,
+              "wape": 0.4071,
+              "r2": -1.2212,
+              "mape_nonzero_pct": 48.01,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0163
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.7698,
+              "rmse": 4.7688,
+              "wape": 0.4071,
+              "r2": -1.2212,
+              "mape_nonzero_pct": 48.01,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": 0.0163
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.6202,
+              "rmse": 3.4407,
+              "wape": 0.283,
+              "r2": -0.1563,
+              "mape_nonzero_pct": 30.8,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.8419
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.4659,
+              "rmse": 3.2241,
+              "wape": 0.2663,
+              "r2": -0.0152,
+              "mape_nonzero_pct": 31.43,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.2271
+            }
+          }
+        },
+        "normal_vs_surge": {
+          "normal": {
+            "RatePersistence24h": {
+              "n_observations": 5500,
+              "mae": 3.7867,
+              "rmse": 5.0238,
+              "wape": 0.275,
+              "r2": 0.7681,
+              "mape_nonzero_pct": 42.77,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.1805
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 5500,
+              "mae": 3.7867,
+              "rmse": 5.0238,
+              "wape": 0.275,
+              "r2": 0.7681,
+              "mape_nonzero_pct": 42.77,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.1805
+            },
+            "RandomForest": {
+              "n_observations": 5500,
+              "mae": 2.818,
+              "rmse": 3.5949,
+              "wape": 0.2047,
+              "r2": 0.8812,
+              "mape_nonzero_pct": 39.06,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.2875
+            },
+            "XGBoost": {
+              "n_observations": 5500,
+              "mae": 2.6131,
+              "rmse": 3.4012,
+              "wape": 0.1898,
+              "r2": 0.8937,
+              "mape_nonzero_pct": 33.96,
+              "mape_excluded_zero_targets": 8,
+              "mean_signed_error": 0.4535
+            }
+          },
+          "surge": {
+            "RatePersistence24h": {
+              "n_observations": 950,
+              "mae": 4.7063,
+              "rmse": 6.1941,
+              "wape": 0.3064,
+              "r2": 0.7705,
+              "mape_nonzero_pct": 45.82,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.9611
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 950,
+              "mae": 4.7063,
+              "rmse": 6.1941,
+              "wape": 0.3064,
+              "r2": 0.7705,
+              "mape_nonzero_pct": 45.82,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -0.9611
+            },
+            "RandomForest": {
+              "n_observations": 950,
+              "mae": 3.9021,
+              "rmse": 5.3324,
+              "wape": 0.254,
+              "r2": 0.8299,
+              "mape_nonzero_pct": 36.58,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.3821
+            },
+            "XGBoost": {
+              "n_observations": 950,
+              "mae": 3.6305,
+              "rmse": 5.018,
+              "wape": 0.2363,
+              "r2": 0.8494,
+              "mape_nonzero_pct": 33.28,
+              "mape_excluded_zero_targets": 0,
+              "mean_signed_error": -1.18
+            }
+          }
+        }
+      }
+    }
+  },
+  "plot_paths": [
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_actual_vs_predicted.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_error_by_department.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_error_by_horizon.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_baseline_vs_xgboost.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_normal_vs_surge.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\admission_feature_importance.png"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1.0-provisional",
+  "contract_status": "proposed_pending_team_approval",
+  "notice": "Derived strictly from Member 2 implemented modules on branch feature/intelligence. Does NOT overwrite pending shared contracts/api_contracts.json.",
+  "source_modules": [
+    "intelligence/forecasting/",
+    "intelligence/optimization/",
+    "intelligence/simulation/"
+  ],
+  "global_safety_invariants": {
+    "synthetic_only": true,
+    "is_clinically_validated": false,
+    "executable": false,
+    "requires_human_approval": true,
+    "timestamp_timezone_required": "UTC (ISO-8601 aware datetime)",
+    "strict_json_no_nan_inf": true
+  },
+  "forecasting_interfaces": {
+    "predict_bed_demand": {
+      "import_path": "intelligence.forecasting.bed_forecast.predict_bed_demand",
+      "required_args": ["department: str", "hours: int"],
+      "required_kwargs": ["operational_state: dict", "history_df: DataFrame", "issue_timestamp: datetime | str"],
+      "optional_kwargs": ["model_dir: Path | None = None"],
+      "supported_departments": ["ER", "MED", "ICU", "SURG", "PED"],
+      "supported_horizons_hours": [1, 6, 12, 24],
+      "history_requirement": ">= 169 consecutive UTC hours",
+      "freshness_limit_hours": 2.0,
+      "response_fields": {
+        "required": ["department", "department_code", "forecast_hours", "issue_timestamp", "target_timestamp", "current_occupancy", "total_capacity", "available_beds", "reserved_beds", "maintenance_beds", "predicted_occupied_beds", "predicted_unmet_bed_demand", "overflow_event_threshold", "overflow_event_predicted", "predicted_demand", "predicted_shortage", "predicted_additional_demand_proxy", "data_source", "model_version", "synthetic_only", "is_clinically_validated", "generated_at", "assumptions"]
+      }
+    },
+    "predict_admission_demand": {
+      "import_path": "intelligence.forecasting.admission_forecast.predict_admission_demand",
+      "required_args": ["department: str", "hours: int"],
+      "required_kwargs": ["issue_timestamp: datetime | str", "history_df: DataFrame"],
+      "optional_kwargs": ["operational_state: dict | None = None", "model_dir: Path | None = None", "max_staleness_hours: float = 2.0"],
+      "supported_departments": ["ER", "MED", "ICU", "SURG", "PED"],
+      "supported_horizons_hours": [1, 6, 12, 24],
+      "history_requirement": ">= 169 consecutive UTC hours",
+      "response_fields": {
+        "required": ["department", "department_code", "forecast_hours", "forecast_issued_at", "forecast_interval_start", "forecast_interval_end", "expected_admissions", "predicted_admissions", "expected_incoming_requests", "predicted_incoming_requests", "predicted_expected_overflow", "monotonicity_adjusted", "model_version", "selected_architecture", "data_source", "synthetic_only", "is_clinically_validated", "generated_at", "assumptions"]
+      }
+    },
+    "predict_hospital_admission_demand": {
+      "import_path": "intelligence.forecasting.admission_forecast.predict_hospital_admission_demand",
+      "required_args": ["hours: int"],
+      "required_kwargs": ["issue_timestamp: datetime | str", "history_df: DataFrame"],
+      "optional_kwargs": ["operational_states: dict[str, dict] | None = None", "model_dir: Path | None = None"]
+    },
+    "predict_staff_demand": {
+      "import_path": "intelligence.forecasting.staff_forecast.predict_staff_demand",
+      "required_args": ["department: str", "hours: int | None = 8"],
+      "required_kwargs": ["issue_timestamp: datetime | str", "shift_history_df: DataFrame", "hourly_occupancy_df: DataFrame"],
+      "optional_kwargs": ["role: str = 'nurse'", "target_shift: str | None = None", "operational_state: dict | None = None", "staffing_policy: dict | None = None", "model_dir: Path | None = None", "max_staleness_hours: float = 8.0"],
+      "supported_roles": ["doctor", "nurse", "support"],
+      "supported_shifts": ["day", "evening", "night"],
+      "supported_horizons_hours": [8, 16, 24],
+      "staffing_policy_null_behavior": "Returns required_staff=null, predicted_staff_shortage=null, staffing_policy_status='policy_not_configured'"
+    },
+    "predict_inventory_demand": {
+      "import_path": "intelligence.forecasting.inventory_forecast.predict_inventory_demand",
+      "required_args": ["sku: str", "department: str", "days: int = 7"],
+      "required_kwargs": ["issue_timestamp: datetime | str", "consumption_history_df: DataFrame", "occupancy_history_df: DataFrame", "current_stock: int", "reorder_threshold: int"],
+      "optional_kwargs": ["unit: str | None = None", "confirmed_replenishments: list[dict] | None = None", "inventory_policy: dict | None = None", "model_dir: Path | None = None", "max_staleness_days: float = 1.0"],
+      "supported_skus": ["SUP-GLV-001", "SUP-MSK-002", "SUP-SYR-003", "SUP-IVF-004", "SUP-SUT-005", "SUP-OXY-006", "SUP-SAN-007", "SUP-BCT-008"],
+      "supported_horizons_days": [1, 3, 7],
+      "history_requirement": ">= 31 consecutive UTC days"
+    },
+    "predict_hospital_inventory_demand": {
+      "import_path": "intelligence.forecasting.inventory_forecast.predict_hospital_inventory_demand",
+      "required_args": ["sku: str", "days: int = 7"],
+      "required_kwargs": ["issue_timestamp: datetime | str", "consumption_history_df: DataFrame", "occupancy_history_df: DataFrame", "current_hospital_stock: int", "reorder_threshold: int"]
+    },
+    "assess_inventory_stock": {
+      "import_path": "intelligence.forecasting.inventory_forecast.assess_inventory_stock",
+      "required_kwargs": ["current_stock: int", "predicted_consumption: int", "forecast_days: int", "reorder_threshold: int", "issue_timestamp: datetime | str"]
+    }
+  },
+  "optimization_interfaces": {
+    "pydantic_request_model": "intelligence.optimization.schemas.OperationalResourceSnapshot + domain request models + OptimizationPolicyConfig",
+    "pydantic_response_model": "intelligence.optimization.schemas.OptimizationResult",
+    "functions": [
+      "intelligence.optimization.bed_optimizer.optimize_bed_allocation",
+      "intelligence.optimization.staff_optimizer.optimize_staff_allocation",
+      "intelligence.optimization.equipment_optimizer.optimize_equipment_allocation",
+      "intelligence.optimization.emergency_optimizer.optimize_emergency_resources",
+      "intelligence.optimization.resource_optimizer.optimize_hospital_resources",
+      "intelligence.optimization.resource_optimizer.run_rule_based_baseline",
+      "intelligence.optimization.validation.validate_optimization_result"
+    ],
+    "solver_statuses": ["OPTIMAL", "FEASIBLE", "INFEASIBLE", "MODEL_INVALID", "UNKNOWN"],
+    "fulfillment_statuses": ["COMPLETE", "PARTIAL", "NONE", "INFEASIBLE", "MISSING_POLICY", "INVALID_INPUT", "SOLVER_TIMEOUT", "MODEL_INVALID"]
+  },
+  "simulation_interfaces": {
+    "pydantic_models": ["SimulationConfig", "ScenarioConfig", "SimulationResult", "ScenarioComparisonResult"],
+    "functions": [
+      "intelligence.simulation.digital_twin.run_hospital_simulation",
+      "intelligence.simulation.scenarios.run_scenario",
+      "intelligence.simulation.scenarios.compare_allocation_strategies",
+      "intelligence.simulation.scenarios.run_what_if_analysis"
+    ],
+    "allocation_strategies": ["rule_based", "optimized", "forecast_assisted"],
+    "named_scenarios": [
+      "normal_operations",
+      "emergency_surge",
+      "bed_shortage",
+      "staff_absence",
+      "equipment_failure",
+      "inventory_shortage",
+      "combined_crisis",
+      "capacity_expansion",
+      "prolonged_high_demand",
+      "infeasible_resource_state"
+    ]
+  },
+  "error_envelope_proposal": {
+    "categories": {
+      "INVALID_INPUT": {"http_status": 422, "exceptions": ["InvalidDepartmentError", "InvalidSKUError", "InvalidInventoryUnitError", "UnsupportedHorizonError", "UnsupportedRoleError", "InvalidCapacityError", "InvalidOperationalInputError", "InsufficientHistoryError", "InvalidStaffingPolicyError", "InvalidInventoryPolicyError", "InvalidOptimizationInputError", "UnknownScenarioError"]},
+      "STALE_STATE": {"http_status": 409, "exceptions": ["StaleOperationalInputError", "StaleSnapshotError"]},
+      "MISSING_POLICY": {"http_status": 422, "exceptions": ["MissingOptimizationPolicyError"]},
+      "MODEL_UNAVAILABLE": {"http_status": 503, "exceptions": ["MissingModelArtifactError"]}
+    }
+  },
+  "known_contract_differences_vs_teammate_branches": [
+    "Member 1 ForecastProvider expects predicted_additional_demand and assumed_departures=0; Member 2 outputs predicted_occupied_beds, predicted_unmet_bed_demand, and predicted_additional_demand_proxy.",
+    "Member 1 OptimizationResult & StaffOptimizationResult forbid partial fulfillment; Member 2 supports explicit partial fulfillment alongside strict mode.",
+    "Member 3 PostgreSQL schema (backend/database/models.py) lacks qualifications, max_weekly_hours, equipment_type, is_portable, and all historical time-series tables."
+  ]
+}

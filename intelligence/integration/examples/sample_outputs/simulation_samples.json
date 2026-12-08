@@ -1,0 +1,119 @@
+{
+  "direct_simulation_metrics": {
+    "total_incoming_requests": 6,
+    "admitted_patients": 6,
+    "completed_patient_journeys": 0,
+    "patients_admitted_still_in_bed_at_end": 6,
+    "patients_waiting_at_end": 0,
+    "unfulfilled_requests": 0,
+    "immediate_admission_rate": 1.0,
+    "admission_fulfillment_rate": 1.0,
+    "mean_admitted_waiting_time_mins": 0.0,
+    "median_admitted_waiting_time_mins": 0.0,
+    "p90_admitted_waiting_time_mins": 0.0,
+    "p95_admitted_waiting_time_mins": 0.0,
+    "max_admitted_waiting_time_mins": 0.0,
+    "mean_waiting_censored_elapsed_mins": null,
+    "max_waiting_censored_elapsed_mins": null,
+    "mean_all_arrival_restricted_waiting_time_mins": 0.0,
+    "total_accumulated_waiting_mins": 0.0,
+    "queue_time_integral_mins": 0.0,
+    "max_queue_length": 1,
+    "time_weighted_avg_queue_length": 0.0,
+    "time_weighted_bed_utilization_pct": 71.82,
+    "staff_coverage_rate": 1.0,
+    "staff_mean_projected_weekly_hours": 16.0,
+    "staff_max_projected_weekly_hours": 16.0,
+    "staff_working_hour_violations_proposed": 0,
+    "staff_historical_violations_detected": 0,
+    "time_weighted_equipment_utilization_pct": 42.65,
+    "equipment_failures_count": 0,
+    "equipment_total_downtime_mins": 0.0,
+    "resource_transfer_count": 0,
+    "inventory_stockout_count": 0,
+    "inventory_uncovered_events": 0,
+    "allocation_attempts": 6,
+    "successful_allocations": 6,
+    "partial_allocations": 0,
+    "infeasible_allocations": 0,
+    "solver_status_distribution": {
+      "OPTIMAL": 6
+    },
+    "mean_allocation_latency_ms": 36.107,
+    "median_allocation_latency_ms": 37.399,
+    "p95_allocation_latency_ms": 41.778,
+    "mean_solver_only_latency_ms": 2.24,
+    "latency_breakdown_ms": {
+      "candidate_prep_ms": 0.082,
+      "commit_ms": 1.714,
+      "decision_engine_ms": 8.372,
+      "inner_end_to_end_decision_ms": 8.103,
+      "inner_model_build_ms": 3.576,
+      "inner_solver_only_ms": 2.24,
+      "inner_stage1_objective_value": 4.167,
+      "inner_stage1_solver_only_ms": 2.24,
+      "inner_stage2_solver_only_ms": 0.0,
+      "inner_total_solver_only_ms": 2.24,
+      "inner_validation_ms": 0.652,
+      "snapshot_prep_ms": 25.94,
+      "solver_only_ms": 2.24,
+      "total_e2e_decision_ms": 36.107
+    },
+    "independent_validation_failures": 0,
+    "hard_constraint_violations": 0,
+    "metric_definitions": {
+      "immediate_admission_rate": "admitted_with_zero_wait / total_incoming_requests",
+      "admission_fulfillment_rate": "admitted_patients / total_incoming_requests",
+      "mean_admitted_waiting_time_mins": "mean waiting_time_mins over admitted patients only (excluding unresolved waiting patients)",
+      "mean_waiting_censored_elapsed_mins": "mean elapsed waiting (sim_end_minute - arrival_minute) over patients still in waiting queue at simulation end",
+      "time_weighted_avg_queue_length": "integral(queue_length(t) dt) / total_simulation_minutes",
+      "time_weighted_bed_utilization_pct": "(integral(occupied_plus_reserved_beds(t) dt) / (total_physical_beds * total_simulation_minutes)) * 100",
+      "time_weighted_equipment_utilization_pct": "(integral(in_use_plus_reserved_equipment(t) dt) / (total_equipment_units * total_simulation_minutes)) * 100",
+      "staff_coverage_rate": "successful_emergency_staff_slot_acquisitions / total_emergency_staff_slots_requested (or 1.0 when none requested)"
+    }
+  },
+  "bed_shortage_4h_summary": {
+    "admitted_patients": 4,
+    "total_incoming_requests": 6,
+    "admission_fulfillment_rate": 0.6667,
+    "time_weighted_bed_utilization_pct": 91.93
+  },
+  "paired_emergency_surge_4h": {
+    "reproducibility_verified": true,
+    "comparison_summary": {
+      "admitted_diff_opt_minus_rule": 0,
+      "fulfillment_rate_diff": 0.0,
+      "mean_admitted_wait_diff_mins": 0.0,
+      "avg_queue_length_diff": 0.0,
+      "bed_util_diff_pct": 0.0,
+      "transfer_diff": 0,
+      "latency_diff_ms": -21.832,
+      "constraint_violations_rule": 0,
+      "constraint_violations_opt": 0
+    }
+  },
+  "what_if_4h_summaries": {
+    "emergency_surge": {
+      "admitted_diff_opt_minus_rule": 0,
+      "fulfillment_rate_diff": 0.0,
+      "mean_admitted_wait_diff_mins": 0.0,
+      "avg_queue_length_diff": 0.0,
+      "bed_util_diff_pct": 0.0,
+      "transfer_diff": 0,
+      "latency_diff_ms": -10.728,
+      "constraint_violations_rule": 0,
+      "constraint_violations_opt": 0
+    },
+    "capacity_expansion": {
+      "admitted_diff_opt_minus_rule": 0,
+      "fulfillment_rate_diff": 0.0,
+      "mean_admitted_wait_diff_mins": 0.0,
+      "avg_queue_length_diff": 0.0,
+      "bed_util_diff_pct": 0.0,
+      "transfer_diff": 0,
+      "latency_diff_ms": -17.899,
+      "constraint_violations_rule": 0,
+      "constraint_violations_opt": 0
+    }
+  }
+}

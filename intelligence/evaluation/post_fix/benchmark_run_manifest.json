@@ -1,0 +1,76 @@
+{
+  "benchmark_version": "step12_benchmark_v1.0.0",
+  "generated_at_utc": "2026-12-08T10:37:41.617100+00:00",
+  "planned_pairs_count": 124,
+  "planned_individual_runs_count": 248,
+  "completed_pairs_count": 124,
+  "completed_individual_runs_count": 248,
+  "failed_runs": [],
+  "total_wall_runtime_seconds": 1397.06,
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "dependency_versions": {
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "ortools": "9.15.6755",
+      "simpy": "4.1.2",
+      "pydantic": "2.14.4",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0"
+    },
+    "input_dataset_fingerprint_sha256": "b088fc9cc274d83c0f8e353aa3268ca817319a31612eef08082d8fb6336f9274",
+    "raw_table_row_counts": {
+      "departments": 5,
+      "beds": 130,
+      "staff_members": 78,
+      "staff_shift_history": 28470,
+      "equipment_items": 68,
+      "equipment_availability_history": 24820,
+      "inventory_items": 8,
+      "inventory_consumption_history": 14600,
+      "patient_admissions": 25671,
+      "bed_occupancy_history": 43800,
+      "emergency_demand_history": 8760,
+      "waiting_time_observations": 21918
+    },
+    "trained_models": {
+      "bed_forecast": {
+        "model_version": "bed_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "d00eb95de1879c44bd640229d40fe41b27718e3bf6f402df03017ae16a811147",
+        "test_date_range": [
+          "2026-10-14 06:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "admission_forecast": {
+        "model_version": "admission_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "87cd60c3867328ae18dbdb8ab36b60ac0ade94304e9e8c6cf0c4aaf85b453cae",
+        "test_date_range": [
+          "2026-10-14 06:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "staff_forecast": {
+        "model_version": "staff_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "457fe564d1db1d637793978b0c55bba6f1ba1f26f32ab6a997405071acf0f768",
+        "test_date_range": [
+          "2026-10-14 07:00:00+00:00",
+          "2026-12-06 23:00:00+00:00"
+        ]
+      },
+      "inventory_forecast": {
+        "model_version": "inventory_xgb_v1.0.0",
+        "dataset_fingerprint_sha256": "ab5573ac29dc0000e14e0719d8865811d7b8f35e78001413febde6610afac9d0",
+        "test_date_range": [
+          "2026-10-14 00:00:00+00:00",
+          "2026-11-30 00:00:00+00:00"
+        ]
+      }
+    },
+    "config_fingerprint_sha256": "cd38c31a015aca5a41115be459f00e96a36e8b07f8b868294d2881db51fdf826"
+  }
+}

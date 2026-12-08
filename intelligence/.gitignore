@@ -1,0 +1,14 @@
+# Keep Member 2 artifacts clean without modifying root .gitignore
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Temporary evaluation outputs & large generated simulation event logs
+evaluation/tmp/
+evaluation/*.tmp
+evaluation/*.log
+evaluation/*_event_log*.csv
+evaluation/*_event_log*.json
+simulation/logs/
+*.tmp

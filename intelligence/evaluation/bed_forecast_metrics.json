@@ -1,0 +1,3104 @@
+{
+  "model_version": "bed_xgb_v1.0.0",
+  "test_observations": 6450,
+  "test_date_range": [
+    "2026-10-14 06:00:00+00:00",
+    "2026-12-06 23:00:00+00:00"
+  ],
+  "best_model_by_target_horizon": {
+    "occupied_beds_1h": "XGBoost",
+    "occupied_beds_6h": "XGBoost",
+    "occupied_beds_12h": "XGBoost",
+    "occupied_beds_24h": "XGBoost",
+    "unmet_bed_demand_1h": "XGBoost",
+    "unmet_bed_demand_6h": "XGBoost",
+    "unmet_bed_demand_12h": "XGBoost",
+    "unmet_bed_demand_24h": "XGBoost"
+  },
+  "results": {
+    "occupied_beds": {
+      "1": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 0.6626,
+            "rmse": 1.0697,
+            "wape": 0.0372,
+            "r2": 0.9869,
+            "mape_nonzero_pct": 4.47,
+            "mape_excluded_zero_targets": 0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.1598,
+            "rmse": 4.1283,
+            "wape": 0.1773,
+            "r2": 0.8046,
+            "mape_nonzero_pct": 20.96,
+            "mape_excluded_zero_targets": 0
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.6622,
+            "rmse": 1.0575,
+            "wape": 0.0372,
+            "r2": 0.9872,
+            "mape_nonzero_pct": 4.44,
+            "mape_excluded_zero_targets": 0
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.6566,
+            "rmse": 1.045,
+            "wape": 0.0368,
+            "r2": 0.9875,
+            "mape_nonzero_pct": 4.46,
+            "mape_excluded_zero_targets": 0
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 1.1822,
+              "rmse": 1.6294,
+              "wape": 0.0885,
+              "r2": 0.8135,
+              "mape_nonzero_pct": 9.76,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.6744,
+              "rmse": 4.5103,
+              "wape": 0.2752,
+              "r2": -0.4288,
+              "mape_nonzero_pct": 31.4,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.1473,
+              "rmse": 1.5681,
+              "wape": 0.0859,
+              "r2": 0.8273,
+              "mape_nonzero_pct": 9.56,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.1364,
+              "rmse": 1.5442,
+              "wape": 0.0851,
+              "r2": 0.8325,
+              "mape_nonzero_pct": 9.53,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.269,
+              "rmse": 0.5548,
+              "wape": 0.0234,
+              "r2": 0.9547,
+              "mape_nonzero_pct": 2.47,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.6667,
+              "rmse": 2.1699,
+              "wape": 0.145,
+              "r2": 0.3071,
+              "mape_nonzero_pct": 15.59,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.269,
+              "rmse": 0.5548,
+              "wape": 0.0234,
+              "r2": 0.9547,
+              "mape_nonzero_pct": 2.47,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.269,
+              "rmse": 0.5548,
+              "wape": 0.0234,
+              "r2": 0.9547,
+              "mape_nonzero_pct": 2.47,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.8147,
+              "rmse": 1.1737,
+              "wape": 0.0236,
+              "r2": 0.9489,
+              "mape_nonzero_pct": 2.43,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.338,
+              "rmse": 5.5347,
+              "wape": 0.1257,
+              "r2": -0.1358,
+              "mape_nonzero_pct": 12.8,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.845,
+              "rmse": 1.204,
+              "wape": 0.0245,
+              "r2": 0.9462,
+              "mape_nonzero_pct": 2.52,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.8186,
+              "rmse": 1.174,
+              "wape": 0.0237,
+              "r2": 0.9489,
+              "mape_nonzero_pct": 2.44,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.5186,
+              "rmse": 0.8141,
+              "wape": 0.0415,
+              "r2": 0.9408,
+              "mape_nonzero_pct": 4.51,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.6946,
+              "rmse": 3.4968,
+              "wape": 0.2155,
+              "r2": -0.0919,
+              "mape_nonzero_pct": 24.5,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.5147,
+              "rmse": 0.8108,
+              "wape": 0.0412,
+              "r2": 0.9413,
+              "mape_nonzero_pct": 4.45,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.5264,
+              "rmse": 0.8189,
+              "wape": 0.0421,
+              "r2": 0.9401,
+              "mape_nonzero_pct": 4.67,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.5287,
+              "rmse": 0.8472,
+              "wape": 0.0307,
+              "r2": 0.9254,
+              "mape_nonzero_pct": 3.16,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.4256,
+              "rmse": 4.1595,
+              "wape": 0.1987,
+              "r2": -0.7979,
+              "mape_nonzero_pct": 20.53,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.5349,
+              "rmse": 0.8472,
+              "wape": 0.031,
+              "r2": 0.9254,
+              "mape_nonzero_pct": 3.18,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.5326,
+              "rmse": 0.8477,
+              "wape": 0.0309,
+              "r2": 0.9253,
+              "mape_nonzero_pct": 3.18,
+              "mape_excluded_zero_targets": 0
+            }
+          }
+        }
+      },
+      "6": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 2.0617,
+            "rmse": 2.8384,
+            "wape": 0.1157,
+            "r2": 0.9075,
+            "mape_nonzero_pct": 14.12,
+            "mape_excluded_zero_targets": 0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.1499,
+            "rmse": 4.1189,
+            "wape": 0.1768,
+            "r2": 0.8052,
+            "mape_nonzero_pct": 20.92,
+            "mape_excluded_zero_targets": 0
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 1.7715,
+            "rmse": 2.3685,
+            "wape": 0.0994,
+            "r2": 0.9356,
+            "mape_nonzero_pct": 11.98,
+            "mape_excluded_zero_targets": 0
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 1.7118,
+            "rmse": 2.2927,
+            "wape": 0.0961,
+            "r2": 0.9396,
+            "mape_nonzero_pct": 11.68,
+            "mape_excluded_zero_targets": 0
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 3.676,
+              "rmse": 4.483,
+              "wape": 0.2755,
+              "r2": -0.4131,
+              "mape_nonzero_pct": 31.03,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.6636,
+              "rmse": 4.4984,
+              "wape": 0.2745,
+              "r2": -0.4228,
+              "mape_nonzero_pct": 31.33,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.4752,
+              "rmse": 3.0729,
+              "wape": 0.1855,
+              "r2": 0.3361,
+              "mape_nonzero_pct": 21.0,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.3938,
+              "rmse": 3.0278,
+              "wape": 0.1794,
+              "r2": 0.3554,
+              "mape_nonzero_pct": 20.5,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.9194,
+              "rmse": 1.297,
+              "wape": 0.0801,
+              "r2": 0.7531,
+              "mape_nonzero_pct": 8.54,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.6651,
+              "rmse": 2.1678,
+              "wape": 0.1451,
+              "r2": 0.3102,
+              "mape_nonzero_pct": 15.61,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.924,
+              "rmse": 1.2643,
+              "wape": 0.0805,
+              "r2": 0.7654,
+              "mape_nonzero_pct": 8.81,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.8977,
+              "rmse": 1.2551,
+              "wape": 0.0782,
+              "r2": 0.7688,
+              "mape_nonzero_pct": 8.4,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 2.4806,
+              "rmse": 3.1233,
+              "wape": 0.0719,
+              "r2": 0.6367,
+              "mape_nonzero_pct": 7.42,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.3155,
+              "rmse": 5.5173,
+              "wape": 0.1251,
+              "r2": -0.1336,
+              "mape_nonzero_pct": 12.75,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.3876,
+              "rmse": 3.016,
+              "wape": 0.0692,
+              "r2": 0.6613,
+              "mape_nonzero_pct": 7.15,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.2597,
+              "rmse": 2.8223,
+              "wape": 0.0655,
+              "r2": 0.7034,
+              "mape_nonzero_pct": 6.76,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 1.6054,
+              "rmse": 2.0556,
+              "wape": 0.1284,
+              "r2": 0.621,
+              "mape_nonzero_pct": 13.87,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.7,
+              "rmse": 3.5025,
+              "wape": 0.2159,
+              "r2": -0.1003,
+              "mape_nonzero_pct": 24.54,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.4992,
+              "rmse": 1.9254,
+              "wape": 0.1199,
+              "r2": 0.6675,
+              "mape_nonzero_pct": 13.52,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.4729,
+              "rmse": 1.8937,
+              "wape": 0.1178,
+              "r2": 0.6784,
+              "mape_nonzero_pct": 13.61,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 1.6271,
+              "rmse": 2.1264,
+              "wape": 0.0943,
+              "r2": 0.5283,
+              "mape_nonzero_pct": 9.74,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.4054,
+              "rmse": 4.1453,
+              "wape": 0.1974,
+              "r2": -0.7925,
+              "mape_nonzero_pct": 20.36,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.5713,
+              "rmse": 2.0507,
+              "wape": 0.0911,
+              "r2": 0.5613,
+              "mape_nonzero_pct": 9.42,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.5349,
+              "rmse": 1.9969,
+              "wape": 0.089,
+              "r2": 0.584,
+              "mape_nonzero_pct": 9.17,
+              "mape_excluded_zero_targets": 0
+            }
+          }
+        }
+      },
+      "12": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 2.7823,
+            "rmse": 3.7471,
+            "wape": 0.1563,
+            "r2": 0.8384,
+            "mape_nonzero_pct": 19.25,
+            "mape_excluded_zero_targets": 0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.1411,
+            "rmse": 4.1025,
+            "wape": 0.1765,
+            "r2": 0.8063,
+            "mape_nonzero_pct": 20.92,
+            "mape_excluded_zero_targets": 0
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 2.2288,
+            "rmse": 2.9003,
+            "wape": 0.1252,
+            "r2": 0.9032,
+            "mape_nonzero_pct": 15.28,
+            "mape_excluded_zero_targets": 0
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 2.1595,
+            "rmse": 2.8145,
+            "wape": 0.1213,
+            "r2": 0.9088,
+            "mape_nonzero_pct": 15.08,
+            "mape_excluded_zero_targets": 0
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 4.7566,
+              "rmse": 5.6876,
+              "wape": 0.3573,
+              "r2": -1.2939,
+              "mape_nonzero_pct": 41.25,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.6519,
+              "rmse": 4.4876,
+              "wape": 0.2743,
+              "r2": -0.4281,
+              "mape_nonzero_pct": 31.31,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.6674,
+              "rmse": 3.2808,
+              "wape": 0.2003,
+              "r2": 0.2367,
+              "mape_nonzero_pct": 22.92,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.6256,
+              "rmse": 3.2339,
+              "wape": 0.1972,
+              "r2": 0.2584,
+              "mape_nonzero_pct": 22.88,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 1.3085,
+              "rmse": 1.7303,
+              "wape": 0.1141,
+              "r2": 0.5631,
+              "mape_nonzero_pct": 12.1,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.6698,
+              "rmse": 2.1717,
+              "wape": 0.1456,
+              "r2": 0.3117,
+              "mape_nonzero_pct": 15.68,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.2845,
+              "rmse": 1.6865,
+              "wape": 0.112,
+              "r2": 0.5849,
+              "mape_nonzero_pct": 12.42,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.2829,
+              "rmse": 1.6984,
+              "wape": 0.1119,
+              "r2": 0.579,
+              "mape_nonzero_pct": 12.33,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 3.2698,
+              "rmse": 4.2203,
+              "wape": 0.0949,
+              "r2": 0.3302,
+              "mape_nonzero_pct": 9.79,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.269,
+              "rmse": 5.4574,
+              "wape": 0.1239,
+              "r2": -0.12,
+              "mape_nonzero_pct": 12.64,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 3.0388,
+              "rmse": 3.8092,
+              "wape": 0.0882,
+              "r2": 0.4544,
+              "mape_nonzero_pct": 9.13,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.8333,
+              "rmse": 3.6292,
+              "wape": 0.0822,
+              "r2": 0.5047,
+              "mape_nonzero_pct": 8.43,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 2.1535,
+              "rmse": 2.7697,
+              "wape": 0.1721,
+              "r2": 0.3082,
+              "mape_nonzero_pct": 18.7,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.7062,
+              "rmse": 3.5096,
+              "wape": 0.2163,
+              "r2": -0.1108,
+              "mape_nonzero_pct": 24.57,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.0225,
+              "rmse": 2.5662,
+              "wape": 0.1616,
+              "r2": 0.4061,
+              "mape_nonzero_pct": 19.22,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.9698,
+              "rmse": 2.4855,
+              "wape": 0.1574,
+              "r2": 0.4429,
+              "mape_nonzero_pct": 19.35,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 2.4233,
+              "rmse": 3.0624,
+              "wape": 0.1406,
+              "r2": 0.0261,
+              "mape_nonzero_pct": 14.39,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.4085,
+              "rmse": 4.147,
+              "wape": 0.1977,
+              "r2": -0.7859,
+              "mape_nonzero_pct": 20.39,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.131,
+              "rmse": 2.7119,
+              "wape": 0.1236,
+              "r2": 0.2363,
+              "mape_nonzero_pct": 12.71,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.086,
+              "rmse": 2.6297,
+              "wape": 0.121,
+              "r2": 0.2818,
+              "mape_nonzero_pct": 12.41,
+              "mape_excluded_zero_targets": 0
+            }
+          }
+        }
+      },
+      "24": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 3.1327,
+            "rmse": 4.0865,
+            "wape": 0.1762,
+            "r2": 0.8065,
+            "mape_nonzero_pct": 20.93,
+            "mape_excluded_zero_targets": 0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 3.1327,
+            "rmse": 4.0865,
+            "wape": 0.1762,
+            "r2": 0.8065,
+            "mape_nonzero_pct": 20.93,
+            "mape_excluded_zero_targets": 0
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 2.6546,
+            "rmse": 3.4462,
+            "wape": 0.1493,
+            "r2": 0.8624,
+            "mape_nonzero_pct": 18.42,
+            "mape_excluded_zero_targets": 0
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 2.6149,
+            "rmse": 3.3513,
+            "wape": 0.1471,
+            "r2": 0.8699,
+            "mape_nonzero_pct": 18.5,
+            "mape_excluded_zero_targets": 0
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 3.6442,
+              "rmse": 4.484,
+              "wape": 0.274,
+              "r2": -0.4377,
+              "mape_nonzero_pct": 31.27,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.6442,
+              "rmse": 4.484,
+              "wape": 0.274,
+              "r2": -0.4377,
+              "mape_nonzero_pct": 31.27,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.6171,
+              "rmse": 3.2414,
+              "wape": 0.1967,
+              "r2": 0.2487,
+              "mape_nonzero_pct": 22.43,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.6907,
+              "rmse": 3.2687,
+              "wape": 0.2023,
+              "r2": 0.236,
+              "mape_nonzero_pct": 23.8,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 1.6806,
+              "rmse": 2.1788,
+              "wape": 0.1469,
+              "r2": 0.308,
+              "mape_nonzero_pct": 15.81,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 1.6806,
+              "rmse": 2.1788,
+              "wape": 0.1469,
+              "r2": 0.308,
+              "mape_nonzero_pct": 15.81,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 1.7504,
+              "rmse": 2.2357,
+              "wape": 0.153,
+              "r2": 0.2714,
+              "mape_nonzero_pct": 17.51,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 1.7736,
+              "rmse": 2.2222,
+              "wape": 0.1551,
+              "r2": 0.2802,
+              "mape_nonzero_pct": 17.76,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 4.2178,
+              "rmse": 5.3954,
+              "wape": 0.1226,
+              "r2": -0.1252,
+              "mape_nonzero_pct": 12.54,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 4.2178,
+              "rmse": 5.3954,
+              "wape": 0.1226,
+              "r2": -0.1252,
+              "mape_nonzero_pct": 12.54,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 3.7783,
+              "rmse": 4.7468,
+              "wape": 0.1098,
+              "r2": 0.1291,
+              "mape_nonzero_pct": 11.39,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 3.5721,
+              "rmse": 4.4868,
+              "wape": 0.1038,
+              "r2": 0.2219,
+              "mape_nonzero_pct": 10.57,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 2.7233,
+              "rmse": 3.5208,
+              "wape": 0.2169,
+              "r2": -0.1467,
+              "mape_nonzero_pct": 24.65,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 2.7233,
+              "rmse": 3.5208,
+              "wape": 0.2169,
+              "r2": -0.1467,
+              "mape_nonzero_pct": 24.65,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.4039,
+              "rmse": 3.1454,
+              "wape": 0.1915,
+              "r2": 0.0848,
+              "mape_nonzero_pct": 24.12,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.3876,
+              "rmse": 3.1066,
+              "wape": 0.1902,
+              "r2": 0.1072,
+              "mape_nonzero_pct": 24.57,
+              "mape_excluded_zero_targets": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 3.3977,
+              "rmse": 4.1397,
+              "wape": 0.1975,
+              "r2": -0.7592,
+              "mape_nonzero_pct": 20.35,
+              "mape_excluded_zero_targets": 0
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 3.3977,
+              "rmse": 4.1397,
+              "wape": 0.1975,
+              "r2": -0.7592,
+              "mape_nonzero_pct": 20.35,
+              "mape_excluded_zero_targets": 0
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 2.7233,
+              "rmse": 3.3838,
+              "wape": 0.1583,
+              "r2": -0.1754,
+              "mape_nonzero_pct": 16.66,
+              "mape_excluded_zero_targets": 0
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 2.6504,
+              "rmse": 3.2787,
+              "wape": 0.1541,
+              "r2": -0.1035,
+              "mape_nonzero_pct": 15.81,
+              "mape_excluded_zero_targets": 0
+            }
+          }
+        }
+      }
+    },
+    "unmet_bed_demand": {
+      "1": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 0.0242,
+            "rmse": 0.212,
+            "wape": 1.6082,
+            "r2": -0.6152,
+            "mape_nonzero_pct": 85.42,
+            "mape_excluded_zero_targets": 6382
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.0288,
+            "rmse": 0.2303,
+            "wape": 1.9175,
+            "r2": -0.9049,
+            "mape_nonzero_pct": 100.25,
+            "mape_excluded_zero_targets": 6382
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.0206,
+            "rmse": 0.1774,
+            "wape": 1.3711,
+            "r2": -0.1307,
+            "mape_nonzero_pct": 80.15,
+            "mape_excluded_zero_targets": 6382
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.0166,
+            "rmse": 0.1666,
+            "wape": 1.1031,
+            "r2": 0.003,
+            "mape_nonzero_pct": 91.54,
+            "mape_excluded_zero_targets": 6382
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.076,
+              "rmse": 0.3957,
+              "wape": 1.661,
+              "r2": -0.6791,
+              "mape_nonzero_pct": 92.79,
+              "mape_excluded_zero_targets": 1253
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0853,
+              "rmse": 0.4186,
+              "wape": 1.8644,
+              "r2": -0.8786,
+              "mape_nonzero_pct": 100.45,
+              "mape_excluded_zero_targets": 1253
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0682,
+              "rmse": 0.3271,
+              "wape": 1.4915,
+              "r2": -0.1471,
+              "mape_nonzero_pct": 66.22,
+              "mape_excluded_zero_targets": 1253
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0527,
+              "rmse": 0.305,
+              "wape": 1.1525,
+              "r2": 0.0025,
+              "mape_nonzero_pct": 84.46,
+              "mape_excluded_zero_targets": 1253
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0124,
+              "rmse": 0.1245,
+              "wape": 1.2308,
+              "r2": -0.1856,
+              "mape_nonzero_pct": 63.64,
+              "mape_excluded_zero_targets": 1279
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0116,
+              "rmse": 0.1214,
+              "wape": 1.1538,
+              "r2": -0.1263,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.007,
+              "rmse": 0.0923,
+              "wape": 1.5,
+              "r2": -0.3798,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0233,
+              "rmse": 0.2008,
+              "wape": 1.5789,
+              "r2": -0.5892,
+              "mape_nonzero_pct": 78.33,
+              "mape_excluded_zero_targets": 1275
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0163,
+              "rmse": 0.1647,
+              "wape": 1.1053,
+              "r2": -0.0697,
+              "mape_nonzero_pct": 93.33,
+              "mape_excluded_zero_targets": 1275
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0155,
+              "rmse": 0.1623,
+              "wape": 1.0526,
+              "r2": -0.0391,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            }
+          }
+        },
+        "event_detection": {
+          "Persistence": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 68,
+            "true_positives": 18,
+            "threshold": 1.0,
+            "precision": 0.2647,
+            "recall": 0.2647,
+            "f1": 0.2647,
+            "false_negatives": 50,
+            "false_positives": 50
+          },
+          "SeasonalNaive24h": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 68,
+            "true_positives": 4,
+            "threshold": 1.0,
+            "precision": 0.0588,
+            "recall": 0.0588,
+            "f1": 0.0588,
+            "false_negatives": 64,
+            "false_positives": 64
+          },
+          "RandomForest": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 177,
+            "true_positives": 34,
+            "threshold": 0.25,
+            "precision": 0.1921,
+            "recall": 0.5,
+            "f1": 0.2776,
+            "false_negatives": 34,
+            "false_positives": 143
+          },
+          "XGBoost": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 186,
+            "true_positives": 38,
+            "threshold": 0.18,
+            "precision": 0.2043,
+            "recall": 0.5588,
+            "f1": 0.2992,
+            "false_negatives": 30,
+            "false_positives": 148
+          }
+        },
+        "event_detection_by_department": {
+          "ER": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 37,
+              "true_positives": 9,
+              "threshold": 1.0,
+              "precision": 0.2432,
+              "recall": 0.2432,
+              "f1": 0.2432,
+              "false_negatives": 28,
+              "false_positives": 28
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 37,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.1081,
+              "recall": 0.1081,
+              "f1": 0.1081,
+              "false_negatives": 33,
+              "false_positives": 33
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 143,
+              "true_positives": 27,
+              "threshold": 0.25,
+              "precision": 0.1888,
+              "recall": 0.7297,
+              "f1": 0.3,
+              "false_negatives": 10,
+              "false_positives": 116
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 134,
+              "true_positives": 26,
+              "threshold": 0.18,
+              "precision": 0.194,
+              "recall": 0.7027,
+              "f1": 0.3041,
+              "false_negatives": 11,
+              "false_positives": 108
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 5,
+              "threshold": 1.0,
+              "precision": 0.4545,
+              "recall": 0.4545,
+              "f1": 0.4545,
+              "false_negatives": 6,
+              "false_positives": 6
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 13,
+              "true_positives": 1,
+              "threshold": 0.25,
+              "precision": 0.0769,
+              "recall": 0.0909,
+              "f1": 0.0833,
+              "false_negatives": 10,
+              "false_positives": 12
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 24,
+              "true_positives": 4,
+              "threshold": 0.18,
+              "precision": 0.1667,
+              "recall": 0.3636,
+              "f1": 0.2286,
+              "false_negatives": 7,
+              "false_positives": 20
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.25,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.18,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 9,
+              "true_positives": 2,
+              "threshold": 0.25,
+              "precision": 0.2222,
+              "recall": 0.4,
+              "f1": 0.2857,
+              "false_negatives": 3,
+              "false_positives": 7
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 15,
+              "true_positives": 3,
+              "threshold": 0.18,
+              "precision": 0.2,
+              "recall": 0.6,
+              "f1": 0.3,
+              "false_negatives": 2,
+              "false_positives": 12
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.2667,
+              "recall": 0.2667,
+              "f1": 0.2667,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 12,
+              "true_positives": 4,
+              "threshold": 0.25,
+              "precision": 0.3333,
+              "recall": 0.2667,
+              "f1": 0.2963,
+              "false_negatives": 11,
+              "false_positives": 8
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 13,
+              "true_positives": 5,
+              "threshold": 0.18,
+              "precision": 0.3846,
+              "recall": 0.3333,
+              "f1": 0.3571,
+              "false_negatives": 10,
+              "false_positives": 8
+            }
+          }
+        }
+      },
+      "6": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 0.0295,
+            "rmse": 0.2356,
+            "wape": 1.9588,
+            "r2": -0.994,
+            "mape_nonzero_pct": 97.06,
+            "mape_excluded_zero_targets": 6382
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.0288,
+            "rmse": 0.2303,
+            "wape": 1.9175,
+            "r2": -0.9049,
+            "mape_nonzero_pct": 100.25,
+            "mape_excluded_zero_targets": 6382
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.0175,
+            "rmse": 0.1748,
+            "wape": 1.1649,
+            "r2": -0.0972,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 6382
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.015,
+            "rmse": 0.1675,
+            "wape": 1.0,
+            "r2": -0.0081,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 6382
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0915,
+              "rmse": 0.4367,
+              "wape": 2.0,
+              "r2": -1.0449,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1253
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0853,
+              "rmse": 0.4186,
+              "wape": 1.8644,
+              "r2": -0.8786,
+              "mape_nonzero_pct": 100.45,
+              "mape_excluded_zero_targets": 1253
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0581,
+              "rmse": 0.3283,
+              "wape": 1.2712,
+              "r2": -0.1554,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1253
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0457,
+              "rmse": 0.3088,
+              "wape": 1.0,
+              "r2": -0.0224,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1253
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0186,
+              "rmse": 0.1575,
+              "wape": 1.8462,
+              "r2": -0.897,
+              "mape_nonzero_pct": 90.91,
+              "mape_excluded_zero_targets": 1279
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0279,
+              "rmse": 0.2227,
+              "wape": 1.8947,
+              "r2": -0.956,
+              "mape_nonzero_pct": 93.33,
+              "mape_excluded_zero_targets": 1275
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            }
+          }
+        },
+        "event_detection": {
+          "Persistence": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 68,
+            "true_positives": 2,
+            "threshold": 1.0,
+            "precision": 0.0294,
+            "recall": 0.0294,
+            "f1": 0.0294,
+            "false_negatives": 66,
+            "false_positives": 66
+          },
+          "SeasonalNaive24h": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 68,
+            "true_positives": 4,
+            "threshold": 1.0,
+            "precision": 0.0588,
+            "recall": 0.0588,
+            "f1": 0.0588,
+            "false_negatives": 64,
+            "false_positives": 64
+          },
+          "RandomForest": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 66,
+            "true_positives": 4,
+            "threshold": 0.25,
+            "precision": 0.0606,
+            "recall": 0.0588,
+            "f1": 0.0597,
+            "false_negatives": 64,
+            "false_positives": 62
+          },
+          "XGBoost": {
+            "evaluated_observations": 6450,
+            "positive_events": 68,
+            "predicted_events": 233,
+            "true_positives": 19,
+            "threshold": 0.08,
+            "precision": 0.0815,
+            "recall": 0.2794,
+            "f1": 0.1262,
+            "false_negatives": 49,
+            "false_positives": 214
+          }
+        },
+        "event_detection_by_department": {
+          "ER": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 37,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 37,
+              "false_positives": 37
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 37,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.1081,
+              "recall": 0.1081,
+              "f1": 0.1081,
+              "false_negatives": 33,
+              "false_positives": 33
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 66,
+              "true_positives": 4,
+              "threshold": 0.25,
+              "precision": 0.0606,
+              "recall": 0.1081,
+              "f1": 0.0777,
+              "false_negatives": 33,
+              "false_positives": 62
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 37,
+              "predicted_events": 208,
+              "true_positives": 18,
+              "threshold": 0.08,
+              "precision": 0.0865,
+              "recall": 0.4865,
+              "f1": 0.1469,
+              "false_negatives": 19,
+              "false_positives": 190
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 1,
+              "threshold": 1.0,
+              "precision": 0.0909,
+              "recall": 0.0909,
+              "f1": 0.0909,
+              "false_negatives": 10,
+              "false_positives": 10
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 0
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 7,
+              "true_positives": 0,
+              "threshold": 0.08,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 7
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.25,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.08,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 0
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.08,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 1,
+              "threshold": 1.0,
+              "precision": 0.0667,
+              "recall": 0.0667,
+              "f1": 0.0667,
+              "false_negatives": 14,
+              "false_positives": 14
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 0
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 18,
+              "true_positives": 1,
+              "threshold": 0.08,
+              "precision": 0.0556,
+              "recall": 0.0667,
+              "f1": 0.0606,
+              "false_negatives": 14,
+              "false_positives": 17
+            }
+          }
+        }
+      },
+      "12": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 0.029,
+            "rmse": 0.2306,
+            "wape": 2.0326,
+            "r2": -1.1083,
+            "mape_nonzero_pct": 98.48,
+            "mape_excluded_zero_targets": 6384
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.0281,
+            "rmse": 0.2245,
+            "wape": 1.9674,
+            "r2": -0.9977,
+            "mape_nonzero_pct": 100.25,
+            "mape_excluded_zero_targets": 6384
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.0158,
+            "rmse": 0.1633,
+            "wape": 1.1087,
+            "r2": -0.0572,
+            "mape_nonzero_pct": 97.73,
+            "mape_excluded_zero_targets": 6384
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.0143,
+            "rmse": 0.1595,
+            "wape": 1.0,
+            "r2": -0.0081,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 6384
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.086,
+              "rmse": 0.4195,
+              "wape": 2.0556,
+              "r2": -1.1882,
+              "mape_nonzero_pct": 97.14,
+              "mape_excluded_zero_targets": 1255
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0814,
+              "rmse": 0.4025,
+              "wape": 1.9444,
+              "r2": -1.0147,
+              "mape_nonzero_pct": 100.48,
+              "mape_excluded_zero_targets": 1255
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0496,
+              "rmse": 0.2973,
+              "wape": 1.1852,
+              "r2": -0.0989,
+              "mape_nonzero_pct": 95.71,
+              "mape_excluded_zero_targets": 1255
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0419,
+              "rmse": 0.2867,
+              "wape": 1.0,
+              "r2": -0.0218,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1255
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            }
+          }
+        },
+        "event_detection": {
+          "Persistence": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 68,
+            "true_positives": 1,
+            "threshold": 1.0,
+            "precision": 0.0147,
+            "recall": 0.0152,
+            "f1": 0.0149,
+            "false_negatives": 65,
+            "false_positives": 67
+          },
+          "SeasonalNaive24h": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 68,
+            "true_positives": 4,
+            "threshold": 1.0,
+            "precision": 0.0588,
+            "recall": 0.0606,
+            "f1": 0.0597,
+            "false_negatives": 62,
+            "false_positives": 64
+          },
+          "RandomForest": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 76,
+            "true_positives": 4,
+            "threshold": 0.25,
+            "precision": 0.0526,
+            "recall": 0.0606,
+            "f1": 0.0563,
+            "false_negatives": 62,
+            "false_positives": 72
+          },
+          "XGBoost": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 121,
+            "true_positives": 10,
+            "threshold": 0.08,
+            "precision": 0.0826,
+            "recall": 0.1515,
+            "f1": 0.107,
+            "false_negatives": 56,
+            "false_positives": 111
+          }
+        },
+        "event_detection_by_department": {
+          "ER": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 37,
+              "true_positives": 1,
+              "threshold": 1.0,
+              "precision": 0.027,
+              "recall": 0.0286,
+              "f1": 0.0278,
+              "false_negatives": 34,
+              "false_positives": 36
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 37,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.1081,
+              "recall": 0.1143,
+              "f1": 0.1111,
+              "false_negatives": 31,
+              "false_positives": 33
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 71,
+              "true_positives": 4,
+              "threshold": 0.25,
+              "precision": 0.0563,
+              "recall": 0.1143,
+              "f1": 0.0755,
+              "false_negatives": 31,
+              "false_positives": 67
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 121,
+              "true_positives": 10,
+              "threshold": 0.08,
+              "precision": 0.0826,
+              "recall": 0.2857,
+              "f1": 0.1282,
+              "false_negatives": 25,
+              "false_positives": 111
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 0
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.08,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.25,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.08,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 1,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 1
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.08,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 4,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 4
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.08,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 0
+            }
+          }
+        }
+      },
+      "24": {
+        "best_model_by_rmse": "XGBoost",
+        "overall": {
+          "Persistence": {
+            "n_observations": 6450,
+            "mae": 0.0281,
+            "rmse": 0.2245,
+            "wape": 1.9674,
+            "r2": -0.9977,
+            "mape_nonzero_pct": 100.25,
+            "mape_excluded_zero_targets": 6384
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 6450,
+            "mae": 0.0281,
+            "rmse": 0.2245,
+            "wape": 1.9674,
+            "r2": -0.9977,
+            "mape_nonzero_pct": 100.25,
+            "mape_excluded_zero_targets": 6384
+          },
+          "RandomForest": {
+            "n_observations": 6450,
+            "mae": 0.015,
+            "rmse": 0.1619,
+            "wape": 1.0543,
+            "r2": -0.0388,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 6384
+          },
+          "XGBoost": {
+            "n_observations": 6450,
+            "mae": 0.0143,
+            "rmse": 0.1595,
+            "wape": 1.0,
+            "r2": -0.0081,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 6384
+          }
+        },
+        "by_department": {
+          "ER": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0814,
+              "rmse": 0.4025,
+              "wape": 1.9444,
+              "r2": -1.0147,
+              "mape_nonzero_pct": 100.48,
+              "mape_excluded_zero_targets": 1255
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0814,
+              "rmse": 0.4025,
+              "wape": 1.9444,
+              "r2": -1.0147,
+              "mape_nonzero_pct": 100.48,
+              "mape_excluded_zero_targets": 1255
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0457,
+              "rmse": 0.2933,
+              "wape": 1.0926,
+              "r2": -0.07,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1255
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0419,
+              "rmse": 0.2867,
+              "wape": 1.0,
+              "r2": -0.0218,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1255
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0202,
+              "rmse": 0.1623,
+              "wape": 2.0,
+              "r2": -1.0155,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0101,
+              "rmse": 0.1148,
+              "wape": 1.0,
+              "r2": -0.0078,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1279
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "wape": null,
+              "r2": null,
+              "mape_nonzero_pct": null,
+              "mape_excluded_zero_targets": 1290
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0093,
+              "rmse": 0.1114,
+              "wape": 2.0,
+              "r2": -1.007,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0047,
+              "rmse": 0.0787,
+              "wape": 1.0,
+              "r2": -0.0035,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1285
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "SeasonalNaive24h": {
+              "n_observations": 1290,
+              "mae": 0.0295,
+              "rmse": 0.2262,
+              "wape": 2.0,
+              "r2": -1.0171,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "RandomForest": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            },
+            "XGBoost": {
+              "n_observations": 1290,
+              "mae": 0.0147,
+              "rmse": 0.1599,
+              "wape": 1.0,
+              "r2": -0.0086,
+              "mape_nonzero_pct": 100.0,
+              "mape_excluded_zero_targets": 1275
+            }
+          }
+        },
+        "event_detection": {
+          "Persistence": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 68,
+            "true_positives": 4,
+            "threshold": 1.0,
+            "precision": 0.0588,
+            "recall": 0.0606,
+            "f1": 0.0597,
+            "false_negatives": 62,
+            "false_positives": 64
+          },
+          "SeasonalNaive24h": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 68,
+            "true_positives": 4,
+            "threshold": 1.0,
+            "precision": 0.0588,
+            "recall": 0.0606,
+            "f1": 0.0597,
+            "false_negatives": 62,
+            "false_positives": 64
+          },
+          "RandomForest": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 58,
+            "true_positives": 2,
+            "threshold": 0.25,
+            "precision": 0.0345,
+            "recall": 0.0303,
+            "f1": 0.0323,
+            "false_negatives": 64,
+            "false_positives": 56
+          },
+          "XGBoost": {
+            "evaluated_observations": 6450,
+            "positive_events": 66,
+            "predicted_events": 95,
+            "true_positives": 8,
+            "threshold": 0.12,
+            "precision": 0.0842,
+            "recall": 0.1212,
+            "f1": 0.0994,
+            "false_negatives": 58,
+            "false_positives": 87
+          }
+        },
+        "event_detection_by_department": {
+          "ER": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 37,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.1081,
+              "recall": 0.1143,
+              "f1": 0.1111,
+              "false_negatives": 31,
+              "false_positives": 33
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 37,
+              "true_positives": 4,
+              "threshold": 1.0,
+              "precision": 0.1081,
+              "recall": 0.1143,
+              "f1": 0.1111,
+              "false_negatives": 31,
+              "false_positives": 33
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 53,
+              "true_positives": 2,
+              "threshold": 0.25,
+              "precision": 0.0377,
+              "recall": 0.0571,
+              "f1": 0.0455,
+              "false_negatives": 33,
+              "false_positives": 51
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 35,
+              "predicted_events": 95,
+              "true_positives": 8,
+              "threshold": 0.12,
+              "precision": 0.0842,
+              "recall": 0.2286,
+              "f1": 0.1231,
+              "false_negatives": 27,
+              "false_positives": 87
+            }
+          },
+          "ICU": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 11,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 11
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 1,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 1
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 11,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 11,
+              "false_positives": 0
+            }
+          },
+          "MED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 1.0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 1,
+              "threshold": 0.25,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 1,
+              "note": "undefined (0 positive overflow events in slice)"
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 0,
+              "predicted_events": 0,
+              "threshold": 0.12,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "note": "undefined (0 positive overflow events in slice)"
+            }
+          },
+          "PED": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 5,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 5
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 3,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 3
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 5,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 5,
+              "false_positives": 0
+            }
+          },
+          "SURG": {
+            "Persistence": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "SeasonalNaive24h": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 15,
+              "true_positives": 0,
+              "threshold": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 15
+            },
+            "RandomForest": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 0
+            },
+            "XGBoost": {
+              "evaluated_observations": 1290,
+              "positive_events": 15,
+              "predicted_events": 0,
+              "true_positives": 0,
+              "threshold": 0.12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_negatives": 15,
+              "false_positives": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "plot_paths": [
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\actual_vs_predicted_occupancy.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\error_by_department.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\error_by_horizon.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\baseline_vs_xgboost.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\feature_importance.png",
+    "C:\\Users\\nawas\\Downloads\\HospitalAgent\\intelligence\\evaluation\\plots\\overflow_event_detection.png"
+  ]
+}

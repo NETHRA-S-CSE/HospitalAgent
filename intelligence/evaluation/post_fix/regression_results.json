@@ -1,0 +1,310 @@
+{
+  "generated_at_utc": "2026-12-08T10:14:02.958730+00:00",
+  "defect_a_cross_dept_hol_fairness": {
+    "pre_fix_ped_admitted": 0,
+    "post_fix_ped_admitted_opt": 1,
+    "post_fix_ped_admitted_rule": 1,
+    "unresolved_med_count_opt": 26,
+    "resolved": true
+  },
+  "defect_b_aging_fifo_tiebreak": {
+    "pre_fix_selected": [
+      "NEW"
+    ],
+    "post_fix_selected": [
+      "OLD"
+    ],
+    "resolved": true
+  },
+  "defect_c_bounded_lexicographic_dominance": {
+    "pre_fix_assigned_at_49924_49925_49926_100000": {
+      "49924": 1,
+      "49925": 0,
+      "49926": 0,
+      "100000": 0
+    },
+    "post_fix_results": {
+      "49924": {
+        "assigned_count": 1,
+        "solver_status": "OPTIMAL"
+      },
+      "49925": {
+        "assigned_count": 1,
+        "solver_status": "OPTIMAL"
+      },
+      "49926": {
+        "assigned_count": 1,
+        "solver_status": "OPTIMAL"
+      },
+      "100000": {
+        "assigned_count": 1,
+        "solver_status": "OPTIMAL"
+      },
+      "1000000": {
+        "assigned_count": 1,
+        "solver_status": "OPTIMAL"
+      }
+    },
+    "lexicographic_audit": {
+      "weights_inspected": {
+        "fulfillment_weight": 100000,
+        "partial_component_weight": 2000,
+        "transfer_penalty": 150,
+        "waiting_time_penalty_per_min": 2,
+        "waiting_time_reward_per_min": null,
+        "max_waiting_time_cap_mins": 1000000,
+        "reserve_shortfall_penalty": 120,
+        "workload_imbalance_penalty": 25,
+        "overtime_penalty_per_hour": 80,
+        "preserve_locked_bonus": 50
+      },
+      "guarantee_holds_unbounded_waits": true,
+      "break_even_wait_minutes_at_prio_1": 49925.0,
+      "extreme_wait_test_fulfilled": 1,
+      "audit_finding": "Lexicographic dominance held on boundary check.",
+      "recommended_step13_fix": "Cap per-request penalty strictly below fulfillment_weight (or set fulfillment_weight = (max_penalties_bound + 1) * scale) so primary fulfillment always remains strictly positive."
+    },
+    "resolved": true
+  },
+  "defect_d_latency_accounting_and_immutability": {
+    "snapshot_immutable_under_greedy_baseline": true,
+    "rule_based_internal_breakdown_ms": {
+      "snapshot_prep_ms": 3.071,
+      "greedy_only_ms": 0.16,
+      "solver_only_ms": 0.16,
+      "validation_ms": 0.079,
+      "end_to_end_decision_ms": 3.353
+    },
+    "latency_boundary_audit": {
+      "batch_size_requests": 15,
+      "repeats": 5,
+      "breakdown_by_strategy": {
+        "rule_based": {
+          "snapshot_copy_mean_ms": 2.736,
+          "request_build_mean_ms": 0.127,
+          "total_solver_or_greedy_call_mean_ms": 3.386,
+          "reported_internal_latency_mean_ms": 3.649,
+          "independent_validation_mean_ms": 0.074,
+          "end_to_end_decision_mean_ms": 6.323,
+          "end_to_end_decision_median_ms": 6.324,
+          "end_to_end_decision_p95_ms": 6.778
+        },
+        "optimized": {
+          "snapshot_copy_mean_ms": 2.788,
+          "request_build_mean_ms": 0.137,
+          "total_solver_or_greedy_call_mean_ms": 22.746,
+          "reported_internal_latency_mean_ms": 22.682,
+          "independent_validation_mean_ms": 0.073,
+          "end_to_end_decision_mean_ms": 25.743,
+          "end_to_end_decision_median_ms": 25.785,
+          "end_to_end_decision_p95_ms": 26.022
+        }
+      },
+      "diagnosis": "solve_cp_model() only times solver.Solve(model) inside OR-Tools, excluding CP-SAT variable/constraint construction and deep-copy/post-solve independent validation, whereas run_rule_based_baseline() times its snapshot deep copy and full eligibility loop cleanly. Measured with identical end-to-end boundaries, single decision calls are comparable in milliseconds while OR-Tools incurs additional model-construction overhead."
+    },
+    "resolved": true
+  },
+  "optimization_scenarios_a_j_count": 10,
+  "optimization_scalability_rows": [
+    {
+      "n_requests": 10,
+      "n_beds": 8,
+      "strategy": "rule_based",
+      "repeats": 3,
+      "fulfilled_requests": 6,
+      "unallocated_requests": 4,
+      "fulfillment_rate": 0.6,
+      "bed_utilization_pct": 75.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 0.339,
+      "median_latency_ms": 0.316,
+      "p95_latency_ms": 0.385
+    },
+    {
+      "n_requests": 10,
+      "n_beds": 8,
+      "strategy": "optimized",
+      "repeats": 3,
+      "fulfilled_requests": 6,
+      "unallocated_requests": 4,
+      "fulfillment_rate": 0.6,
+      "bed_utilization_pct": 75.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "OPTIMAL",
+      "timeout_count": 0,
+      "objective_value": 710.0,
+      "best_objective_bound": 710.0,
+      "optimality_gap": 0.0,
+      "mean_latency_ms": 4.343,
+      "median_latency_ms": 4.104,
+      "p95_latency_ms": 5.124
+    },
+    {
+      "n_requests": 25,
+      "n_beds": 20,
+      "strategy": "rule_based",
+      "repeats": 3,
+      "fulfilled_requests": 19,
+      "unallocated_requests": 6,
+      "fulfillment_rate": 0.76,
+      "bed_utilization_pct": 95.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 0.852,
+      "median_latency_ms": 0.873,
+      "p95_latency_ms": 0.879
+    },
+    {
+      "n_requests": 25,
+      "n_beds": 20,
+      "strategy": "optimized",
+      "repeats": 3,
+      "fulfilled_requests": 19,
+      "unallocated_requests": 6,
+      "fulfillment_rate": 0.76,
+      "bed_utilization_pct": 95.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "OPTIMAL",
+      "timeout_count": 0,
+      "objective_value": 1548.0,
+      "best_objective_bound": 1548.0,
+      "optimality_gap": 0.0,
+      "mean_latency_ms": 26.154,
+      "median_latency_ms": 25.69,
+      "p95_latency_ms": 27.182
+    },
+    {
+      "n_requests": 50,
+      "n_beds": 39,
+      "strategy": "rule_based",
+      "repeats": 3,
+      "fulfilled_requests": 39,
+      "unallocated_requests": 11,
+      "fulfillment_rate": 0.78,
+      "bed_utilization_pct": 100.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 2.11,
+      "median_latency_ms": 2.011,
+      "p95_latency_ms": 2.288
+    },
+    {
+      "n_requests": 50,
+      "n_beds": 39,
+      "strategy": "optimized",
+      "repeats": 3,
+      "fulfilled_requests": 40,
+      "unallocated_requests": 10,
+      "fulfillment_rate": 0.8,
+      "bed_utilization_pct": 102.56,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "OPTIMAL",
+      "timeout_count": 0,
+      "objective_value": 3732.0,
+      "best_objective_bound": 3732.0,
+      "optimality_gap": 0.0,
+      "mean_latency_ms": 153.099,
+      "median_latency_ms": 153.291,
+      "p95_latency_ms": 154.084
+    },
+    {
+      "n_requests": 100,
+      "n_beds": 78,
+      "strategy": "rule_based",
+      "repeats": 3,
+      "fulfilled_requests": 78,
+      "unallocated_requests": 22,
+      "fulfillment_rate": 0.78,
+      "bed_utilization_pct": 100.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 6.588,
+      "median_latency_ms": 6.465,
+      "p95_latency_ms": 7.037
+    },
+    {
+      "n_requests": 100,
+      "n_beds": 78,
+      "strategy": "optimized",
+      "repeats": 3,
+      "fulfilled_requests": 78,
+      "unallocated_requests": 22,
+      "fulfillment_rate": 0.78,
+      "bed_utilization_pct": 100.0,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "OPTIMAL",
+      "timeout_count": 0,
+      "objective_value": 7450.0,
+      "best_objective_bound": 7450.0,
+      "optimality_gap": 0.0,
+      "mean_latency_ms": 786.744,
+      "median_latency_ms": 784.111,
+      "p95_latency_ms": 794.97
+    },
+    {
+      "n_requests": 200,
+      "n_beds": 156,
+      "strategy": "rule_based",
+      "repeats": 3,
+      "fulfilled_requests": 171,
+      "unallocated_requests": 29,
+      "fulfillment_rate": 0.855,
+      "bed_utilization_pct": 109.62,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 22.085,
+      "median_latency_ms": 19.735,
+      "p95_latency_ms": 26.309
+    },
+    {
+      "n_requests": 200,
+      "n_beds": 156,
+      "strategy": "optimized",
+      "repeats": 3,
+      "fulfilled_requests": 172,
+      "unallocated_requests": 28,
+      "fulfillment_rate": 0.86,
+      "bed_utilization_pct": 110.26,
+      "transfers_count": 0,
+      "hard_constraint_violations": 0,
+      "solver_status": "FEASIBLE",
+      "timeout_count": 0,
+      "objective_value": null,
+      "best_objective_bound": null,
+      "optimality_gap": null,
+      "mean_latency_ms": 6108.348,
+      "median_latency_ms": 6248.782,
+      "p95_latency_ms": 6316.845
+    }
+  ]
+}

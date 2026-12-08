@@ -1,0 +1,919 @@
+{
+  "model_version": "admission_xgb_v1.0.0",
+  "selected_architecture": "department_specific",
+  "architecture_validation_comparison": {
+    "pooled_sum_val_rmse": 19.0845,
+    "dept_specific_sum_val_rmse": 18.9108,
+    "per_target_horizon": {
+      "cum_admissions_1h": {
+        "pooled_val_mae": 0.4837,
+        "pooled_val_rmse": 0.81,
+        "dept_specific_val_mae": 0.4933,
+        "dept_specific_val_rmse": 0.8167
+      },
+      "cum_admissions_6h": {
+        "pooled_val_mae": 1.3558,
+        "pooled_val_rmse": 1.8645,
+        "dept_specific_val_mae": 1.3788,
+        "dept_specific_val_rmse": 1.8844
+      },
+      "cum_admissions_12h": {
+        "pooled_val_mae": 1.9637,
+        "pooled_val_rmse": 2.6587,
+        "dept_specific_val_mae": 1.9845,
+        "dept_specific_val_rmse": 2.6768
+      },
+      "cum_admissions_24h": {
+        "pooled_val_mae": 2.7487,
+        "pooled_val_rmse": 3.7354,
+        "dept_specific_val_mae": 2.6709,
+        "dept_specific_val_rmse": 3.6471
+      },
+      "cum_incoming_requests_1h": {
+        "pooled_val_mae": 0.5008,
+        "pooled_val_rmse": 0.8315,
+        "dept_specific_val_mae": 0.5164,
+        "dept_specific_val_rmse": 0.8398
+      },
+      "cum_incoming_requests_6h": {
+        "pooled_val_mae": 1.4214,
+        "pooled_val_rmse": 1.9791,
+        "dept_specific_val_mae": 1.4501,
+        "dept_specific_val_rmse": 2.0106
+      },
+      "cum_incoming_requests_12h": {
+        "pooled_val_mae": 2.1189,
+        "pooled_val_rmse": 2.9203,
+        "dept_specific_val_mae": 2.1377,
+        "dept_specific_val_rmse": 2.9236
+      },
+      "cum_incoming_requests_24h": {
+        "pooled_val_mae": 3.0842,
+        "pooled_val_rmse": 4.2849,
+        "dept_specific_val_mae": 2.9512,
+        "dept_specific_val_rmse": 4.1118
+      }
+    }
+  },
+  "target_definitions": {
+    "cum_admissions": "Cumulative successfully admitted patients during (issue_timestamp, issue_timestamp + h hours].",
+    "cum_incoming_requests": "Cumulative total incoming patient requests (admitted + unmet overflow) during (issue_timestamp, issue_timestamp + h hours]."
+  },
+  "raw_feature_names": [
+    "department_id",
+    "department_code",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "total_capacity",
+    "occupied_beds",
+    "available_beds",
+    "occupancy_rate_pct",
+    "admissions_count",
+    "discharges_count",
+    "unmet_bed_demand",
+    "incoming_requests_count",
+    "emergency_arrivals_count",
+    "surge_active",
+    "admissions_count_lag_1h",
+    "admissions_count_lag_3h",
+    "admissions_count_lag_6h",
+    "admissions_count_lag_12h",
+    "admissions_count_lag_24h",
+    "admissions_count_lag_48h",
+    "admissions_count_lag_168h",
+    "admissions_count_roll_mean_3h",
+    "admissions_count_roll_std_3h",
+    "admissions_count_roll_mean_6h",
+    "admissions_count_roll_std_6h",
+    "admissions_count_roll_mean_12h",
+    "admissions_count_roll_std_12h",
+    "admissions_count_roll_mean_24h",
+    "admissions_count_roll_std_24h",
+    "admissions_count_roll_mean_168h",
+    "admissions_count_roll_std_168h",
+    "discharges_count_lag_1h",
+    "discharges_count_lag_3h",
+    "discharges_count_lag_6h",
+    "discharges_count_lag_12h",
+    "discharges_count_lag_24h",
+    "discharges_count_lag_48h",
+    "discharges_count_lag_168h",
+    "discharges_count_roll_mean_3h",
+    "discharges_count_roll_std_3h",
+    "discharges_count_roll_mean_6h",
+    "discharges_count_roll_std_6h",
+    "discharges_count_roll_mean_12h",
+    "discharges_count_roll_std_12h",
+    "discharges_count_roll_mean_24h",
+    "discharges_count_roll_std_24h",
+    "discharges_count_roll_mean_168h",
+    "discharges_count_roll_std_168h",
+    "incoming_requests_count_lag_1h",
+    "incoming_requests_count_lag_3h",
+    "incoming_requests_count_lag_6h",
+    "incoming_requests_count_lag_12h",
+    "incoming_requests_count_lag_24h",
+    "incoming_requests_count_lag_48h",
+    "incoming_requests_count_lag_168h",
+    "incoming_requests_count_roll_mean_3h",
+    "incoming_requests_count_roll_std_3h",
+    "incoming_requests_count_roll_mean_6h",
+    "incoming_requests_count_roll_std_6h",
+    "incoming_requests_count_roll_mean_12h",
+    "incoming_requests_count_roll_std_12h",
+    "incoming_requests_count_roll_mean_24h",
+    "incoming_requests_count_roll_std_24h",
+    "incoming_requests_count_roll_mean_168h",
+    "incoming_requests_count_roll_std_168h",
+    "emergency_arrivals_count_lag_1h",
+    "emergency_arrivals_count_lag_3h",
+    "emergency_arrivals_count_lag_6h",
+    "emergency_arrivals_count_lag_12h",
+    "emergency_arrivals_count_lag_24h",
+    "emergency_arrivals_count_lag_48h",
+    "emergency_arrivals_count_lag_168h",
+    "emergency_arrivals_count_roll_mean_3h",
+    "emergency_arrivals_count_roll_std_3h",
+    "emergency_arrivals_count_roll_mean_6h",
+    "emergency_arrivals_count_roll_std_6h",
+    "emergency_arrivals_count_roll_mean_12h",
+    "emergency_arrivals_count_roll_std_12h",
+    "emergency_arrivals_count_roll_mean_24h",
+    "emergency_arrivals_count_roll_std_24h",
+    "emergency_arrivals_count_roll_mean_168h",
+    "emergency_arrivals_count_roll_std_168h",
+    "unmet_bed_demand_lag_1h",
+    "unmet_bed_demand_lag_3h",
+    "unmet_bed_demand_lag_6h",
+    "unmet_bed_demand_lag_12h",
+    "unmet_bed_demand_lag_24h",
+    "unmet_bed_demand_lag_48h",
+    "unmet_bed_demand_lag_168h",
+    "unmet_bed_demand_roll_mean_3h",
+    "unmet_bed_demand_roll_std_3h",
+    "unmet_bed_demand_roll_mean_6h",
+    "unmet_bed_demand_roll_std_6h",
+    "unmet_bed_demand_roll_mean_12h",
+    "unmet_bed_demand_roll_std_12h",
+    "unmet_bed_demand_roll_mean_24h",
+    "unmet_bed_demand_roll_std_24h",
+    "unmet_bed_demand_roll_mean_168h",
+    "unmet_bed_demand_roll_std_168h"
+  ],
+  "encoded_feature_names": [
+    "department_id",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "total_capacity",
+    "occupied_beds",
+    "available_beds",
+    "occupancy_rate_pct",
+    "admissions_count",
+    "discharges_count",
+    "unmet_bed_demand",
+    "incoming_requests_count",
+    "emergency_arrivals_count",
+    "surge_active",
+    "admissions_count_lag_1h",
+    "admissions_count_lag_3h",
+    "admissions_count_lag_6h",
+    "admissions_count_lag_12h",
+    "admissions_count_lag_24h",
+    "admissions_count_lag_48h",
+    "admissions_count_lag_168h",
+    "admissions_count_roll_mean_3h",
+    "admissions_count_roll_std_3h",
+    "admissions_count_roll_mean_6h",
+    "admissions_count_roll_std_6h",
+    "admissions_count_roll_mean_12h",
+    "admissions_count_roll_std_12h",
+    "admissions_count_roll_mean_24h",
+    "admissions_count_roll_std_24h",
+    "admissions_count_roll_mean_168h",
+    "admissions_count_roll_std_168h",
+    "discharges_count_lag_1h",
+    "discharges_count_lag_3h",
+    "discharges_count_lag_6h",
+    "discharges_count_lag_12h",
+    "discharges_count_lag_24h",
+    "discharges_count_lag_48h",
+    "discharges_count_lag_168h",
+    "discharges_count_roll_mean_3h",
+    "discharges_count_roll_std_3h",
+    "discharges_count_roll_mean_6h",
+    "discharges_count_roll_std_6h",
+    "discharges_count_roll_mean_12h",
+    "discharges_count_roll_std_12h",
+    "discharges_count_roll_mean_24h",
+    "discharges_count_roll_std_24h",
+    "discharges_count_roll_mean_168h",
+    "discharges_count_roll_std_168h",
+    "incoming_requests_count_lag_1h",
+    "incoming_requests_count_lag_3h",
+    "incoming_requests_count_lag_6h",
+    "incoming_requests_count_lag_12h",
+    "incoming_requests_count_lag_24h",
+    "incoming_requests_count_lag_48h",
+    "incoming_requests_count_lag_168h",
+    "incoming_requests_count_roll_mean_3h",
+    "incoming_requests_count_roll_std_3h",
+    "incoming_requests_count_roll_mean_6h",
+    "incoming_requests_count_roll_std_6h",
+    "incoming_requests_count_roll_mean_12h",
+    "incoming_requests_count_roll_std_12h",
+    "incoming_requests_count_roll_mean_24h",
+    "incoming_requests_count_roll_std_24h",
+    "incoming_requests_count_roll_mean_168h",
+    "incoming_requests_count_roll_std_168h",
+    "emergency_arrivals_count_lag_1h",
+    "emergency_arrivals_count_lag_3h",
+    "emergency_arrivals_count_lag_6h",
+    "emergency_arrivals_count_lag_12h",
+    "emergency_arrivals_count_lag_24h",
+    "emergency_arrivals_count_lag_48h",
+    "emergency_arrivals_count_lag_168h",
+    "emergency_arrivals_count_roll_mean_3h",
+    "emergency_arrivals_count_roll_std_3h",
+    "emergency_arrivals_count_roll_mean_6h",
+    "emergency_arrivals_count_roll_std_6h",
+    "emergency_arrivals_count_roll_mean_12h",
+    "emergency_arrivals_count_roll_std_12h",
+    "emergency_arrivals_count_roll_mean_24h",
+    "emergency_arrivals_count_roll_std_24h",
+    "emergency_arrivals_count_roll_mean_168h",
+    "emergency_arrivals_count_roll_std_168h",
+    "unmet_bed_demand_lag_1h",
+    "unmet_bed_demand_lag_3h",
+    "unmet_bed_demand_lag_6h",
+    "unmet_bed_demand_lag_12h",
+    "unmet_bed_demand_lag_24h",
+    "unmet_bed_demand_lag_48h",
+    "unmet_bed_demand_lag_168h",
+    "unmet_bed_demand_roll_mean_3h",
+    "unmet_bed_demand_roll_std_3h",
+    "unmet_bed_demand_roll_mean_6h",
+    "unmet_bed_demand_roll_std_6h",
+    "unmet_bed_demand_roll_mean_12h",
+    "unmet_bed_demand_roll_std_12h",
+    "unmet_bed_demand_roll_mean_24h",
+    "unmet_bed_demand_roll_std_24h",
+    "unmet_bed_demand_roll_mean_168h",
+    "unmet_bed_demand_roll_std_168h",
+    "dept_ER",
+    "dept_ICU",
+    "dept_MED",
+    "dept_PED",
+    "dept_SURG"
+  ],
+  "forecast_horizons": [
+    1,
+    6,
+    12,
+    24
+  ],
+  "supported_departments": [
+    "ER",
+    "ICU",
+    "MED",
+    "PED",
+    "SURG"
+  ],
+  "sample_counts": {
+    "train": 29700,
+    "validation": 6450,
+    "test": 6450
+  },
+  "date_ranges": {
+    "train": [
+      "2025-12-15 00:00:00+00:00",
+      "2026-08-19 11:00:00+00:00"
+    ],
+    "validation": [
+      "2026-08-20 12:00:00+00:00",
+      "2026-10-13 05:00:00+00:00"
+    ],
+    "test": [
+      "2026-10-14 06:00:00+00:00",
+      "2026-12-06 23:00:00+00:00"
+    ]
+  },
+  "random_seed": 42,
+  "training_duration_seconds": 265.47,
+  "selected_hyperparameters": {
+    "cum_admissions_1h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 156
+    },
+    "cum_admissions_6h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 2,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 52
+    },
+    "cum_admissions_12h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 68
+    },
+    "cum_admissions_24h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 129
+    },
+    "cum_incoming_requests_1h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 51
+    },
+    "cum_incoming_requests_6h": {
+      "n_estimators": 400,
+      "max_depth": 5,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 2,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 44
+    },
+    "cum_incoming_requests_12h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 139
+    },
+    "cum_incoming_requests_24h": {
+      "n_estimators": 450,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 64
+    }
+  },
+  "dependency_versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "preprocessing_config": {
+    "hourly_horizons": [
+      1,
+      6,
+      12,
+      24
+    ],
+    "hourly_lags": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      168
+    ],
+    "hourly_rolling_windows": [
+      3,
+      6,
+      12,
+      24,
+      168
+    ]
+  },
+  "dataset_fingerprint_sha256": "87cd60c3867328ae18dbdb8ab36b60ac0ade94304e9e8c6cf0c4aaf85b453cae",
+  "artifacts": {
+    "cum_admissions_1h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_admissions_1h_ER.ubj",
+        "ICU": "xgb_cum_admissions_1h_ICU.ubj",
+        "MED": "xgb_cum_admissions_1h_MED.ubj",
+        "PED": "xgb_cum_admissions_1h_PED.ubj",
+        "SURG": "xgb_cum_admissions_1h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_admissions_1h.joblib",
+      "target_column": "target_cum_admissions_1h",
+      "horizon_hours": 1
+    },
+    "cum_admissions_6h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_admissions_6h_ER.ubj",
+        "ICU": "xgb_cum_admissions_6h_ICU.ubj",
+        "MED": "xgb_cum_admissions_6h_MED.ubj",
+        "PED": "xgb_cum_admissions_6h_PED.ubj",
+        "SURG": "xgb_cum_admissions_6h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_admissions_6h.joblib",
+      "target_column": "target_cum_admissions_6h",
+      "horizon_hours": 6
+    },
+    "cum_admissions_12h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_admissions_12h_ER.ubj",
+        "ICU": "xgb_cum_admissions_12h_ICU.ubj",
+        "MED": "xgb_cum_admissions_12h_MED.ubj",
+        "PED": "xgb_cum_admissions_12h_PED.ubj",
+        "SURG": "xgb_cum_admissions_12h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_admissions_12h.joblib",
+      "target_column": "target_cum_admissions_12h",
+      "horizon_hours": 12
+    },
+    "cum_admissions_24h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_admissions_24h_ER.ubj",
+        "ICU": "xgb_cum_admissions_24h_ICU.ubj",
+        "MED": "xgb_cum_admissions_24h_MED.ubj",
+        "PED": "xgb_cum_admissions_24h_PED.ubj",
+        "SURG": "xgb_cum_admissions_24h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_admissions_24h.joblib",
+      "target_column": "target_cum_admissions_24h",
+      "horizon_hours": 24
+    },
+    "cum_incoming_requests_1h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_incoming_requests_1h_ER.ubj",
+        "ICU": "xgb_cum_incoming_requests_1h_ICU.ubj",
+        "MED": "xgb_cum_incoming_requests_1h_MED.ubj",
+        "PED": "xgb_cum_incoming_requests_1h_PED.ubj",
+        "SURG": "xgb_cum_incoming_requests_1h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_incoming_requests_1h.joblib",
+      "target_column": "target_cum_incoming_requests_1h",
+      "horizon_hours": 1
+    },
+    "cum_incoming_requests_6h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_incoming_requests_6h_ER.ubj",
+        "ICU": "xgb_cum_incoming_requests_6h_ICU.ubj",
+        "MED": "xgb_cum_incoming_requests_6h_MED.ubj",
+        "PED": "xgb_cum_incoming_requests_6h_PED.ubj",
+        "SURG": "xgb_cum_incoming_requests_6h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_incoming_requests_6h.joblib",
+      "target_column": "target_cum_incoming_requests_6h",
+      "horizon_hours": 6
+    },
+    "cum_incoming_requests_12h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_incoming_requests_12h_ER.ubj",
+        "ICU": "xgb_cum_incoming_requests_12h_ICU.ubj",
+        "MED": "xgb_cum_incoming_requests_12h_MED.ubj",
+        "PED": "xgb_cum_incoming_requests_12h_PED.ubj",
+        "SURG": "xgb_cum_incoming_requests_12h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_incoming_requests_12h.joblib",
+      "target_column": "target_cum_incoming_requests_12h",
+      "horizon_hours": 12
+    },
+    "cum_incoming_requests_24h": {
+      "format": "xgboost_ubj",
+      "by_department": {
+        "ER": "xgb_cum_incoming_requests_24h_ER.ubj",
+        "ICU": "xgb_cum_incoming_requests_24h_ICU.ubj",
+        "MED": "xgb_cum_incoming_requests_24h_MED.ubj",
+        "PED": "xgb_cum_incoming_requests_24h_PED.ubj",
+        "SURG": "xgb_cum_incoming_requests_24h_SURG.ubj"
+      },
+      "rf_baseline_filename": "rf_baseline_cum_incoming_requests_24h.joblib",
+      "target_column": "target_cum_incoming_requests_24h",
+      "horizon_hours": 24
+    }
+  },
+  "generated_at_utc": "2026-12-08T07:18:03.811713+00:00",
+  "known_limitations": [
+    "Trained on 365-day synthetic operational data (seed=42); not clinically validated.",
+    "Sudden unannounced emergency surges cannot be anticipated beyond observed pre-issuance features.",
+    "Cumulative admission forecasts intentionally exceed physical bed capacity across multi-hour turnover windows."
+  ],
+  "test_evaluation_summary": {
+    "test_observations": 6450,
+    "best_model_by_target_horizon": {
+      "cum_admissions_1h": "XGBoost",
+      "cum_admissions_6h": "XGBoost",
+      "cum_admissions_12h": "XGBoost",
+      "cum_admissions_24h": "XGBoost",
+      "cum_incoming_requests_1h": "RandomForest",
+      "cum_incoming_requests_6h": "XGBoost",
+      "cum_incoming_requests_12h": "XGBoost",
+      "cum_incoming_requests_24h": "XGBoost"
+    },
+    "cum_admissions_overall": {
+      "1": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 0.5279,
+          "rmse": 0.8853,
+          "wape": 0.9265,
+          "r2": 0.019,
+          "mape_nonzero_pct": 59.97,
+          "mape_excluded_zero_targets": 3965,
+          "mean_signed_error": -0.1338
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.6611,
+          "rmse": 1.0744,
+          "wape": 1.1603,
+          "r2": -0.445,
+          "mape_nonzero_pct": 75.98,
+          "mape_excluded_zero_targets": 3965,
+          "mean_signed_error": 0.0003
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.4915,
+          "rmse": 0.8242,
+          "wape": 0.8626,
+          "r2": 0.1496,
+          "mape_nonzero_pct": 56.13,
+          "mape_excluded_zero_targets": 3965,
+          "mean_signed_error": -0.0812
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.4828,
+          "rmse": 0.8136,
+          "wape": 0.8473,
+          "r2": 0.1714,
+          "mape_nonzero_pct": 55.73,
+          "mape_excluded_zero_targets": 3965,
+          "mean_signed_error": -0.0865
+        }
+      },
+      "6": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 1.7226,
+          "rmse": 2.3886,
+          "wape": 0.5049,
+          "r2": 0.4762,
+          "mape_nonzero_pct": 60.07,
+          "mape_excluded_zero_targets": 905,
+          "mean_signed_error": -0.0153
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 1.833,
+          "rmse": 2.5177,
+          "wape": 0.5372,
+          "r2": 0.418,
+          "mape_nonzero_pct": 67.7,
+          "mape_excluded_zero_targets": 905,
+          "mean_signed_error": 0.0011
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 1.3533,
+          "rmse": 1.853,
+          "wape": 0.3966,
+          "r2": 0.6848,
+          "mape_nonzero_pct": 47.39,
+          "mape_excluded_zero_targets": 905,
+          "mean_signed_error": 0.0231
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 1.3532,
+          "rmse": 1.843,
+          "wape": 0.3966,
+          "r2": 0.6882,
+          "mape_nonzero_pct": 46.75,
+          "mape_excluded_zero_targets": 905,
+          "mean_signed_error": 0.0143
+        }
+      },
+      "12": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 2.545,
+          "rmse": 3.4773,
+          "wape": 0.3733,
+          "r2": 0.6362,
+          "mape_nonzero_pct": 56.62,
+          "mape_excluded_zero_targets": 229,
+          "mean_signed_error": 0.0051
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 2.5465,
+          "rmse": 3.4288,
+          "wape": 0.3735,
+          "r2": 0.6463,
+          "mape_nonzero_pct": 58.11,
+          "mape_excluded_zero_targets": 229,
+          "mean_signed_error": 0.0076
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 1.865,
+          "rmse": 2.5066,
+          "wape": 0.2736,
+          "r2": 0.811,
+          "mape_nonzero_pct": 45.44,
+          "mape_excluded_zero_targets": 229,
+          "mean_signed_error": 0.0997
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 1.8434,
+          "rmse": 2.476,
+          "wape": 0.2704,
+          "r2": 0.8156,
+          "mape_nonzero_pct": 44.48,
+          "mape_excluded_zero_targets": 229,
+          "mean_signed_error": 0.071
+        }
+      },
+      "24": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 3.6764,
+          "rmse": 4.8528,
+          "wape": 0.2693,
+          "r2": 0.7845,
+          "mape_nonzero_pct": 41.68,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0017
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.6764,
+          "rmse": 4.8528,
+          "wape": 0.2693,
+          "r2": 0.7845,
+          "mape_nonzero_pct": 41.68,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0017
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 2.7318,
+          "rmse": 3.6114,
+          "wape": 0.2001,
+          "r2": 0.8806,
+          "mape_nonzero_pct": 34.24,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": -0.0285
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 2.516,
+          "rmse": 3.3216,
+          "wape": 0.1843,
+          "r2": 0.899,
+          "mape_nonzero_pct": 30.89,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0425
+        }
+      }
+    },
+    "cum_incoming_requests_overall": {
+      "1": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 0.5468,
+          "rmse": 0.9025,
+          "wape": 0.935,
+          "r2": 0.0305,
+          "mape_nonzero_pct": 60.92,
+          "mape_excluded_zero_targets": 3941,
+          "mean_signed_error": -0.1208
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 0.6757,
+          "rmse": 1.0967,
+          "wape": 1.1554,
+          "r2": -0.4319,
+          "mape_nonzero_pct": 76.35,
+          "mape_excluded_zero_targets": 3941,
+          "mean_signed_error": 0.0003
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 0.4998,
+          "rmse": 0.8386,
+          "wape": 0.8547,
+          "r2": 0.1628,
+          "mape_nonzero_pct": 56.74,
+          "mape_excluded_zero_targets": 3941,
+          "mean_signed_error": -0.0812
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 0.5147,
+          "rmse": 0.8487,
+          "wape": 0.8802,
+          "r2": 0.1425,
+          "mape_nonzero_pct": 56.28,
+          "mape_excluded_zero_targets": 3941,
+          "mean_signed_error": -0.0707
+        }
+      },
+      "6": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 1.7847,
+          "rmse": 2.4891,
+          "wape": 0.5096,
+          "r2": 0.4735,
+          "mape_nonzero_pct": 61.44,
+          "mape_excluded_zero_targets": 876,
+          "mean_signed_error": -0.0132
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 1.9102,
+          "rmse": 2.6515,
+          "wape": 0.5454,
+          "r2": 0.4026,
+          "mape_nonzero_pct": 68.82,
+          "mape_excluded_zero_targets": 876,
+          "mean_signed_error": 0.0011
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 1.4047,
+          "rmse": 1.9372,
+          "wape": 0.4011,
+          "r2": 0.6811,
+          "mape_nonzero_pct": 49.02,
+          "mape_excluded_zero_targets": 876,
+          "mean_signed_error": 0.0738
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 1.4051,
+          "rmse": 1.9349,
+          "wape": 0.4012,
+          "r2": 0.6818,
+          "mape_nonzero_pct": 48.21,
+          "mape_excluded_zero_targets": 876,
+          "mean_signed_error": 0.051
+        }
+      },
+      "12": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 2.6674,
+          "rmse": 3.6661,
+          "wape": 0.3813,
+          "r2": 0.6266,
+          "mape_nonzero_pct": 58.19,
+          "mape_excluded_zero_targets": 215,
+          "mean_signed_error": 0.0098
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 2.6902,
+          "rmse": 3.6466,
+          "wape": 0.3845,
+          "r2": 0.6305,
+          "mape_nonzero_pct": 59.61,
+          "mape_excluded_zero_targets": 215,
+          "mean_signed_error": 0.009
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 1.9823,
+          "rmse": 2.6844,
+          "wape": 0.2833,
+          "r2": 0.7998,
+          "mape_nonzero_pct": 48.67,
+          "mape_excluded_zero_targets": 215,
+          "mean_signed_error": 0.1988
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 1.9414,
+          "rmse": 2.6327,
+          "wape": 0.2775,
+          "r2": 0.8074,
+          "mape_nonzero_pct": 45.59,
+          "mape_excluded_zero_targets": 215,
+          "mean_signed_error": 0.0949
+        }
+      },
+      "24": {
+        "RatePersistence24h": {
+          "n_observations": 6450,
+          "mae": 3.9222,
+          "rmse": 5.2127,
+          "wape": 0.2801,
+          "r2": 0.7692,
+          "mape_nonzero_pct": 43.22,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0124
+        },
+        "SeasonalNaive24h": {
+          "n_observations": 6450,
+          "mae": 3.9222,
+          "rmse": 5.2127,
+          "wape": 0.2801,
+          "r2": 0.7692,
+          "mape_nonzero_pct": 43.22,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0124
+        },
+        "RandomForest": {
+          "n_observations": 6450,
+          "mae": 2.9777,
+          "rmse": 3.8998,
+          "wape": 0.2126,
+          "r2": 0.8708,
+          "mape_nonzero_pct": 38.7,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.0416
+        },
+        "XGBoost": {
+          "n_observations": 6450,
+          "mae": 2.7629,
+          "rmse": 3.6842,
+          "wape": 0.1973,
+          "r2": 0.8847,
+          "mape_nonzero_pct": 33.86,
+          "mape_excluded_zero_targets": 8,
+          "mean_signed_error": 0.2129
+        }
+      }
+    }
+  }
+}

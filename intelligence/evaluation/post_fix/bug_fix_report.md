@@ -1,0 +1,32 @@
+# HospitalAgent Member 2 — STEP 13 Defect Remediation & Regression Report
+
+> **Synthetic Prototype Notice:** All diagnostics, fixes, optimization experiments, and simulations are executed on synthetic hospital operational data (`is_clinically_validated=False`, `synthetic_only=True`). Pre-fix STEP 12 evidence under `intelligence/evaluation/` is preserved intact alongside these post-fix results in `intelligence/evaluation/post_fix/`.
+
+---
+
+## 1. Executive Summary of Four Remediated Defects
+
+During STEP 12 evaluation (`benchmark_run_manifest.json`, `248` main + multi-day runs across `124` paired comparisons), four implementation defects were isolated. All four defects have been resolved cleanly inside Member 2 Python modules without modifying clinical policies, database schemas, or external contracts:
+
+| Defect ID | Root Cause | Affected Modules | Remediation Summary | Post-Fix Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| **Defect A** | Global `waiting_list[:25]` FIFO truncation starved downstream departments with free capacity whenever >=25 earlier waiters accumulated in a saturated department. | [`intelligence/simulation/digital_twin.py`](../../simulation/digital_twin.py) | Implemented `select_department_fair_batch(...)`: groups pending waiters by `department_code`, enforces emergency -> priority -> FIFO order inside each department, and rotates departments round-robin across up to `DEFAULT_MAX_ALLOCATION_BATCH = 25` slots without dropping or duplicating requests. | `PED` admitted `1/1` (`opt` & `rule`) vs `0/1` pre-fix despite `26` blocked `MED` waiters (`resolved: true`). |
+| **Defect B** | `bed_optimizer.py` subtracted `waiting_time_penalty_per_min * waiting_time_mins` in an objective minimization-of-wait-vs-reward formulation, accidentally favoring newer arrivals (`10m`) over older equal-priority waiters (`100m`). | [`intelligence/optimization/schemas.py`](../../optimization/schemas.py), [`intelligence/optimization/bed_optimizer.py`](../../optimization/bed_optimizer.py) | Added explicit FIFO aging reward via `effective_wait_aging_weight` (`+ weight * capped_wait_mins`) in Stage 2 so older equal-priority waiters strictly outrank newer arrivals. | Select `["OLD"]` (`100m`) instead of `["NEW"]` (`10m`) cleanly (`resolved: true`). |
+| **Defect C** | Unbounded linear penalty (`2 * wait_mins`) exceeded `fulfillment_weight = 100,000` (minus `transfer_penalty = 150`) at `wait >= 49,925` mins, causing OR-Tools in `partial` mode to reject eligible beds. | [`intelligence/optimization/solver_utils.py`](../../optimization/solver_utils.py), [`bed_optimizer.py`](../../optimization/bed_optimizer.py), [`staff_optimizer.py`](../../optimization/staff_optimizer.py), [`equipment_optimizer.py`](../../optimization/equipment_optimizer.py), [`emergency_optimizer.py`](../../optimization/emergency_optimizer.py) | Implemented `solve_two_stage_lexicographic(...)` across all four OR-Tools CP-SAT models: Stage 1 strictly maximizes primary clinical fulfillment (`priority * weight`), locks the achieved Stage 1 floor (`primary_expr >= stage1_value`), and Stage 2 optimizes bounded secondary terms (`capped_wait_mins <= max_waiting_time_cap_mins`, transfers, reserves, overtime, imbalance). Also added `allow_inf_nan=False` schema guard. | `49924`, `49925`, `49926`, `100000`, `1000000` mins all assign `1/1` `OPTIMAL`; `audit_lexicographic_objective_scaling()["guarantee_holds_unbounded_waits"] == True`. |
+| **Defect D & Queue Rounding** | `solve_cp_model()` timed only `solver.Solve()`, while `run_rule_based_baseline()` performed repeated `snapshot.model_copy(deep=True)` inside loops and timed end-to-end work. Separately, per-patient `round(..., 3)` caused up to `0.504` min queue-conservation drift in 168h runs. | [`solver_utils.py`](../../optimization/solver_utils.py), [`resource_optimizer.py`](../../optimization/resource_optimizer.py), [`digital_twin.py`](../../simulation/digital_twin.py), [`metrics_collector.py`](../../simulation/metrics_collector.py), [`patient_process.py`](../../simulation/patient_process.py), [`resource_manager.py`](../../simulation/resource_manager.py), [`schemas.py`](../../simulation/schemas.py) | Switched timing to `time.perf_counter_ns()`; copied `snapshot` once (`_reserve_proposed_commitments_inplace`) in `run_rule_based_baseline`; exported symmetric `latency_breakdown_ms` (`snapshot_prep_ms`, `model_build_ms`/`greedy_only_ms`, `solver_only_ms`, `validation_ms`, `end_to_end_decision_ms`); stored unrounded float arrival/admission/wait times + exact `queue_time_integral_mins`. | Snapshot unmutated (`True`); batch=15 E2E mean `rule=6.323 ms` vs `opt=25.743 ms`; max queue-conservation error across 248 runs dropped from `0.50` min to **`0.0` min**. |
+
+---
+
+## 2. Test Suite Updates & Code-Quality Audit
+
+- **Prior STEP 12 Test Adjusted:** [`tests/test_intelligence/test_benchmark_metrics.py`](../../../tests/test_intelligence/test_benchmark_metrics.py) previously asserted `assert lex["guarantee_holds_unbounded_waits"] is False` to document the pre-fix Defect C failure; updated to `assert lex["guarantee_holds_unbounded_waits"] is True` and `assert lex["extreme_wait_test_fulfilled"] == 1`.
+- **Reproducibility Helper Refactor:** Added `SimulationMetrics.without_timing()` in [`intelligence/simulation/schemas.py`](../../simulation/schemas.py) and reused it in [`scenarios.py`](../../simulation/scenarios.py) and [`tests/test_intelligence/test_simulation_reproducibility.py`](../../../tests/test_intelligence/test_simulation_reproducibility.py) so deterministic equality checks mask all wall-clock timing fields uniformly.
+- **New Regression Suites Created:**
+  - `tests/test_intelligence/test_queue_fairness.py` (`3` tests)
+  - `tests/test_intelligence/test_optimizer_objectives.py` (`9` tests)
+  - `tests/test_intelligence/test_allocation_latency.py` (`2` tests)
+  - `tests/test_intelligence/test_integration_interfaces.py` (`2` tests covering all public forecasting, optimization, validation, and simulation signatures + strict JSON serialization + zero synthetic fallback)
+  - `tests/test_intelligence/test_edge_cases.py` (`3` tests covering empty inputs, duplicate IDs, stale snapshots, NaN/Inf rejection, and `< 0.01` min queue conservation)
+- **AST Code-Quality Scan:** Cleaned unused imports across forecasting, optimization, validation, and simulation modules cleanly.
+
+Detailed machine-readable verification evidence is saved in [`regression_results.json`](regression_results.json).

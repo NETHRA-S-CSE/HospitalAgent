@@ -1,0 +1,1247 @@
+{
+  "model_version": "staff_xgb_v1.0.0",
+  "selected_architecture": "pooled",
+  "architecture_validation_comparison": {
+    "pooled_sum_val_rmse": 56.329,
+    "dept_specific_sum_val_rmse": 57.094,
+    "per_target_horizon": {
+      "available_staff_8h": {
+        "pooled_val_mae": 0.1528,
+        "pooled_val_rmse": 0.4125,
+        "dept_specific_val_mae": 0.1602,
+        "dept_specific_val_rmse": 0.4225
+      },
+      "available_staff_16h": {
+        "pooled_val_mae": 0.1545,
+        "pooled_val_rmse": 0.4135,
+        "dept_specific_val_mae": 0.1665,
+        "dept_specific_val_rmse": 0.4307
+      },
+      "available_staff_24h": {
+        "pooled_val_mae": 0.152,
+        "pooled_val_rmse": 0.4145,
+        "dept_specific_val_mae": 0.1648,
+        "dept_specific_val_rmse": 0.4288
+      },
+      "absent_staff_8h": {
+        "pooled_val_mae": 0.1466,
+        "pooled_val_rmse": 0.407,
+        "dept_specific_val_mae": 0.1466,
+        "dept_specific_val_rmse": 0.407
+      },
+      "absent_staff_16h": {
+        "pooled_val_mae": 0.1478,
+        "pooled_val_rmse": 0.4095,
+        "dept_specific_val_mae": 0.1478,
+        "dept_specific_val_rmse": 0.4095
+      },
+      "absent_staff_24h": {
+        "pooled_val_mae": 0.1487,
+        "pooled_val_rmse": 0.4105,
+        "dept_specific_val_mae": 0.1487,
+        "dept_specific_val_rmse": 0.4105
+      },
+      "mean_workload_score_8h": {
+        "pooled_val_mae": 8.355,
+        "pooled_val_rmse": 14.8367,
+        "dept_specific_val_mae": 8.8094,
+        "dept_specific_val_rmse": 15.1894
+      },
+      "mean_workload_score_16h": {
+        "pooled_val_mae": 9.3859,
+        "pooled_val_rmse": 15.5588,
+        "dept_specific_val_mae": 9.6849,
+        "dept_specific_val_rmse": 15.7595
+      },
+      "mean_workload_score_24h": {
+        "pooled_val_mae": 10.3025,
+        "pooled_val_rmse": 16.1664,
+        "dept_specific_val_mae": 10.4902,
+        "dept_specific_val_rmse": 16.2587
+      },
+      "assignment_slots_8h": {
+        "pooled_val_mae": 1.277,
+        "pooled_val_rmse": 2.3232,
+        "dept_specific_val_mae": 1.3043,
+        "dept_specific_val_rmse": 2.3642
+      },
+      "assignment_slots_16h": {
+        "pooled_val_mae": 1.3967,
+        "pooled_val_rmse": 2.4272,
+        "dept_specific_val_mae": 1.3967,
+        "dept_specific_val_rmse": 2.4347
+      },
+      "assignment_slots_24h": {
+        "pooled_val_mae": 1.513,
+        "pooled_val_rmse": 2.5491,
+        "dept_specific_val_mae": 1.5126,
+        "dept_specific_val_rmse": 2.5785
+      }
+    }
+  },
+  "target_definitions": {
+    "available_staff": "Observed non-absent staff count during target 8h shift (unit: staff_count), capped by roster when known.",
+    "absent_staff": "Observed absent staff count during target 8h shift (unit: staff_count), capped by roster when known.",
+    "mean_workload_score": "Mean active staff workload index during target 8h shift (unit: workload_score_0_100).",
+    "assignment_slots": "Sum of patients_assigned across active staff during target 8h shift (unit: staff_patient_assignment_slots, not unique patients)."
+  },
+  "raw_feature_names": [
+    "department_id",
+    "department_code",
+    "role",
+    "shift",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "roster_day_count",
+    "roster_evening_count",
+    "roster_night_count",
+    "scheduled_staff_count",
+    "active_staff_count",
+    "absent_staff_count",
+    "busy_staff_count",
+    "mean_workload_score",
+    "assignment_slots",
+    "dept_mean_occupied_beds",
+    "dept_mean_occupancy_pct",
+    "dept_admissions_count",
+    "dept_discharges_count",
+    "dept_unmet_demand",
+    "dept_emergency_arrivals",
+    "dept_surge_active",
+    "active_staff_count_lag_1s",
+    "active_staff_count_lag_3s",
+    "active_staff_count_lag_6s",
+    "active_staff_count_lag_21s",
+    "active_staff_count_roll_mean_3s",
+    "active_staff_count_roll_std_3s",
+    "active_staff_count_roll_mean_6s",
+    "active_staff_count_roll_std_6s",
+    "active_staff_count_roll_mean_21s",
+    "active_staff_count_roll_std_21s",
+    "absent_staff_count_lag_1s",
+    "absent_staff_count_lag_3s",
+    "absent_staff_count_lag_6s",
+    "absent_staff_count_lag_21s",
+    "absent_staff_count_roll_mean_3s",
+    "absent_staff_count_roll_std_3s",
+    "absent_staff_count_roll_mean_6s",
+    "absent_staff_count_roll_std_6s",
+    "absent_staff_count_roll_mean_21s",
+    "absent_staff_count_roll_std_21s",
+    "mean_workload_score_lag_1s",
+    "mean_workload_score_lag_3s",
+    "mean_workload_score_lag_6s",
+    "mean_workload_score_lag_21s",
+    "mean_workload_score_roll_mean_3s",
+    "mean_workload_score_roll_std_3s",
+    "mean_workload_score_roll_mean_6s",
+    "mean_workload_score_roll_std_6s",
+    "mean_workload_score_roll_mean_21s",
+    "mean_workload_score_roll_std_21s",
+    "assignment_slots_lag_1s",
+    "assignment_slots_lag_3s",
+    "assignment_slots_lag_6s",
+    "assignment_slots_lag_21s",
+    "assignment_slots_roll_mean_3s",
+    "assignment_slots_roll_std_3s",
+    "assignment_slots_roll_mean_6s",
+    "assignment_slots_roll_std_6s",
+    "assignment_slots_roll_mean_21s",
+    "assignment_slots_roll_std_21s",
+    "dept_mean_occupied_beds_lag_1s",
+    "dept_mean_occupied_beds_lag_3s",
+    "dept_mean_occupied_beds_lag_6s",
+    "dept_mean_occupied_beds_lag_21s",
+    "dept_mean_occupied_beds_roll_mean_3s",
+    "dept_mean_occupied_beds_roll_std_3s",
+    "dept_mean_occupied_beds_roll_mean_6s",
+    "dept_mean_occupied_beds_roll_std_6s",
+    "dept_mean_occupied_beds_roll_mean_21s",
+    "dept_mean_occupied_beds_roll_std_21s",
+    "dept_admissions_count_lag_1s",
+    "dept_admissions_count_lag_3s",
+    "dept_admissions_count_lag_6s",
+    "dept_admissions_count_lag_21s",
+    "dept_admissions_count_roll_mean_3s",
+    "dept_admissions_count_roll_std_3s",
+    "dept_admissions_count_roll_mean_6s",
+    "dept_admissions_count_roll_std_6s",
+    "dept_admissions_count_roll_mean_21s",
+    "dept_admissions_count_roll_std_21s"
+  ],
+  "encoded_feature_names": [
+    "department_id",
+    "hour_of_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "roster_day_count",
+    "roster_evening_count",
+    "roster_night_count",
+    "scheduled_staff_count",
+    "active_staff_count",
+    "absent_staff_count",
+    "busy_staff_count",
+    "mean_workload_score",
+    "assignment_slots",
+    "dept_mean_occupied_beds",
+    "dept_mean_occupancy_pct",
+    "dept_admissions_count",
+    "dept_discharges_count",
+    "dept_unmet_demand",
+    "dept_emergency_arrivals",
+    "dept_surge_active",
+    "active_staff_count_lag_1s",
+    "active_staff_count_lag_3s",
+    "active_staff_count_lag_6s",
+    "active_staff_count_lag_21s",
+    "active_staff_count_roll_mean_3s",
+    "active_staff_count_roll_std_3s",
+    "active_staff_count_roll_mean_6s",
+    "active_staff_count_roll_std_6s",
+    "active_staff_count_roll_mean_21s",
+    "active_staff_count_roll_std_21s",
+    "absent_staff_count_lag_1s",
+    "absent_staff_count_lag_3s",
+    "absent_staff_count_lag_6s",
+    "absent_staff_count_lag_21s",
+    "absent_staff_count_roll_mean_3s",
+    "absent_staff_count_roll_std_3s",
+    "absent_staff_count_roll_mean_6s",
+    "absent_staff_count_roll_std_6s",
+    "absent_staff_count_roll_mean_21s",
+    "absent_staff_count_roll_std_21s",
+    "mean_workload_score_lag_1s",
+    "mean_workload_score_lag_3s",
+    "mean_workload_score_lag_6s",
+    "mean_workload_score_lag_21s",
+    "mean_workload_score_roll_mean_3s",
+    "mean_workload_score_roll_std_3s",
+    "mean_workload_score_roll_mean_6s",
+    "mean_workload_score_roll_std_6s",
+    "mean_workload_score_roll_mean_21s",
+    "mean_workload_score_roll_std_21s",
+    "assignment_slots_lag_1s",
+    "assignment_slots_lag_3s",
+    "assignment_slots_lag_6s",
+    "assignment_slots_lag_21s",
+    "assignment_slots_roll_mean_3s",
+    "assignment_slots_roll_std_3s",
+    "assignment_slots_roll_mean_6s",
+    "assignment_slots_roll_std_6s",
+    "assignment_slots_roll_mean_21s",
+    "assignment_slots_roll_std_21s",
+    "dept_mean_occupied_beds_lag_1s",
+    "dept_mean_occupied_beds_lag_3s",
+    "dept_mean_occupied_beds_lag_6s",
+    "dept_mean_occupied_beds_lag_21s",
+    "dept_mean_occupied_beds_roll_mean_3s",
+    "dept_mean_occupied_beds_roll_std_3s",
+    "dept_mean_occupied_beds_roll_mean_6s",
+    "dept_mean_occupied_beds_roll_std_6s",
+    "dept_mean_occupied_beds_roll_mean_21s",
+    "dept_mean_occupied_beds_roll_std_21s",
+    "dept_admissions_count_lag_1s",
+    "dept_admissions_count_lag_3s",
+    "dept_admissions_count_lag_6s",
+    "dept_admissions_count_lag_21s",
+    "dept_admissions_count_roll_mean_3s",
+    "dept_admissions_count_roll_std_3s",
+    "dept_admissions_count_roll_mean_6s",
+    "dept_admissions_count_roll_std_6s",
+    "dept_admissions_count_roll_mean_21s",
+    "dept_admissions_count_roll_std_21s",
+    "dept_ER",
+    "dept_ICU",
+    "dept_MED",
+    "dept_PED",
+    "dept_SURG",
+    "role_doctor",
+    "role_nurse",
+    "role_support",
+    "shift_day",
+    "shift_evening",
+    "shift_night"
+  ],
+  "forecast_horizons": [
+    8,
+    16,
+    24
+  ],
+  "shift_horizons": [
+    1,
+    2,
+    3
+  ],
+  "shift_lags": [
+    1,
+    3,
+    6,
+    21
+  ],
+  "shift_rolling_windows": [
+    3,
+    6,
+    21
+  ],
+  "supported_departments": [
+    "ER",
+    "ICU",
+    "MED",
+    "PED",
+    "SURG"
+  ],
+  "supported_roles": [
+    "doctor",
+    "nurse",
+    "support"
+  ],
+  "shift_boundaries_utc": {
+    "day": "07:00-15:00",
+    "evening": "15:00-23:00",
+    "night": "23:00-07:00"
+  },
+  "sample_counts": {
+    "train": 11115,
+    "validation": 2415,
+    "test": 2430
+  },
+  "date_ranges": {
+    "train": [
+      "2025-12-15 15:00:00+00:00",
+      "2026-08-19 07:00:00+00:00"
+    ],
+    "validation": [
+      "2026-08-20 15:00:00+00:00",
+      "2026-10-12 23:00:00+00:00"
+    ],
+    "test": [
+      "2026-10-14 07:00:00+00:00",
+      "2026-12-06 23:00:00+00:00"
+    ]
+  },
+  "random_seed": 42,
+  "training_duration_seconds": 444.58,
+  "selected_hyperparameters": {
+    "available_staff_8h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 84
+    },
+    "available_staff_16h": {
+      "n_estimators": 450,
+      "max_depth": 5,
+      "learning_rate": 0.04,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "reg_alpha": 0.5,
+      "reg_lambda": 2.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 114
+    },
+    "available_staff_24h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 301
+    },
+    "absent_staff_8h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 86
+    },
+    "absent_staff_16h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 107
+    },
+    "absent_staff_24h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 104
+    },
+    "mean_workload_score_8h": {
+      "n_estimators": 450,
+      "max_depth": 5,
+      "learning_rate": 0.04,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "reg_alpha": 0.5,
+      "reg_lambda": 2.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 152
+    },
+    "mean_workload_score_16h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 134
+    },
+    "mean_workload_score_24h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 88
+    },
+    "assignment_slots_8h": {
+      "n_estimators": 350,
+      "max_depth": 6,
+      "learning_rate": 0.06,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 2,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 114
+    },
+    "assignment_slots_16h": {
+      "n_estimators": 400,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.5,
+      "objective": "count:poisson",
+      "eval_metric": "poisson-nloglik",
+      "best_iteration": 399
+    },
+    "assignment_slots_24h": {
+      "n_estimators": 450,
+      "max_depth": 5,
+      "learning_rate": 0.04,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "reg_alpha": 0.5,
+      "reg_lambda": 2.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "best_iteration": 97
+    }
+  },
+  "dependency_versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "dataset_fingerprint_sha256": "457fe564d1db1d637793978b0c55bba6f1ba1f26f32ab6a997405071acf0f768",
+  "artifacts": {
+    "available_staff_8h": {
+      "filename": "xgb_available_staff_8h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_available_staff_8h.joblib",
+      "target_column": "target_available_staff_8h",
+      "horizon_hours": 8
+    },
+    "available_staff_16h": {
+      "filename": "xgb_available_staff_16h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_available_staff_16h.joblib",
+      "target_column": "target_available_staff_16h",
+      "horizon_hours": 16
+    },
+    "available_staff_24h": {
+      "filename": "xgb_available_staff_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_available_staff_24h.joblib",
+      "target_column": "target_available_staff_24h",
+      "horizon_hours": 24
+    },
+    "absent_staff_8h": {
+      "filename": "xgb_absent_staff_8h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_absent_staff_8h.joblib",
+      "target_column": "target_absent_staff_8h",
+      "horizon_hours": 8
+    },
+    "absent_staff_16h": {
+      "filename": "xgb_absent_staff_16h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_absent_staff_16h.joblib",
+      "target_column": "target_absent_staff_16h",
+      "horizon_hours": 16
+    },
+    "absent_staff_24h": {
+      "filename": "xgb_absent_staff_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_absent_staff_24h.joblib",
+      "target_column": "target_absent_staff_24h",
+      "horizon_hours": 24
+    },
+    "mean_workload_score_8h": {
+      "filename": "xgb_mean_workload_score_8h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_mean_workload_score_8h.joblib",
+      "target_column": "target_mean_workload_score_8h",
+      "horizon_hours": 8
+    },
+    "mean_workload_score_16h": {
+      "filename": "xgb_mean_workload_score_16h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_mean_workload_score_16h.joblib",
+      "target_column": "target_mean_workload_score_16h",
+      "horizon_hours": 16
+    },
+    "mean_workload_score_24h": {
+      "filename": "xgb_mean_workload_score_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_mean_workload_score_24h.joblib",
+      "target_column": "target_mean_workload_score_24h",
+      "horizon_hours": 24
+    },
+    "assignment_slots_8h": {
+      "filename": "xgb_assignment_slots_8h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_assignment_slots_8h.joblib",
+      "target_column": "target_assignment_slots_8h",
+      "horizon_hours": 8
+    },
+    "assignment_slots_16h": {
+      "filename": "xgb_assignment_slots_16h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_assignment_slots_16h.joblib",
+      "target_column": "target_assignment_slots_16h",
+      "horizon_hours": 16
+    },
+    "assignment_slots_24h": {
+      "filename": "xgb_assignment_slots_24h.ubj",
+      "format": "xgboost_ubj",
+      "rf_baseline_filename": "rf_baseline_assignment_slots_24h.joblib",
+      "target_column": "target_assignment_slots_24h",
+      "horizon_hours": 24
+    }
+  },
+  "generated_at_utc": "2026-12-08T07:34:06.637871+00:00",
+  "known_limitations": [
+    "Trained on 365-day synthetic shift history (seed=42); not clinically validated.",
+    "Historical synthetic shifts scheduled 7 days/week (56h/week), exceeding max_weekly_hours=48.",
+    "Observed staffing is not ground-truth clinical staffing requirements.",
+    "ICU/SURG/PED support roles have 0 scheduled night staff in the synthetic baseline."
+  ],
+  "test_evaluation_summary": {
+    "test_observations": 2430,
+    "best_model_by_target_horizon": {
+      "available_staff_8h": "XGBoost",
+      "available_staff_16h": "XGBoost",
+      "available_staff_24h": "XGBoost",
+      "absent_staff_8h": "XGBoost",
+      "absent_staff_16h": "RandomForest",
+      "absent_staff_24h": "XGBoost",
+      "mean_workload_score_8h": "XGBoost",
+      "mean_workload_score_16h": "XGBoost",
+      "mean_workload_score_24h": "XGBoost",
+      "assignment_slots_8h": "RandomForest",
+      "assignment_slots_16h": "XGBoost",
+      "assignment_slots_24h": "RandomForest"
+    },
+    "overall_by_target": {
+      "available_staff": {
+        "8": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.3642,
+            "rmse": 0.6488,
+            "wape": 0.228,
+            "r2": 0.6175,
+            "mape_nonzero_pct": 22.75,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.1872
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.3646,
+            "rmse": 0.6485,
+            "wape": 0.2283,
+            "r2": 0.6179,
+            "mape_nonzero_pct": 23.03,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.1885
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.2469,
+            "rmse": 0.5108,
+            "wape": 0.1546,
+            "r2": 0.763,
+            "mape_nonzero_pct": 12.94,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0296
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.1432,
+            "rmse": 0.4016,
+            "wape": 0.0897,
+            "r2": 0.8534,
+            "mape_nonzero_pct": 8.44,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.1243
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.1407,
+            "rmse": 0.3986,
+            "wape": 0.0881,
+            "r2": 0.8557,
+            "mape_nonzero_pct": 8.31,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.13
+          }
+        },
+        "16": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.3621,
+            "rmse": 0.6363,
+            "wape": 0.2267,
+            "r2": 0.6323,
+            "mape_nonzero_pct": 22.75,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.1901
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.3675,
+            "rmse": 0.6501,
+            "wape": 0.23,
+            "r2": 0.6163,
+            "mape_nonzero_pct": 23.05,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.1914
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.2494,
+            "rmse": 0.5132,
+            "wape": 0.1561,
+            "r2": 0.7609,
+            "mape_nonzero_pct": 13.03,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0305
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.1453,
+            "rmse": 0.4022,
+            "wape": 0.0909,
+            "r2": 0.8532,
+            "mape_nonzero_pct": 8.52,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.1132
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.1407,
+            "rmse": 0.3965,
+            "wape": 0.0881,
+            "r2": 0.8573,
+            "mape_nonzero_pct": 8.34,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.1243
+          }
+        },
+        "24": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.2313,
+            "rmse": 0.5124,
+            "wape": 0.1447,
+            "r2": 0.7621,
+            "mape_nonzero_pct": 13.89,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.23,
+            "rmse": 0.5104,
+            "wape": 0.144,
+            "r2": 0.764,
+            "mape_nonzero_pct": 13.93,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0021
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.249,
+            "rmse": 0.5128,
+            "wape": 0.1558,
+            "r2": 0.7618,
+            "mape_nonzero_pct": 13.04,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0309
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.1387,
+            "rmse": 0.3939,
+            "wape": 0.0868,
+            "r2": 0.8594,
+            "mape_nonzero_pct": 8.17,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.1272
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.135,
+            "rmse": 0.3892,
+            "wape": 0.0845,
+            "r2": 0.8628,
+            "mape_nonzero_pct": 8.04,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.1309
+          }
+        }
+      },
+      "absent_staff": {
+        "8": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.2276,
+            "rmse": 0.5088,
+            "wape": 1.6707,
+            "r2": -0.9066,
+            "mape_nonzero_pct": 86.54,
+            "mape_excluded_zero_targets": 2118,
+            "mean_signed_error": -0.0062
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.2226,
+            "rmse": 0.5055,
+            "wape": 1.6344,
+            "r2": -0.8823,
+            "mape_nonzero_pct": 83.49,
+            "mape_excluded_zero_targets": 2118,
+            "mean_signed_error": -0.0045
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.1366,
+            "rmse": 0.3934,
+            "wape": 1.003,
+            "r2": -0.1397,
+            "mape_nonzero_pct": 99.04,
+            "mape_excluded_zero_targets": 2118,
+            "mean_signed_error": -0.1333
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.1399,
+            "rmse": 0.3954,
+            "wape": 1.0272,
+            "r2": -0.1518,
+            "mape_nonzero_pct": 98.93,
+            "mape_excluded_zero_targets": 2118,
+            "mean_signed_error": -0.1292
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.1362,
+            "rmse": 0.3928,
+            "wape": 1.0,
+            "r2": -0.1367,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 2118,
+            "mean_signed_error": -0.1362
+          }
+        },
+        "16": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.2239,
+            "rmse": 0.4944,
+            "wape": 1.6485,
+            "r2": -0.8045,
+            "mape_nonzero_pct": 86.39,
+            "mape_excluded_zero_targets": 2119,
+            "mean_signed_error": -0.0058
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.2305,
+            "rmse": 0.5092,
+            "wape": 1.697,
+            "r2": -0.9138,
+            "mape_nonzero_pct": 87.62,
+            "mape_excluded_zero_targets": 2119,
+            "mean_signed_error": -0.0041
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.137,
+            "rmse": 0.3939,
+            "wape": 1.0091,
+            "r2": -0.1453,
+            "mape_nonzero_pct": 99.36,
+            "mape_excluded_zero_targets": 2119,
+            "mean_signed_error": -0.1329
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.137,
+            "rmse": 0.3918,
+            "wape": 1.0091,
+            "r2": -0.1331,
+            "mape_nonzero_pct": 98.29,
+            "mape_excluded_zero_targets": 2119,
+            "mean_signed_error": -0.1296
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.1358,
+            "rmse": 0.3923,
+            "wape": 1.0,
+            "r2": -0.1361,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 2119,
+            "mean_signed_error": -0.1358
+          }
+        },
+        "24": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 0.2313,
+            "rmse": 0.5124,
+            "wape": 1.7082,
+            "r2": -0.9424,
+            "mape_nonzero_pct": 85.81,
+            "mape_excluded_zero_targets": 2120,
+            "mean_signed_error": 0.0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 0.23,
+            "rmse": 0.5104,
+            "wape": 1.6991,
+            "r2": -0.9272,
+            "mape_nonzero_pct": 85.16,
+            "mape_excluded_zero_targets": 2120,
+            "mean_signed_error": 0.0021
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 0.1358,
+            "rmse": 0.3923,
+            "wape": 1.003,
+            "r2": -0.1387,
+            "mape_nonzero_pct": 99.03,
+            "mape_excluded_zero_targets": 2120,
+            "mean_signed_error": -0.1325
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 0.1366,
+            "rmse": 0.3934,
+            "wape": 1.0091,
+            "r2": -0.1447,
+            "mape_nonzero_pct": 98.71,
+            "mape_excluded_zero_targets": 2120,
+            "mean_signed_error": -0.1309
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 0.1354,
+            "rmse": 0.3918,
+            "wape": 1.0,
+            "r2": -0.1356,
+            "mape_nonzero_pct": 100.0,
+            "mape_excluded_zero_targets": 2120,
+            "mean_signed_error": -0.1354
+          }
+        }
+      },
+      "mean_workload_score": {
+        "8": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 17.882,
+            "rmse": 29.8319,
+            "wape": 0.3006,
+            "r2": -0.6485,
+            "mape_nonzero_pct": 20.82,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0322
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 20.3667,
+            "rmse": 30.7085,
+            "wape": 0.3424,
+            "r2": -0.7468,
+            "mape_nonzero_pct": 25.74,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.024
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 15.6204,
+            "rmse": 21.2917,
+            "wape": 0.2626,
+            "r2": 0.1603,
+            "mape_nonzero_pct": 18.96,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0012
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 7.9949,
+            "rmse": 13.9972,
+            "wape": 0.1344,
+            "r2": 0.6371,
+            "mape_nonzero_pct": 10.03,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.646
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 7.8348,
+            "rmse": 13.8582,
+            "wape": 0.1317,
+            "r2": 0.6443,
+            "mape_nonzero_pct": 9.61,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.2095
+          }
+        },
+        "16": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 19.2722,
+            "rmse": 30.7254,
+            "wape": 0.3241,
+            "r2": -0.7536,
+            "mape_nonzero_pct": 23.06,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0582
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 21.4576,
+            "rmse": 31.6699,
+            "wape": 0.3609,
+            "r2": -0.8631,
+            "mape_nonzero_pct": 27.23,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.05
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 15.8133,
+            "rmse": 21.4285,
+            "wape": 0.2659,
+            "r2": 0.147,
+            "mape_nonzero_pct": 19.31,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0271
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 8.777,
+            "rmse": 14.7669,
+            "wape": 0.1476,
+            "r2": 0.5949,
+            "mape_nonzero_pct": 11.47,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.4565
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 8.7248,
+            "rmse": 14.6029,
+            "wape": 0.1467,
+            "r2": 0.6039,
+            "mape_nonzero_pct": 11.27,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.2316
+          }
+        },
+        "24": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 13.3469,
+            "rmse": 20.896,
+            "wape": 0.2246,
+            "r2": 0.1888,
+            "mape_nonzero_pct": 20.03,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.1028
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 15.1243,
+            "rmse": 22.509,
+            "wape": 0.2545,
+            "r2": 0.0588,
+            "mape_nonzero_pct": 23.16,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.0946
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 15.9804,
+            "rmse": 21.5494,
+            "wape": 0.269,
+            "r2": 0.1373,
+            "mape_nonzero_pct": 19.57,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.0717
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 9.6299,
+            "rmse": 15.3286,
+            "wape": 0.1621,
+            "r2": 0.5635,
+            "mape_nonzero_pct": 12.89,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.4893
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 9.6362,
+            "rmse": 15.3029,
+            "wape": 0.1622,
+            "r2": 0.565,
+            "mape_nonzero_pct": 12.8,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.1119
+          }
+        }
+      },
+      "assignment_slots": {
+        "8": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 2.707,
+            "rmse": 4.4057,
+            "wape": 0.3532,
+            "r2": 0.6967,
+            "mape_nonzero_pct": 35.74,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 3.1111,
+            "rmse": 4.6446,
+            "wape": 0.4059,
+            "r2": 0.6629,
+            "mape_nonzero_pct": 43.38,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0173
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 2.2794,
+            "rmse": 3.328,
+            "wape": 0.2974,
+            "r2": 0.827,
+            "mape_nonzero_pct": 30.9,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0333
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 1.1757,
+            "rmse": 2.2162,
+            "wape": 0.1534,
+            "r2": 0.9233,
+            "mape_nonzero_pct": 14.58,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0226
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 1.1872,
+            "rmse": 2.2576,
+            "wape": 0.1549,
+            "r2": 0.9204,
+            "mape_nonzero_pct": 14.63,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0243
+          }
+        },
+        "16": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 2.9428,
+            "rmse": 4.4244,
+            "wape": 0.3844,
+            "r2": 0.6928,
+            "mape_nonzero_pct": 40.6,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": 0.0086
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 3.23,
+            "rmse": 4.752,
+            "wape": 0.4219,
+            "r2": 0.6456,
+            "mape_nonzero_pct": 45.29,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0086
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 2.3012,
+            "rmse": 3.3608,
+            "wape": 0.3006,
+            "r2": 0.8228,
+            "mape_nonzero_pct": 31.3,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0247
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 1.2971,
+            "rmse": 2.3268,
+            "wape": 0.1694,
+            "r2": 0.915,
+            "mape_nonzero_pct": 17.58,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.023
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 1.2819,
+            "rmse": 2.3049,
+            "wape": 0.1674,
+            "r2": 0.9166,
+            "mape_nonzero_pct": 17.14,
+            "mape_excluded_zero_targets": 248,
+            "mean_signed_error": -0.0317
+          }
+        },
+        "24": {
+          "PrevShiftPersistence": {
+            "n_observations": 2430,
+            "mae": 1.7955,
+            "rmse": 3.2448,
+            "wape": 0.2346,
+            "r2": 0.8351,
+            "mape_nonzero_pct": 25.51,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": 0.0111
+          },
+          "SeasonalNaive24h": {
+            "n_observations": 2430,
+            "mae": 2.1066,
+            "rmse": 3.6513,
+            "wape": 0.2752,
+            "r2": 0.7912,
+            "mape_nonzero_pct": 30.41,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0062
+          },
+          "HistoricalShiftAverage": {
+            "n_observations": 2430,
+            "mae": 2.3284,
+            "rmse": 3.3953,
+            "wape": 0.3042,
+            "r2": 0.8195,
+            "mape_nonzero_pct": 31.64,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0222
+          },
+          "RandomForest": {
+            "n_observations": 2430,
+            "mae": 1.3658,
+            "rmse": 2.4407,
+            "wape": 0.1785,
+            "r2": 0.9067,
+            "mape_nonzero_pct": 18.62,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0169
+          },
+          "XGBoost": {
+            "n_observations": 2430,
+            "mae": 1.3914,
+            "rmse": 2.4496,
+            "wape": 0.1818,
+            "r2": 0.906,
+            "mape_nonzero_pct": 19.05,
+            "mape_excluded_zero_targets": 249,
+            "mean_signed_error": -0.0407
+          }
+        }
+      }
+    }
+  }
+}

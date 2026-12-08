@@ -1,0 +1,34 @@
+# Cross-Team Integration Contract Approval Checklist (`contract_approval_checklist.md`)
+
+All 20 integration contract dimensions below require explicit review and joint sign-off across **Member 1 (Agents)**, **Member 2 (ML/Optimization/SimPy)**, and **Member 3 (Backend/PostgreSQL/UI)** before modifying shared `contracts/api_contracts.json` or `contracts/data_schema.json`.
+
+**Legend:**
+- `Confirmed by existing evidence`: Observed matching across `origin/feature/agents`, `origin/feature/fullstack`, and `feature/intelligence`.
+- `Proposed`: Newly specified cleanly by Member 2 in `proposed_api_contracts.json` / `proposed_data_schema.json`, pending peer review.
+- `Conflicting`: Observed discrepancy across existing branch schemas or provider adapters requiring explicit reconciliation.
+- `Pending approval`: Policy, deployment, or schema decision awaiting formal sign-off from all three members.
+
+---
+
+| # | Integration Dimension | Status | Evidence & Notes for Sign-Off |
+| :--- | :--- | :--- | :--- |
+| 1 | **Department Identifiers** | `Confirmed by existing evidence` | Codes `ER`, `MED`, `ICU`, `SURG`, `PED` match across `seed.py`, `agents/tools/mock_forecast_provider.py`, and `datasets/generate_data.py`. |
+| 2 | **Patient & Resource IDs** | `Proposed` | `bed_number` (`ER-101`), `employee_code`, `asset_tag`, `sku` (`SUP-GLV-001`) are **Confirmed** in `backend/database/models.py`; synthetic `patient_id` & `request_id` strings (`PAT-*`, `REQ-*`) are **Proposed** (no patient table in DB yet). |
+| 3 | **Operational Database Schema** | `Conflicting` / `Pending approval` | Current 7 tables (`departments`, `beds`, `staff_members`, `equipment_items`, `inventory_items`, `approval_actions`, `audit_logs`) confirmed; DB lacks `equipment_type`, `is_portable`, `qualifications`, `max_weekly_hours`, `ward_type` sync, and **all historical tables** required for forecasting lags. |
+| 4 | **Forecast History Requirements** | `Pending approval` | Member 2 requires `169` continuous UTC hourly rows (`bed`/`admission`), `168h` shift+occupancy history (`staff`), and `31` daily UTC rows (`inventory`). DB retention tables or ingestion pipeline must be approved. |
+| 5 | **Forecast Horizons** | `Conflicting` | Member 2 supports `{1, 6, 12, 24}`h (bed/adm), `{8, 16, 24}`h (staff), and `{1, 3, 7}`d (inventory); Member 1 `BedForecastRequest` restricts `1..24`h (`{6,12,24}` in mocks); Member 3 UI mocks display 7-day bed trend series. |
+| 6 | **Pydantic Input / Output Models** | `Conflicting` | Member 1 (`agents/core/*.py`), Member 2 (`intelligence/optimization/schemas.py`, `intelligence/simulation/schemas.py`), and Member 3 (`backend/schemas/*.py`) maintain independent Pydantic v2 models pending convergence in `contracts/`. |
+| 7 | **Tool Function Signatures** | `Conflicting` | Master Plan illustrated 2-arg `predict_bed_demand(department, hours)`; actual safe Member 2 signature enforces keyword-only live `operational_state`, `history_df`, `issue_timestamp`. Member 1 `ForecastProvider` uses `BedForecastRequest` wrapper -> requires thin Member 1 adapter. |
+| 8 | **JSON Field Names** | `Conflicting` | Member 1 `BedForecastResult` requires `predicted_additional_demand` & `assumed_departures=0`; Member 2 outputs `predicted_occupied_beds`, `predicted_unmet_bed_demand`, `predicted_shortage`, and `predicted_additional_demand_proxy`. `StaffForecastResult` expects `role_requirements: list` while Member 2 takes single `(dept, role, shift)` per call. |
+| 9 | **Resource Status Enums** | `Confirmed by existing evidence` | Beds (`available, occupied, reserved, maintenance`), Staff (`available, on_duty, busy, off_duty, on_leave`), Equipment (`available, in_use, maintenance, reserved`) match across `backend/database/models.py`, `agents/core/enums.py`, and `intelligence/optimization/schemas.py`. |
+| 10 | **Staff Qualifications** | `Proposed` | Normalized lowercase strings (`["acls", "icu_cert", "triage"]`) populated in `staff_members.csv`; omitted in `backend/database/models.py`. |
+| 11 | **Weekly Working-Hour Limits** | `Proposed` | Member 2 enforces integer-scaled `48.0h` synthetic weekly limit (plus historical `56h` exclusion check) configurable via `OptimizationPolicyConfig`. Requires clinical/HR policy sign-off. |
+| 12 | **Rest-Period Requirements** | `Proposed` | Member 2 enforces minimum rest gap (`min_rest_hours_between_shifts`, e.g., `12.0h` in `build_simulation_policy`) across existing and proposed shifts. Requires joint approval. |
+| 13 | **Ward Compatibility** | `Proposed` | `bed_compatibility_rules` mapping (`ER -> [emergency, general]`, `SURG -> [surgical, general]`, `PED -> [pediatric]`, `ICU -> [icu]`, `MED -> [general]`) requires explicit clinical approval via `OptimizationPolicyConfig`. |
+| 14 | **Emergency Priority Semantics** | `Proposed` | Tiers `critical (10) > urgent (5) > standard (2) > scheduled (1)` plus atomic emergency bundles (`EmergencyResourceRequest`) verified cleanly; clinical triage weight sign-off pending. |
+| 15 | **Partial vs Strict Fulfillment** | `Conflicting` | Member 1 `OptimizationResult` (`agents/core/planning_models.py`) rejects partial fulfillment (`covered_shortage` must equal `0` or `requested_shortage`), whereas Member 2 supports explicit `"partial"` mode with unallocated tracking. |
+| 16 | **Snapshot Freshness** | `Confirmed` (pattern) / `Pending approval` (thresholds) | Member 1 checks `captured_at <= now` & `generated_at >= captured_at`; Member 2 checks `2.0h` (bed/adm), `8.0h` (staff), `1.0d` (inv), and `60.0` min (`max_snapshot_staleness_mins` in optimization). Joint TTLs need approval. |
+| 17 | **Error Handling** | `Proposed` | Member 2 typed exceptions and `solver_status` / `fulfillment_status` distinctions documented in [`error_reference.md`](error_reference.md). Backend HTTP mapping pending Member 3 sign-off. |
+| 18 | **Approval & Execution Boundaries** | `Confirmed` (principle) / `Conflicting` (payloads) | `executable=False`, `requires_human_approval=True`, and `approval_service.py` DB revalidation are agreed. However, `approval_service.py` currently only revalidates `"bed_reallocation_proposal"` (`bed_number`, `target_status`), not staff, equipment, or multi-resource plans. |
+| 19 | **Metric Definitions** | `Proposed` | Right-censored queue waits separated from admitted waits, continuous time-weighted utilization integrals (`0.0` min conservation error), and E2E vs solver-only latency documented in `simulation/README.md` & `corrected_evaluation_report.md`. |
+| 20 | **Dependency & Model Artifact Deployment** | `Pending approval` | `intelligence/requirements-intelligence.txt` is verified compatible offline with `requirements.txt` (`139` packages on Python `3.12.16`); `.ubj`/`.joblib` model binaries remain Git-ignored (`reproduce_artifacts.py` provided). Deployment artifact bundling strategy (train on build vs S3/volume mount) requires team sign-off. |

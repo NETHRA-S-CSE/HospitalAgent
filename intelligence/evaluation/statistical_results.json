@@ -1,0 +1,4006 @@
+{
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 2026,
+  "confidence_level": 0.95,
+  "statistical_comparisons": {
+    "main_24h::bed_shortage": {
+      "experiment_group": "main_24h",
+      "scenario_name": "bed_shortage",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.2674,
+          "std": 0.0382,
+          "median": 0.2777,
+          "min": 0.2048,
+          "max": 0.3077,
+          "iqr": 0.0622
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.2713,
+          "std": 0.029,
+          "median": 0.2654,
+          "min": 0.2289,
+          "max": 0.3077,
+          "iqr": 0.0462
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0039,
+          "std": 0.0144,
+          "median": 0.0,
+          "min": -0.0282,
+          "max": 0.0241,
+          "iqr": 0.0141
+        },
+        "ci_95_mean_diff_low": -0.0048,
+        "ci_95_mean_diff_high": 0.0116,
+        "relative_improvement_pct": 1.4735,
+        "percentage_point_change": 0.394
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 103.3487,
+          "std": 40.6799,
+          "median": 103.861,
+          "min": 48.586,
+          "max": 200.348,
+          "iqr": 32.9348
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 83.8412,
+          "std": 41.3853,
+          "median": 70.2865,
+          "min": 32.185,
+          "max": 159.186,
+          "iqr": 55.1938
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -19.5075,
+          "std": 35.2648,
+          "median": -25.059,
+          "min": -80.819,
+          "max": 47.78,
+          "iqr": 33.8613
+        },
+        "ci_95_mean_diff_low": -40.3581,
+        "ci_95_mean_diff_high": 1.614,
+        "relative_improvement_pct": 18.8754,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 406.0982,
+          "std": 51.6272,
+          "median": 409.332,
+          "min": 334.911,
+          "max": 488.953,
+          "iqr": 80.4207
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 406.891,
+          "std": 49.6717,
+          "median": 408.193,
+          "min": 333.493,
+          "max": 487.166,
+          "iqr": 74.5272
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.7928,
+          "std": 5.4791,
+          "median": -1.3715,
+          "min": -4.396,
+          "max": 14.609,
+          "iqr": 4.0843
+        },
+        "ci_95_mean_diff_low": -1.8627,
+        "ci_95_mean_diff_high": 4.4646,
+        "relative_improvement_pct": -0.1952,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 19.5309,
+          "std": 3.5769,
+          "median": 18.6795,
+          "min": 15.1175,
+          "max": 26.0481,
+          "iqr": 3.3661
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 19.5727,
+          "std": 3.5317,
+          "median": 18.8492,
+          "min": 15.0535,
+          "max": 25.7947,
+          "iqr": 3.2945
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0418,
+          "std": 0.2725,
+          "median": -0.0633,
+          "min": -0.2534,
+          "max": 0.7204,
+          "iqr": 0.18
+        },
+        "ci_95_mean_diff_low": -0.0902,
+        "ci_95_mean_diff_high": 0.224,
+        "relative_improvement_pct": -0.2143,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 97.165,
+          "std": 0.8446,
+          "median": 97.36,
+          "min": 95.32,
+          "max": 98.46,
+          "iqr": 0.44
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 97.146,
+          "std": 0.8388,
+          "median": 97.265,
+          "min": 95.32,
+          "max": 98.46,
+          "iqr": 0.44
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.019,
+          "std": 0.0601,
+          "median": 0.0,
+          "min": -0.19,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.057,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -0.0196,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 1816.6791,
+          "std": 222.3124,
+          "median": 1746.8675,
+          "min": 1442.913,
+          "max": 2114.511,
+          "iqr": 339.2175
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 2134.7084,
+          "std": 374.4255,
+          "median": 2076.748,
+          "min": 1373.661,
+          "max": 2742.879,
+          "iqr": 403.313
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 318.0293,
+          "std": 188.6246,
+          "median": 319.4305,
+          "min": -69.252,
+          "max": 716.466,
+          "iqr": 63.9165
+        },
+        "ci_95_mean_diff_low": 204.8523,
+        "ci_95_mean_diff_high": 428.553,
+        "relative_improvement_pct": -17.5061,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::capacity_expansion": {
+      "experiment_group": "main_24h",
+      "scenario_name": "capacity_expansion",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.4656,
+          "std": 0.0578,
+          "median": 0.4471,
+          "min": 0.3774,
+          "max": 0.5495,
+          "iqr": 0.0909
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.4648,
+          "std": 0.0625,
+          "median": 0.4471,
+          "min": 0.3774,
+          "max": 0.5506,
+          "iqr": 0.0898
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0008,
+          "std": 0.0165,
+          "median": 0.0,
+          "min": -0.0385,
+          "max": 0.0225,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.0108,
+        "ci_95_mean_diff_high": 0.0086,
+        "relative_improvement_pct": -0.174,
+        "percentage_point_change": -0.081
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 70.7952,
+          "std": 49.118,
+          "median": 72.1185,
+          "min": 5.111,
+          "max": 166.628,
+          "iqr": 69.3222
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 59.1852,
+          "std": 35.6049,
+          "median": 62.735,
+          "min": 5.111,
+          "max": 112.78,
+          "iqr": 43.0963
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -11.61,
+          "std": 19.0249,
+          "median": -3.806,
+          "min": -53.848,
+          "max": 6.687,
+          "iqr": 21.913
+        },
+        "ci_95_mean_diff_low": -23.5608,
+        "ci_95_mean_diff_high": -1.4516,
+        "relative_improvement_pct": 16.3994,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 287.7634,
+          "std": 39.0917,
+          "median": 284.61,
+          "min": 242.569,
+          "max": 350.993,
+          "iqr": 67.9047
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 287.3342,
+          "std": 37.6218,
+          "median": 284.367,
+          "min": 242.569,
+          "max": 348.003,
+          "iqr": 61.446
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.4292,
+          "std": 3.672,
+          "median": -0.243,
+          "min": -7.519,
+          "max": 5.879,
+          "iqr": 1.824
+        },
+        "ci_95_mean_diff_low": -2.6336,
+        "ci_95_mean_diff_high": 1.6808,
+        "relative_improvement_pct": 0.1492,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 20.2582,
+          "std": 3.6389,
+          "median": 20.6377,
+          "min": 15.4732,
+          "max": 25.837,
+          "iqr": 6.26
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 20.2226,
+          "std": 3.5276,
+          "median": 20.59,
+          "min": 15.8448,
+          "max": 25.6169,
+          "iqr": 6.2869
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0356,
+          "std": 0.2572,
+          "median": -0.0176,
+          "min": -0.5535,
+          "max": 0.3716,
+          "iqr": 0.1159
+        },
+        "ci_95_mean_diff_low": -0.1932,
+        "ci_95_mean_diff_high": 0.1089,
+        "relative_improvement_pct": 0.1757,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 79.71,
+          "std": 1.4976,
+          "median": 79.745,
+          "min": 77.33,
+          "max": 81.59,
+          "iqr": 1.735
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 79.712,
+          "std": 1.5012,
+          "median": 79.75,
+          "min": 77.24,
+          "max": 81.59,
+          "iqr": 1.7275
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.002,
+          "std": 0.0394,
+          "median": 0.0,
+          "min": -0.09,
+          "max": 0.07,
+          "iqr": 0.0075
+        },
+        "ci_95_mean_diff_low": -0.022,
+        "ci_95_mean_diff_high": 0.024,
+        "relative_improvement_pct": 0.0025,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 3274.0666,
+          "std": 257.4635,
+          "median": 3267.2305,
+          "min": 2748.379,
+          "max": 3673.351,
+          "iqr": 305.6968
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 6234.9809,
+          "std": 801.561,
+          "median": 6454.424,
+          "min": 4127.139,
+          "max": 6935.585,
+          "iqr": 598.0392
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2960.9143,
+          "std": 783.5858,
+          "median": 3181.406,
+          "min": 1032.792,
+          "max": 3848.907,
+          "iqr": 712.2687
+        },
+        "ci_95_mean_diff_low": 2435.0001,
+        "ci_95_mean_diff_high": 3365.116,
+        "relative_improvement_pct": -90.4354,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::combined_crisis": {
+      "experiment_group": "main_24h",
+      "scenario_name": "combined_crisis",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.2743,
+          "std": 0.0521,
+          "median": 0.2682,
+          "min": 0.181,
+          "max": 0.3474,
+          "iqr": 0.0655
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.2807,
+          "std": 0.0558,
+          "median": 0.27,
+          "min": 0.2,
+          "max": 0.3711,
+          "iqr": 0.0452
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0064,
+          "std": 0.0148,
+          "median": 0.0048,
+          "min": -0.0182,
+          "max": 0.0309,
+          "iqr": 0.017
+        },
+        "ci_95_mean_diff_low": -0.0024,
+        "ci_95_mean_diff_high": 0.0153,
+        "relative_improvement_pct": 2.3328,
+        "percentage_point_change": 0.64
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 89.1692,
+          "std": 38.0852,
+          "median": 99.4275,
+          "min": 27.094,
+          "max": 128.06,
+          "iqr": 69.087
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 88.7717,
+          "std": 30.0991,
+          "median": 98.601,
+          "min": 33.595,
+          "max": 137.676,
+          "iqr": 39.5337
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.3975,
+          "std": 28.698,
+          "median": -2.918,
+          "min": -43.691,
+          "max": 50.075,
+          "iqr": 37.4997
+        },
+        "ci_95_mean_diff_low": -16.6024,
+        "ci_95_mean_diff_high": 16.6169,
+        "relative_improvement_pct": 0.4458,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 413.8185,
+          "std": 55.619,
+          "median": 427.736,
+          "min": 319.561,
+          "max": 484.886,
+          "iqr": 51.4075
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 413.563,
+          "std": 57.7698,
+          "median": 429.095,
+          "min": 315.235,
+          "max": 484.452,
+          "iqr": 55.4185
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.2555,
+          "std": 6.7367,
+          "median": -0.4365,
+          "min": -7.402,
+          "max": 16.943,
+          "iqr": 4.667
+        },
+        "ci_95_mean_diff_low": -3.5962,
+        "ci_95_mean_diff_high": 4.4781,
+        "relative_improvement_pct": 0.0617,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 29.5593,
+          "std": 4.7153,
+          "median": 30.5607,
+          "min": 21.526,
+          "max": 35.3563,
+          "iqr": 4.261
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 29.5515,
+          "std": 4.9009,
+          "median": 30.6512,
+          "min": 21.2021,
+          "max": 35.3247,
+          "iqr": 4.7636
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0078,
+          "std": 0.5036,
+          "median": -0.0296,
+          "min": -0.5346,
+          "max": 1.2943,
+          "iqr": 0.3261
+        },
+        "ci_95_mean_diff_low": -0.2513,
+        "ci_95_mean_diff_high": 0.3438,
+        "relative_improvement_pct": 0.0264,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 85.196,
+          "std": 1.9168,
+          "median": 84.685,
+          "min": 82.89,
+          "max": 88.57,
+          "iqr": 2.8925
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 85.169,
+          "std": 1.8432,
+          "median": 84.735,
+          "min": 82.97,
+          "max": 88.57,
+          "iqr": 2.945
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.027,
+          "std": 0.1901,
+          "median": 0.0,
+          "min": -0.55,
+          "max": 0.1,
+          "iqr": 0.0875
+        },
+        "ci_95_mean_diff_low": -0.155,
+        "ci_95_mean_diff_high": 0.054,
+        "relative_improvement_pct": -0.0317,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 3085.4427,
+          "std": 317.8621,
+          "median": 3150.7875,
+          "min": 2586.531,
+          "max": 3602.73,
+          "iqr": 414.5725
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 4911.3984,
+          "std": 1062.2577,
+          "median": 4912.2365,
+          "min": 3337.406,
+          "max": 6738.016,
+          "iqr": 1244.5712
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 1825.9557,
+          "std": 802.794,
+          "median": 1622.084,
+          "min": 750.875,
+          "max": 3135.286,
+          "iqr": 1061.7228
+        },
+        "ci_95_mean_diff_low": 1363.6134,
+        "ci_95_mean_diff_high": 2319.1591,
+        "relative_improvement_pct": -59.1797,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::emergency_surge": {
+      "experiment_group": "main_24h",
+      "scenario_name": "emergency_surge",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.347,
+          "std": 0.0809,
+          "median": 0.3366,
+          "min": 0.2264,
+          "max": 0.4796,
+          "iqr": 0.1055
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.3597,
+          "std": 0.0593,
+          "median": 0.3414,
+          "min": 0.2885,
+          "max": 0.4796,
+          "iqr": 0.0718
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0127,
+          "std": 0.0286,
+          "median": 0.0096,
+          "min": -0.033,
+          "max": 0.0661,
+          "iqr": 0.0236
+        },
+        "ci_95_mean_diff_low": -0.004,
+        "ci_95_mean_diff_high": 0.0308,
+        "relative_improvement_pct": 3.6685,
+        "percentage_point_change": 1.273
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 63.6787,
+          "std": 25.1566,
+          "median": 64.926,
+          "min": 25.61,
+          "max": 116.029,
+          "iqr": 25.261
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 80.3201,
+          "std": 39.9538,
+          "median": 71.535,
+          "min": 43.035,
+          "max": 159.059,
+          "iqr": 43.947
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 16.6414,
+          "std": 32.9979,
+          "median": 3.0425,
+          "min": -31.946,
+          "max": 69.646,
+          "iqr": 43.182
+        },
+        "ci_95_mean_diff_low": -1.3936,
+        "ci_95_mean_diff_high": 37.4837,
+        "relative_improvement_pct": -26.1334,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 355.2715,
+          "std": 47.3293,
+          "median": 351.3185,
+          "min": 296.129,
+          "max": 437.899,
+          "iqr": 73.713
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 354.5631,
+          "std": 40.4824,
+          "median": 350.425,
+          "min": 301.632,
+          "max": 435.342,
+          "iqr": 46.8827
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.7084,
+          "std": 12.4088,
+          "median": -1.522,
+          "min": -20.963,
+          "max": 28.527,
+          "iqr": 5.257
+        },
+        "ci_95_mean_diff_low": -7.6624,
+        "ci_95_mean_diff_high": 7.6712,
+        "relative_improvement_pct": 0.1994,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 25.0088,
+          "std": 4.4324,
+          "median": 25.4933,
+          "min": 18.7137,
+          "max": 32.2342,
+          "iqr": 7.1245
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 24.9271,
+          "std": 3.8934,
+          "median": 25.3056,
+          "min": 20.5165,
+          "max": 32.046,
+          "iqr": 5.8362
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0818,
+          "std": 0.8343,
+          "median": -0.1092,
+          "min": -1.543,
+          "max": 1.8028,
+          "iqr": 0.3762
+        },
+        "ci_95_mean_diff_low": -0.5645,
+        "ci_95_mean_diff_high": 0.4678,
+        "relative_improvement_pct": 0.3271,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 81.95,
+          "std": 1.9921,
+          "median": 81.785,
+          "min": 78.81,
+          "max": 84.65,
+          "iqr": 2.08
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 81.959,
+          "std": 1.8329,
+          "median": 81.785,
+          "min": 78.94,
+          "max": 84.62,
+          "iqr": 1.9525
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.009,
+          "std": 0.3109,
+          "median": 0.0,
+          "min": -0.69,
+          "max": 0.58,
+          "iqr": 0.14
+        },
+        "ci_95_mean_diff_low": -0.196,
+        "ci_95_mean_diff_high": 0.186,
+        "relative_improvement_pct": 0.011,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 3145.5558,
+          "std": 528.5609,
+          "median": 2951.008,
+          "min": 2476.141,
+          "max": 4033.984,
+          "iqr": 683.0322
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 6116.2292,
+          "std": 1311.6165,
+          "median": 5967.2105,
+          "min": 3451.375,
+          "max": 8006.472,
+          "iqr": 1040.146
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2970.6734,
+          "std": 843.9941,
+          "median": 2982.2435,
+          "min": 975.234,
+          "max": 4122.665,
+          "iqr": 480.2898
+        },
+        "ci_95_mean_diff_low": 2417.7342,
+        "ci_95_mean_diff_high": 3427.2433,
+        "relative_improvement_pct": -94.4403,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::equipment_failure": {
+      "experiment_group": "main_24h",
+      "scenario_name": "equipment_failure",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.6246,
+          "std": 0.0875,
+          "median": 0.65,
+          "min": 0.4217,
+          "max": 0.7231,
+          "iqr": 0.0772
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.6197,
+          "std": 0.0905,
+          "median": 0.6443,
+          "min": 0.4096,
+          "max": 0.7231,
+          "iqr": 0.0837
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0049,
+          "std": 0.0119,
+          "median": 0.0,
+          "min": -0.0371,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.0123,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -0.7877,
+        "percentage_point_change": -0.492
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 44.7968,
+          "std": 37.1645,
+          "median": 32.3845,
+          "min": 14.191,
+          "max": 145.98,
+          "iqr": 9.0938
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 32.8416,
+          "std": 30.365,
+          "median": 26.096,
+          "min": 9.196,
+          "max": 116.735,
+          "iqr": 9.0393
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -11.9552,
+          "std": 9.0831,
+          "median": -10.519,
+          "min": -29.245,
+          "max": 0.225,
+          "iqr": 11.3395
+        },
+        "ci_95_mean_diff_low": -17.3568,
+        "ci_95_mean_diff_high": -6.8817,
+        "relative_improvement_pct": 26.6876,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 211.3183,
+          "std": 65.649,
+          "median": 206.5325,
+          "min": 120.853,
+          "max": 349.279,
+          "iqr": 75.688
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 213.5799,
+          "std": 65.1593,
+          "median": 209.2475,
+          "min": 120.853,
+          "max": 349.612,
+          "iqr": 69.7515
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2.2616,
+          "std": 5.2973,
+          "median": 0.811,
+          "min": -5.587,
+          "max": 14.671,
+          "iqr": 3.067
+        },
+        "ci_95_mean_diff_low": -0.6152,
+        "ci_95_mean_diff_high": 5.6036,
+        "relative_improvement_pct": -1.0702,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 10.3005,
+          "std": 4.0978,
+          "median": 9.8307,
+          "min": 5.4552,
+          "max": 20.132,
+          "iqr": 4.2032
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 10.4209,
+          "std": 4.1161,
+          "median": 9.8598,
+          "min": 5.4552,
+          "max": 20.1512,
+          "iqr": 3.9194
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.1204,
+          "std": 0.288,
+          "median": 0.0387,
+          "min": -0.2638,
+          "max": 0.8253,
+          "iqr": 0.1265
+        },
+        "ci_95_mean_diff_low": -0.0284,
+        "ci_95_mean_diff_high": 0.3033,
+        "relative_improvement_pct": -1.1688,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 82.419,
+          "std": 1.3863,
+          "median": 82.58,
+          "min": 80.22,
+          "max": 84.22,
+          "iqr": 2.1125
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 82.397,
+          "std": 1.3592,
+          "median": 82.58,
+          "min": 80.22,
+          "max": 84.22,
+          "iqr": 2.1175
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.022,
+          "std": 0.0735,
+          "median": 0.0,
+          "min": -0.23,
+          "max": 0.02,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.07,
+        "ci_95_mean_diff_high": 0.005,
+        "relative_improvement_pct": -0.0267,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2271.1489,
+          "std": 513.1579,
+          "median": 2067.894,
+          "min": 1812.224,
+          "max": 3552.089,
+          "iqr": 353.39
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 2845.5506,
+          "std": 681.9931,
+          "median": 2684.8635,
+          "min": 1889.897,
+          "max": 4055.465,
+          "iqr": 945.9033
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 574.4017,
+          "std": 325.269,
+          "median": 503.896,
+          "min": 77.673,
+          "max": 1204.285,
+          "iqr": 318.8165
+        },
+        "ci_95_mean_diff_low": 393.2902,
+        "ci_95_mean_diff_high": 778.4481,
+        "relative_improvement_pct": -25.2912,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::infeasible_resource_state": {
+      "experiment_group": "main_24h",
+      "scenario_name": "infeasible_resource_state",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.8123,
+          "std": 0.1494,
+          "median": 0.8611,
+          "min": 0.44,
+          "max": 0.9524,
+          "iqr": 0.1347
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.8123,
+          "std": 0.1494,
+          "median": 0.8611,
+          "min": 0.44,
+          "max": 0.9524,
+          "iqr": 0.1347
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": 0.0
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 1.4499,
+          "std": 2.2407,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 5.188,
+          "iqr": 2.817
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 1.4499,
+          "std": 2.2407,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 5.188,
+          "iqr": 2.817
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 138.5961,
+          "std": 56.3003,
+          "median": 130.0615,
+          "min": 67.143,
+          "max": 236.991,
+          "iqr": 29.8162
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 138.5961,
+          "std": 56.3003,
+          "median": 130.0615,
+          "min": 67.143,
+          "max": 236.991,
+          "iqr": 29.8162
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2.1717,
+          "std": 1.0362,
+          "median": 2.0783,
+          "min": 0.9792,
+          "max": 4.0979,
+          "iqr": 1.3443
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 2.1717,
+          "std": 1.0362,
+          "median": 2.0783,
+          "min": 0.9792,
+          "max": 4.0979,
+          "iqr": 1.3443
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 78.388,
+          "std": 1.0246,
+          "median": 78.445,
+          "min": 77.25,
+          "max": 79.75,
+          "iqr": 1.9575
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 78.388,
+          "std": 1.0246,
+          "median": 78.445,
+          "min": 77.25,
+          "max": 79.75,
+          "iqr": 1.9575
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 661.7336,
+          "std": 160.8089,
+          "median": 634.4715,
+          "min": 408.676,
+          "max": 943.417,
+          "iqr": 194.3467
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 615.2845,
+          "std": 160.5937,
+          "median": 564.966,
+          "min": 328.074,
+          "max": 893.426,
+          "iqr": 204.4455
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -46.4491,
+          "std": 48.9578,
+          "median": -31.6915,
+          "min": -130.486,
+          "max": 19.9,
+          "iqr": 48.0445
+        },
+        "ci_95_mean_diff_low": -77.0523,
+        "ci_95_mean_diff_high": -19.1553,
+        "relative_improvement_pct": 7.0193,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::inventory_shortage": {
+      "experiment_group": "main_24h",
+      "scenario_name": "inventory_shortage",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.6494,
+          "std": 0.0893,
+          "median": 0.6751,
+          "min": 0.4337,
+          "max": 0.7385,
+          "iqr": 0.0693
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.6486,
+          "std": 0.0937,
+          "median": 0.6663,
+          "min": 0.4337,
+          "max": 0.7538,
+          "iqr": 0.097
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0008,
+          "std": 0.016,
+          "median": 0.0,
+          "min": -0.037,
+          "max": 0.0159,
+          "iqr": 0.0106
+        },
+        "ci_95_mean_diff_low": -0.0107,
+        "ci_95_mean_diff_high": 0.0075,
+        "relative_improvement_pct": -0.1247,
+        "percentage_point_change": -0.081
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 37.2269,
+          "std": 16.1348,
+          "median": 33.8685,
+          "min": 15.14,
+          "max": 65.129,
+          "iqr": 13.455
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 26.041,
+          "std": 10.5603,
+          "median": 25.119,
+          "min": 8.768,
+          "max": 46.323,
+          "iqr": 7.9258
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -11.1859,
+          "std": 8.4366,
+          "median": -10.3965,
+          "min": -24.373,
+          "max": 0.22,
+          "iqr": 13.4435
+        },
+        "ci_95_mean_diff_low": -16.0586,
+        "ci_95_mean_diff_high": -6.3145,
+        "relative_improvement_pct": 30.0479,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 184.1639,
+          "std": 60.9105,
+          "median": 164.58,
+          "min": 109.13,
+          "max": 303.343,
+          "iqr": 74.4292
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 186.1694,
+          "std": 59.6994,
+          "median": 172.916,
+          "min": 108.739,
+          "max": 302.623,
+          "iqr": 66.3395
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2.0055,
+          "std": 5.0756,
+          "median": 0.25,
+          "min": -4.168,
+          "max": 13.517,
+          "iqr": 3.635
+        },
+        "ci_95_mean_diff_low": -0.7554,
+        "ci_95_mean_diff_high": 5.1512,
+        "relative_improvement_pct": -1.089,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 8.9447,
+          "std": 3.6042,
+          "median": 7.9347,
+          "min": 4.926,
+          "max": 17.4843,
+          "iqr": 3.693
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 9.0528,
+          "std": 3.5827,
+          "median": 8.0232,
+          "min": 4.9083,
+          "max": 17.4428,
+          "iqr": 3.6817
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.1081,
+          "std": 0.2756,
+          "median": 0.0108,
+          "min": -0.1968,
+          "max": 0.7603,
+          "iqr": 0.1605
+        },
+        "ci_95_mean_diff_low": -0.0364,
+        "ci_95_mean_diff_high": 0.2789,
+        "relative_improvement_pct": -1.2085,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 83.116,
+          "std": 1.4438,
+          "median": 83.23,
+          "min": 80.31,
+          "max": 85.58,
+          "iqr": 1.29
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 83.107,
+          "std": 1.434,
+          "median": 83.23,
+          "min": 80.31,
+          "max": 85.54,
+          "iqr": 1.2775
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.009,
+          "std": 0.0191,
+          "median": 0.0,
+          "min": -0.05,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.022,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -0.0108,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2023.7423,
+          "std": 333.0035,
+          "median": 2008.895,
+          "min": 1403.615,
+          "max": 2488.674,
+          "iqr": 475.3998
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 2348.542,
+          "std": 511.8789,
+          "median": 2310.0385,
+          "min": 1345.773,
+          "max": 3148.058,
+          "iqr": 628.3015
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 324.7997,
+          "std": 203.0128,
+          "median": 285.101,
+          "min": -57.842,
+          "max": 659.384,
+          "iqr": 230.907
+        },
+        "ci_95_mean_diff_low": 203.2308,
+        "ci_95_mean_diff_high": 444.7676,
+        "relative_improvement_pct": -16.0495,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::normal_operations": {
+      "experiment_group": "main_24h",
+      "scenario_name": "normal_operations",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.6586,
+          "std": 0.0752,
+          "median": 0.678,
+          "min": 0.494,
+          "max": 0.7385,
+          "iqr": 0.075
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.659,
+          "std": 0.0765,
+          "median": 0.6817,
+          "min": 0.506,
+          "max": 0.7385,
+          "iqr": 0.1012
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.0004,
+          "std": 0.0166,
+          "median": 0.0,
+          "min": -0.037,
+          "max": 0.0159,
+          "iqr": 0.0136
+        },
+        "ci_95_mean_diff_low": -0.01,
+        "ci_95_mean_diff_high": 0.0091,
+        "relative_improvement_pct": 0.0607,
+        "percentage_point_change": 0.04
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 38.0399,
+          "std": 19.8887,
+          "median": 29.847,
+          "min": 14.908,
+          "max": 81.47,
+          "iqr": 13.5335
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 29.6265,
+          "std": 21.1349,
+          "median": 23.819,
+          "min": 10.017,
+          "max": 85.745,
+          "iqr": 8.4238
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -8.4134,
+          "std": 9.0201,
+          "median": -7.1185,
+          "min": -24.373,
+          "max": 4.275,
+          "iqr": 8.498
+        },
+        "ci_95_mean_diff_low": -13.9114,
+        "ci_95_mean_diff_high": -3.2809,
+        "relative_improvement_pct": 22.1173,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 176.4414,
+          "std": 58.1418,
+          "median": 155.796,
+          "min": 103.366,
+          "max": 277.237,
+          "iqr": 78.758
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 178.4415,
+          "std": 56.7222,
+          "median": 156.0815,
+          "min": 103.366,
+          "max": 275.943,
+          "iqr": 71.3992
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2.0001,
+          "std": 5.3435,
+          "median": 0.25,
+          "min": -4.168,
+          "max": 13.517,
+          "iqr": 3.573
+        },
+        "ci_95_mean_diff_low": -0.8279,
+        "ci_95_mean_diff_high": 5.3485,
+        "relative_improvement_pct": -1.1336,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 8.5647,
+          "std": 3.3579,
+          "median": 7.448,
+          "min": 4.6658,
+          "max": 15.9796,
+          "iqr": 4.2425
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 8.6731,
+          "std": 3.3307,
+          "median": 7.6884,
+          "min": 4.6658,
+          "max": 15.9051,
+          "iqr": 4.3024
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.1085,
+          "std": 0.2898,
+          "median": 0.0108,
+          "min": -0.1968,
+          "max": 0.7603,
+          "iqr": 0.1535
+        },
+        "ci_95_mean_diff_low": -0.0422,
+        "ci_95_mean_diff_high": 0.2921,
+        "relative_improvement_pct": -1.2665,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 83.328,
+          "std": 1.4211,
+          "median": 83.37,
+          "min": 80.31,
+          "max": 85.58,
+          "iqr": 0.6175
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 83.322,
+          "std": 1.4127,
+          "median": 83.38,
+          "min": 80.31,
+          "max": 85.54,
+          "iqr": 0.5875
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.006,
+          "std": 0.019,
+          "median": 0.0,
+          "min": -0.04,
+          "max": 0.02,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.018,
+        "ci_95_mean_diff_high": 0.004,
+        "relative_improvement_pct": -0.0072,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2896.5249,
+          "std": 620.2945,
+          "median": 2593.23,
+          "min": 2217.636,
+          "max": 4116.097,
+          "iqr": 882.9285
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 3027.3013,
+          "std": 699.9556,
+          "median": 3138.2215,
+          "min": 1613.247,
+          "max": 3857.59,
+          "iqr": 959.3562
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 130.7764,
+          "std": 524.9923,
+          "median": 297.2685,
+          "min": -826.99,
+          "max": 919.68,
+          "iqr": 305.1922
+        },
+        "ci_95_mean_diff_low": -203.5519,
+        "ci_95_mean_diff_high": 421.46,
+        "relative_improvement_pct": -4.5149,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::prolonged_high_demand": {
+      "experiment_group": "main_24h",
+      "scenario_name": "prolonged_high_demand",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.4742,
+          "std": 0.081,
+          "median": 0.4616,
+          "min": 0.3455,
+          "max": 0.6023,
+          "iqr": 0.1145
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.4721,
+          "std": 0.0811,
+          "median": 0.4616,
+          "min": 0.3619,
+          "max": 0.6023,
+          "iqr": 0.112
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0021,
+          "std": 0.0116,
+          "median": 0.0,
+          "min": -0.0286,
+          "max": 0.0181,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.0096,
+        "ci_95_mean_diff_high": 0.0036,
+        "relative_improvement_pct": -0.4387,
+        "percentage_point_change": -0.208
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 53.5106,
+          "std": 32.8933,
+          "median": 45.9125,
+          "min": 5.194,
+          "max": 106.772,
+          "iqr": 48.8035
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 38.2315,
+          "std": 26.0751,
+          "median": 26.437,
+          "min": 4.449,
+          "max": 89.391,
+          "iqr": 33.4038
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -15.2791,
+          "std": 17.8039,
+          "median": -18.317,
+          "min": -50.948,
+          "max": 8.008,
+          "iqr": 24.8483
+        },
+        "ci_95_mean_diff_low": -26.0232,
+        "ci_95_mean_diff_high": -5.6875,
+        "relative_improvement_pct": 28.5534,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 249.7542,
+          "std": 54.2638,
+          "median": 256.8455,
+          "min": 181.214,
+          "max": 329.983,
+          "iqr": 92.7543
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 251.8038,
+          "std": 54.6135,
+          "median": 255.86,
+          "min": 186.136,
+          "max": 329.542,
+          "iqr": 95.2472
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2.0496,
+          "std": 3.0837,
+          "median": 1.8835,
+          "min": -3.689,
+          "max": 7.096,
+          "iqr": 3.8577
+        },
+        "ci_95_mean_diff_low": 0.2458,
+        "ci_95_mean_diff_high": 3.7949,
+        "relative_improvement_pct": -0.8206,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 16.7346,
+          "std": 4.9256,
+          "median": 15.299,
+          "min": 10.9484,
+          "max": 25.207,
+          "iqr": 8.2304
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 16.8667,
+          "std": 4.9405,
+          "median": 15.4749,
+          "min": 11.2457,
+          "max": 25.1734,
+          "iqr": 8.327
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.1321,
+          "std": 0.2097,
+          "median": 0.1216,
+          "min": -0.2562,
+          "max": 0.5027,
+          "iqr": 0.2418
+        },
+        "ci_95_mean_diff_low": 0.0102,
+        "ci_95_mean_diff_high": 0.2521,
+        "relative_improvement_pct": -0.7893,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 85.421,
+          "std": 1.4178,
+          "median": 85.425,
+          "min": 83.36,
+          "max": 87.19,
+          "iqr": 2.2575
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 85.393,
+          "std": 1.4203,
+          "median": 85.345,
+          "min": 83.36,
+          "max": 87.19,
+          "iqr": 2.2875
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.028,
+          "std": 0.0473,
+          "median": 0.0,
+          "min": -0.12,
+          "max": 0.0,
+          "iqr": 0.045
+        },
+        "ci_95_mean_diff_low": -0.058,
+        "ci_95_mean_diff_high": -0.006,
+        "relative_improvement_pct": -0.0328,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2661.8225,
+          "std": 259.918,
+          "median": 2678.198,
+          "min": 2251.126,
+          "max": 3056.773,
+          "iqr": 269.2502
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 3384.6257,
+          "std": 457.8363,
+          "median": 3307.6925,
+          "min": 2567.554,
+          "max": 4025.658,
+          "iqr": 647.6083
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 722.8032,
+          "std": 252.1473,
+          "median": 767.8495,
+          "min": 231.593,
+          "max": 1036.086,
+          "iqr": 334.332
+        },
+        "ci_95_mean_diff_low": 570.4753,
+        "ci_95_mean_diff_high": 863.123,
+        "relative_improvement_pct": -27.1544,
+        "percentage_point_change": null
+      }
+    },
+    "main_24h::staff_absence": {
+      "experiment_group": "main_24h",
+      "scenario_name": "staff_absence",
+      "horizon_hours": 24.0,
+      "n_completed_pairs": 10,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 0.6402,
+          "std": 0.0933,
+          "median": 0.6751,
+          "min": 0.4217,
+          "max": 0.7385,
+          "iqr": 0.0838
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 0.6395,
+          "std": 0.0945,
+          "median": 0.6663,
+          "min": 0.4217,
+          "max": 0.7385,
+          "iqr": 0.0944
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.0007,
+          "std": 0.0142,
+          "median": 0.0,
+          "min": -0.037,
+          "max": 0.0159,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.0097,
+        "ci_95_mean_diff_high": 0.006,
+        "relative_improvement_pct": -0.1093,
+        "percentage_point_change": -0.07
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 43.2482,
+          "std": 26.3828,
+          "median": 39.165,
+          "min": 13.895,
+          "max": 109.46,
+          "iqr": 17.3918
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 30.3322,
+          "std": 23.3416,
+          "median": 25.725,
+          "min": 9.005,
+          "max": 93.208,
+          "iqr": 10.855
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -12.916,
+          "std": 10.9354,
+          "median": -13.44,
+          "min": -29.237,
+          "max": 0.834,
+          "iqr": 16.891
+        },
+        "ci_95_mean_diff_low": -19.2412,
+        "ci_95_mean_diff_high": -6.3684,
+        "relative_improvement_pct": 29.8648,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 195.1755,
+          "std": 65.4575,
+          "median": 173.4665,
+          "min": 115.704,
+          "max": 328.903,
+          "iqr": 69.9457
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 197.1796,
+          "std": 64.2527,
+          "median": 180.0515,
+          "min": 115.704,
+          "max": 327.823,
+          "iqr": 68.0645
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 2.0041,
+          "std": 4.5744,
+          "median": 1.075,
+          "min": -4.168,
+          "max": 11.542,
+          "iqr": 3.8778
+        },
+        "ci_95_mean_diff_low": -0.5236,
+        "ci_95_mean_diff_high": 4.7917,
+        "relative_improvement_pct": -1.0268,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 9.4778,
+          "std": 3.8993,
+          "median": 8.1165,
+          "min": 5.2227,
+          "max": 18.9576,
+          "iqr": 3.9314
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 9.5827,
+          "std": 3.8656,
+          "median": 8.205,
+          "min": 5.2227,
+          "max": 18.8953,
+          "iqr": 3.9154
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 0.1049,
+          "std": 0.2462,
+          "median": 0.0487,
+          "min": -0.1968,
+          "max": 0.6493,
+          "iqr": 0.1727
+        },
+        "ci_95_mean_diff_low": -0.0284,
+        "ci_95_mean_diff_high": 0.2573,
+        "relative_improvement_pct": -1.1066,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 82.768,
+          "std": 1.4823,
+          "median": 82.83,
+          "min": 80.22,
+          "max": 85.12,
+          "iqr": 1.7475
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 82.761,
+          "std": 1.4695,
+          "median": 82.83,
+          "min": 80.22,
+          "max": 85.08,
+          "iqr": 1.71
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": -0.007,
+          "std": 0.0211,
+          "median": 0.0,
+          "min": -0.05,
+          "max": 0.02,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": -0.021,
+        "ci_95_mean_diff_high": 0.004,
+        "relative_improvement_pct": -0.0085,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 10,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 10,
+          "mean": 2022.4765,
+          "std": 267.0095,
+          "median": 1897.7785,
+          "min": 1745.326,
+          "max": 2512.949,
+          "iqr": 382.161
+        },
+        "optimized": {
+          "n": 10,
+          "mean": 2393.8932,
+          "std": 392.788,
+          "median": 2317.638,
+          "min": 1797.351,
+          "max": 2964.058,
+          "iqr": 599.9253
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 10,
+          "mean": 371.4167,
+          "std": 170.7874,
+          "median": 386.297,
+          "min": 46.914,
+          "max": 639.856,
+          "iqr": 105.022
+        },
+        "ci_95_mean_diff_low": 269.8456,
+        "ci_95_mean_diff_high": 469.263,
+        "relative_improvement_pct": -18.3645,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_168h::combined_crisis": {
+      "experiment_group": "multiday_168h",
+      "scenario_name": "combined_crisis",
+      "horizon_hours": 168.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.1299,
+          "std": 0.0259,
+          "median": 0.1431,
+          "min": 0.1,
+          "max": 0.1465,
+          "iqr": 0.0232
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.1299,
+          "std": 0.0259,
+          "median": 0.1431,
+          "min": 0.1,
+          "max": 0.1465,
+          "iqr": 0.0232
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": 0.0
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1411.8377,
+          "std": 401.1058,
+          "median": 1571.008,
+          "min": 955.577,
+          "max": 1708.928,
+          "iqr": 376.6755
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1393.9727,
+          "std": 481.7339,
+          "median": 1578.048,
+          "min": 847.342,
+          "max": 1756.528,
+          "iqr": 454.593
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -17.865,
+          "std": 80.8476,
+          "median": 7.04,
+          "min": -108.235,
+          "max": 47.6,
+          "iqr": 77.9175
+        },
+        "ci_95_mean_diff_low": -108.235,
+        "ci_95_mean_diff_high": 47.6,
+        "relative_improvement_pct": 1.2654,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 4291.6693,
+          "std": 120.4271,
+          "median": 4242.088,
+          "min": 4203.948,
+          "max": 4428.972,
+          "iqr": 112.512
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 4290.8383,
+          "std": 111.4465,
+          "median": 4243.447,
+          "min": 4210.92,
+          "max": 4418.148,
+          "iqr": 103.614
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.831,
+          "std": 9.0979,
+          "median": 1.359,
+          "min": -10.824,
+          "max": 6.972,
+          "iqr": 8.898
+        },
+        "ci_95_mean_diff_low": -10.824,
+        "ci_95_mean_diff_high": 6.972,
+        "relative_improvement_pct": 0.0194,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 223.3078,
+          "std": 9.4096,
+          "median": 224.0849,
+          "min": 213.5338,
+          "max": 232.3048,
+          "iqr": 9.3855
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 223.2682,
+          "std": 9.2485,
+          "median": 223.5373,
+          "min": 213.888,
+          "max": 232.3792,
+          "iqr": 9.2456
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.0397,
+          "std": 0.4616,
+          "median": 0.0744,
+          "min": -0.5476,
+          "max": 0.3542,
+          "iqr": 0.4509
+        },
+        "ci_95_mean_diff_low": -0.5476,
+        "ci_95_mean_diff_high": 0.3542,
+        "relative_improvement_pct": 0.0178,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 83.8467,
+          "std": 2.0352,
+          "median": 83.81,
+          "min": 81.83,
+          "max": 85.9,
+          "iqr": 2.035
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 83.8467,
+          "std": 2.0352,
+          "median": 83.81,
+          "min": 81.83,
+          "max": 85.9,
+          "iqr": 2.035
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 11614.541,
+          "std": 812.7076,
+          "median": 11314.468,
+          "min": 10994.538,
+          "max": 12534.617,
+          "iqr": 770.0395
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 31022.4243,
+          "std": 164.4825,
+          "median": 31016.595,
+          "min": 30860.934,
+          "max": 31189.744,
+          "iqr": 164.405
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 19407.8833,
+          "std": 968.5665,
+          "median": 19702.127,
+          "min": 18326.317,
+          "max": 20195.206,
+          "iqr": 934.4445
+        },
+        "ci_95_mean_diff_low": 18326.317,
+        "ci_95_mean_diff_high": 20195.206,
+        "relative_improvement_pct": -167.0999,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_168h::emergency_surge": {
+      "experiment_group": "multiday_168h",
+      "scenario_name": "emergency_surge",
+      "horizon_hours": 168.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.1136,
+          "std": 0.0183,
+          "median": 0.1091,
+          "min": 0.098,
+          "max": 0.1337,
+          "iqr": 0.0179
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.1136,
+          "std": 0.0183,
+          "median": 0.1091,
+          "min": 0.098,
+          "max": 0.1337,
+          "iqr": 0.0179
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": 0.0
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 607.799,
+          "std": 145.0325,
+          "median": 618.366,
+          "min": 457.772,
+          "max": 747.259,
+          "iqr": 144.7435
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 626.8033,
+          "std": 84.8332,
+          "median": 667.457,
+          "min": 529.294,
+          "max": 683.659,
+          "iqr": 77.1825
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 19.0043,
+          "std": 72.4113,
+          "median": 49.091,
+          "min": -63.6,
+          "max": 71.522,
+          "iqr": 67.561
+        },
+        "ci_95_mean_diff_low": -63.6,
+        "ci_95_mean_diff_high": 71.522,
+        "relative_improvement_pct": -3.1267,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 4304.4903,
+          "std": 252.0872,
+          "median": 4428.128,
+          "min": 4014.454,
+          "max": 4470.889,
+          "iqr": 228.2175
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 4307.3853,
+          "std": 246.9044,
+          "median": 4421.893,
+          "min": 4024.017,
+          "max": 4476.246,
+          "iqr": 226.1145
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 2.895,
+          "std": 8.1817,
+          "median": 5.357,
+          "min": -6.235,
+          "max": 9.563,
+          "iqr": 7.899
+        },
+        "ci_95_mean_diff_low": -6.235,
+        "ci_95_mean_diff_high": 9.563,
+        "relative_improvement_pct": -0.0673,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 217.6962,
+          "std": 10.5636,
+          "median": 223.5445,
+          "min": 205.5018,
+          "max": 224.0422,
+          "iqr": 9.2702
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 217.8435,
+          "std": 10.2643,
+          "median": 223.7267,
+          "min": 205.9914,
+          "max": 223.8123,
+          "iqr": 8.9104
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.1473,
+          "std": 0.4159,
+          "median": 0.2678,
+          "min": -0.3155,
+          "max": 0.4896,
+          "iqr": 0.4026
+        },
+        "ci_95_mean_diff_low": -0.3155,
+        "ci_95_mean_diff_high": 0.4896,
+        "relative_improvement_pct": -0.0677,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 77.2933,
+          "std": 1.4951,
+          "median": 76.85,
+          "min": 76.07,
+          "max": 78.96,
+          "iqr": 1.445
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 77.2667,
+          "std": 1.5077,
+          "median": 76.77,
+          "min": 76.07,
+          "max": 78.96,
+          "iqr": 1.445
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.0267,
+          "std": 0.0462,
+          "median": 0.0,
+          "min": -0.08,
+          "max": 0.0,
+          "iqr": 0.04
+        },
+        "ci_95_mean_diff_low": -0.08,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -0.0345,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 8925.037,
+          "std": 208.3551,
+          "median": 8912.984,
+          "min": 8722.97,
+          "max": 9139.157,
+          "iqr": 208.0935
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 30070.9997,
+          "std": 3331.1673,
+          "median": 31661.641,
+          "min": 26242.682,
+          "max": 32308.676,
+          "iqr": 3032.997
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 21145.9627,
+          "std": 3525.7821,
+          "median": 22748.657,
+          "min": 17103.525,
+          "max": 23585.706,
+          "iqr": 3241.0905
+        },
+        "ci_95_mean_diff_low": 17103.525,
+        "ci_95_mean_diff_high": 23585.706,
+        "relative_improvement_pct": -236.9286,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_168h::normal_operations": {
+      "experiment_group": "multiday_168h",
+      "scenario_name": "normal_operations",
+      "horizon_hours": 168.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.3625,
+          "std": 0.0303,
+          "median": 0.3645,
+          "min": 0.3313,
+          "max": 0.3918,
+          "iqr": 0.0302
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.3599,
+          "std": 0.0293,
+          "median": 0.3586,
+          "min": 0.3313,
+          "max": 0.3899,
+          "iqr": 0.0293
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.0026,
+          "std": 0.003,
+          "median": -0.0019,
+          "min": -0.0059,
+          "max": 0.0,
+          "iqr": 0.003
+        },
+        "ci_95_mean_diff_low": -0.0059,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -0.7172,
+        "percentage_point_change": -0.26
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 2465.8983,
+          "std": 608.5269,
+          "median": 2553.81,
+          "min": 1818.197,
+          "max": 3025.688,
+          "iqr": 603.7455
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 2528.7513,
+          "std": 633.7674,
+          "median": 2827.088,
+          "min": 1800.871,
+          "max": 2958.295,
+          "iqr": 578.712
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 62.853,
+          "std": 183.9448,
+          "median": -17.326,
+          "min": -67.393,
+          "max": 273.278,
+          "iqr": 170.3355
+        },
+        "ci_95_mean_diff_low": -67.393,
+        "ci_95_mean_diff_high": 273.278,
+        "relative_improvement_pct": -2.5489,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 2926.848,
+          "std": 293.105,
+          "median": 2829.349,
+          "min": 2694.918,
+          "max": 3256.277,
+          "iqr": 280.6795
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 2965.0147,
+          "std": 285.4084,
+          "median": 2942.331,
+          "min": 2691.625,
+          "max": 3261.088,
+          "iqr": 284.7315
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 38.1667,
+          "std": 64.9186,
+          "median": 4.811,
+          "min": -3.293,
+          "max": 112.982,
+          "iqr": 58.1375
+        },
+        "ci_95_mean_diff_low": -3.293,
+        "ci_95_mean_diff_high": 112.982,
+        "relative_improvement_pct": -1.304,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 146.7018,
+          "std": 14.3056,
+          "median": 143.9937,
+          "min": 133.9438,
+          "max": 162.1678,
+          "iqr": 14.112
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 148.6437,
+          "std": 14.3452,
+          "median": 149.7437,
+          "min": 133.7802,
+          "max": 162.4073,
+          "iqr": 14.3135
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 1.942,
+          "std": 3.304,
+          "median": 0.2395,
+          "min": -0.1636,
+          "max": 5.75,
+          "iqr": 2.9568
+        },
+        "ci_95_mean_diff_low": -0.1636,
+        "ci_95_mean_diff_high": 5.75,
+        "relative_improvement_pct": -1.3238,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 90.71,
+          "std": 0.9974,
+          "median": 90.85,
+          "min": 89.65,
+          "max": 91.63,
+          "iqr": 0.99
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 90.4133,
+          "std": 0.5493,
+          "median": 90.7,
+          "min": 89.78,
+          "max": 90.76,
+          "iqr": 0.49
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.2967,
+          "std": 0.5594,
+          "median": -0.09,
+          "min": -0.93,
+          "max": 0.13,
+          "iqr": 0.53
+        },
+        "ci_95_mean_diff_low": -0.93,
+        "ci_95_mean_diff_high": 0.13,
+        "relative_improvement_pct": -0.327,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 11704.2733,
+          "std": 534.2434,
+          "median": 11624.295,
+          "min": 11214.528,
+          "max": 12273.997,
+          "iqr": 529.7345
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 19143.2167,
+          "std": 3283.5384,
+          "median": 20162.545,
+          "min": 15470.903,
+          "max": 21796.202,
+          "iqr": 3162.6495
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 7438.9433,
+          "std": 2983.2848,
+          "median": 7888.548,
+          "min": 4256.375,
+          "max": 10171.907,
+          "iqr": 2957.766
+        },
+        "ci_95_mean_diff_low": 4256.375,
+        "ci_95_mean_diff_high": 10171.907,
+        "relative_improvement_pct": -63.5575,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_168h::prolonged_high_demand": {
+      "experiment_group": "multiday_168h",
+      "scenario_name": "prolonged_high_demand",
+      "horizon_hours": 168.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.211,
+          "std": 0.0076,
+          "median": 0.2096,
+          "min": 0.2041,
+          "max": 0.2192,
+          "iqr": 0.0076
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.2163,
+          "std": 0.0082,
+          "median": 0.2192,
+          "min": 0.207,
+          "max": 0.2227,
+          "iqr": 0.0078
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0053,
+          "std": 0.0069,
+          "median": 0.0029,
+          "min": 0.0,
+          "max": 0.0131,
+          "iqr": 0.0066
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0131,
+        "relative_improvement_pct": 2.528,
+        "percentage_point_change": 0.5333
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 2554.4627,
+          "std": 367.7819,
+          "median": 2621.988,
+          "min": 2157.597,
+          "max": 2883.803,
+          "iqr": 363.103
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 2538.5727,
+          "std": 299.4253,
+          "median": 2625.412,
+          "min": 2205.326,
+          "max": 2784.98,
+          "iqr": 289.827
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -15.89,
+          "std": 75.1608,
+          "median": 3.424,
+          "min": -98.823,
+          "max": 47.729,
+          "iqr": 73.276
+        },
+        "ci_95_mean_diff_low": -98.823,
+        "ci_95_mean_diff_high": 47.729,
+        "relative_improvement_pct": 0.622,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 3688.1503,
+          "std": 120.1384,
+          "median": 3643.871,
+          "min": 3596.436,
+          "max": 3824.144,
+          "iqr": 113.854
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 3656.765,
+          "std": 91.4352,
+          "median": 3640.154,
+          "min": 3574.774,
+          "max": 3755.367,
+          "iqr": 90.2965
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -31.3853,
+          "std": 33.6022,
+          "median": -21.662,
+          "min": -68.777,
+          "max": -3.717,
+          "iqr": 32.53
+        },
+        "ci_95_mean_diff_low": -68.777,
+        "ci_95_mean_diff_high": -3.717,
+        "relative_improvement_pct": 0.851,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 252.5527,
+          "std": 7.0181,
+          "median": 249.0389,
+          "min": 247.9856,
+          "max": 260.6336,
+          "iqr": 6.324
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 250.4059,
+          "std": 4.7989,
+          "median": 247.7327,
+          "min": 247.5389,
+          "max": 255.9461,
+          "iqr": 4.2036
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -2.1468,
+          "std": 2.287,
+          "median": -1.5,
+          "min": -4.6875,
+          "max": -0.2529,
+          "iqr": 2.2173
+        },
+        "ci_95_mean_diff_low": -4.6875,
+        "ci_95_mean_diff_high": -0.2529,
+        "relative_improvement_pct": 0.85,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 87.14,
+          "std": 0.2773,
+          "median": 86.99,
+          "min": 86.97,
+          "max": 87.46,
+          "iqr": 0.245
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 87.4433,
+          "std": 0.7785,
+          "median": 87.05,
+          "min": 86.94,
+          "max": 88.34,
+          "iqr": 0.7
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.3033,
+          "std": 0.5014,
+          "median": 0.06,
+          "min": -0.03,
+          "max": 0.88,
+          "iqr": 0.455
+        },
+        "ci_95_mean_diff_low": -0.03,
+        "ci_95_mean_diff_high": 0.88,
+        "relative_improvement_pct": 0.3481,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 15413.651,
+          "std": 3006.0945,
+          "median": 14894.054,
+          "min": 12701.225,
+          "max": 18645.674,
+          "iqr": 2972.2245
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 31407.394,
+          "std": 5827.8305,
+          "median": 29817.419,
+          "min": 26539.556,
+          "max": 37865.207,
+          "iqr": 5662.8255
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 15993.743,
+          "std": 2845.8067,
+          "median": 14923.365,
+          "min": 13838.331,
+          "max": 19219.533,
+          "iqr": 2690.601
+        },
+        "ci_95_mean_diff_low": 13838.331,
+        "ci_95_mean_diff_high": 19219.533,
+        "relative_improvement_pct": -103.7635,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_72h::combined_crisis": {
+      "experiment_group": "multiday_72h",
+      "scenario_name": "combined_crisis",
+      "horizon_hours": 72.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.2478,
+          "std": 0.0315,
+          "median": 0.2628,
+          "min": 0.2116,
+          "max": 0.2689,
+          "iqr": 0.0286
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.2506,
+          "std": 0.0345,
+          "median": 0.2628,
+          "min": 0.2116,
+          "max": 0.2773,
+          "iqr": 0.0329
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0028,
+          "std": 0.0048,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0084,
+          "iqr": 0.0042
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0084,
+        "relative_improvement_pct": 1.1301,
+        "percentage_point_change": 0.28
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1132.7973,
+          "std": 203.0807,
+          "median": 1088.417,
+          "min": 955.577,
+          "max": 1354.398,
+          "iqr": 199.4105
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1138.7913,
+          "std": 313.8841,
+          "median": 1098.417,
+          "min": 847.048,
+          "max": 1470.909,
+          "iqr": 311.9305
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 5.994,
+          "std": 112.5735,
+          "median": 10.0,
+          "min": -108.529,
+          "max": 116.511,
+          "iqr": 112.52
+        },
+        "ci_95_mean_diff_low": -108.529,
+        "ci_95_mean_diff_high": 116.511,
+        "relative_improvement_pct": -0.5291,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1701.769,
+          "std": 120.912,
+          "median": 1761.028,
+          "min": 1562.659,
+          "max": 1781.62,
+          "iqr": 109.4805
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1701.733,
+          "std": 122.3945,
+          "median": 1738.061,
+          "min": 1565.287,
+          "max": 1801.851,
+          "iqr": 118.282
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.036,
+          "std": 21.7219,
+          "median": 2.628,
+          "min": -22.967,
+          "max": 20.231,
+          "iqr": 21.599
+        },
+        "ci_95_mean_diff_low": -22.967,
+        "ci_95_mean_diff_high": 20.231,
+        "relative_improvement_pct": 0.0021,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 98.5032,
+          "std": 0.53,
+          "median": 98.2425,
+          "min": 98.154,
+          "max": 99.1131,
+          "iqr": 0.4796
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 98.5032,
+          "std": 1.3354,
+          "median": 99.2686,
+          "min": 96.9613,
+          "max": 99.2798,
+          "iqr": 1.1593
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 1.2066,
+          "median": 0.1667,
+          "min": -1.2812,
+          "max": 1.1146,
+          "iqr": 1.1979
+        },
+        "ci_95_mean_diff_low": -1.2812,
+        "ci_95_mean_diff_high": 1.1146,
+        "relative_improvement_pct": -0.0,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 88.2367,
+          "std": 2.4971,
+          "median": 87.23,
+          "min": 86.4,
+          "max": 91.08,
+          "iqr": 2.34
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 88.25,
+          "std": 2.5363,
+          "median": 87.32,
+          "min": 86.31,
+          "max": 91.12,
+          "iqr": 2.405
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0133,
+          "std": 0.0929,
+          "median": 0.04,
+          "min": -0.09,
+          "max": 0.09,
+          "iqr": 0.09
+        },
+        "ci_95_mean_diff_low": -0.09,
+        "ci_95_mean_diff_high": 0.09,
+        "relative_improvement_pct": 0.0151,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 5111.7107,
+          "std": 335.7404,
+          "median": 5138.221,
+          "min": 4763.501,
+          "max": 5433.41,
+          "iqr": 334.9545
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 9873.0187,
+          "std": 2440.2826,
+          "median": 8518.361,
+          "min": 8410.568,
+          "max": 12690.127,
+          "iqr": 2139.7795
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 4761.308,
+          "std": 2742.8467,
+          "median": 3272.347,
+          "min": 3084.951,
+          "max": 7926.626,
+          "iqr": 2420.8375
+        },
+        "ci_95_mean_diff_low": 3084.951,
+        "ci_95_mean_diff_high": 7926.626,
+        "relative_improvement_pct": -93.1451,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_72h::emergency_surge": {
+      "experiment_group": "multiday_72h",
+      "scenario_name": "emergency_surge",
+      "horizon_hours": 72.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.2391,
+          "std": 0.0464,
+          "median": 0.2174,
+          "min": 0.2075,
+          "max": 0.2924,
+          "iqr": 0.0425
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.2391,
+          "std": 0.0464,
+          "median": 0.2174,
+          "min": 0.2075,
+          "max": 0.2924,
+          "iqr": 0.0425
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "iqr": 0.0
+        },
+        "ci_95_mean_diff_low": 0.0,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": 0.0,
+        "percentage_point_change": 0.0
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 607.799,
+          "std": 145.0325,
+          "median": 618.366,
+          "min": 457.772,
+          "max": 747.259,
+          "iqr": 144.7435
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 626.8033,
+          "std": 84.8332,
+          "median": 667.457,
+          "min": 529.294,
+          "max": 683.659,
+          "iqr": 77.1825
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 19.0043,
+          "std": 72.4113,
+          "median": 49.091,
+          "min": -63.6,
+          "max": 71.522,
+          "iqr": 67.561
+        },
+        "ci_95_mean_diff_low": -63.6,
+        "ci_95_mean_diff_high": 71.522,
+        "relative_improvement_pct": -3.1267,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1606.8483,
+          "std": 199.4807,
+          "median": 1708.161,
+          "min": 1377.043,
+          "max": 1735.341,
+          "iqr": 179.149
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1612.9777,
+          "std": 186.2233,
+          "median": 1718.833,
+          "min": 1397.954,
+          "max": 1722.146,
+          "iqr": 162.096
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 6.1293,
+          "std": 17.5009,
+          "median": 10.672,
+          "min": -13.195,
+          "max": 20.911,
+          "iqr": 17.053
+        },
+        "ci_95_mean_diff_low": -13.195,
+        "ci_95_mean_diff_high": 20.911,
+        "relative_improvement_pct": -0.3815,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 90.6917,
+          "std": 13.4894,
+          "median": 96.8096,
+          "min": 75.2274,
+          "max": 100.0381,
+          "iqr": 12.4053
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 91.0354,
+          "std": 12.9065,
+          "median": 96.0734,
+          "min": 76.3697,
+          "max": 100.6631,
+          "iqr": 12.1467
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.3437,
+          "std": 0.9703,
+          "median": 0.625,
+          "min": -0.7362,
+          "max": 1.1423,
+          "iqr": 0.9392
+        },
+        "ci_95_mean_diff_low": -0.7362,
+        "ci_95_mean_diff_high": 1.1423,
+        "relative_improvement_pct": -0.379,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 84.2967,
+          "std": 2.8019,
+          "median": 83.15,
+          "min": 82.25,
+          "max": 87.49,
+          "iqr": 2.62
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 84.14,
+          "std": 2.8186,
+          "median": 83.0,
+          "min": 82.07,
+          "max": 87.35,
+          "iqr": 2.64
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.1567,
+          "std": 0.0208,
+          "median": -0.15,
+          "min": -0.18,
+          "max": -0.14,
+          "iqr": 0.02
+        },
+        "ci_95_mean_diff_low": -0.18,
+        "ci_95_mean_diff_high": -0.14,
+        "relative_improvement_pct": -0.1859,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 4958.5003,
+          "std": 287.2815,
+          "median": 5092.319,
+          "min": 4628.722,
+          "max": 5154.46,
+          "iqr": 262.869
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 12515.4173,
+          "std": 1307.8875,
+          "median": 12383.055,
+          "min": 11278.744,
+          "max": 13884.453,
+          "iqr": 1302.8545
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 7556.917,
+          "std": 1283.2242,
+          "median": 7754.333,
+          "min": 6186.425,
+          "max": 8729.993,
+          "iqr": 1271.784
+        },
+        "ci_95_mean_diff_low": 6186.425,
+        "ci_95_mean_diff_high": 8729.993,
+        "relative_improvement_pct": -152.4033,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_72h::normal_operations": {
+      "experiment_group": "multiday_72h",
+      "scenario_name": "normal_operations",
+      "horizon_hours": 72.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.4304,
+          "std": 0.0556,
+          "median": 0.4133,
+          "min": 0.3853,
+          "max": 0.4925,
+          "iqr": 0.0536
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.4113,
+          "std": 0.0704,
+          "median": 0.3733,
+          "min": 0.368,
+          "max": 0.4925,
+          "iqr": 0.0622
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.0191,
+          "std": 0.0201,
+          "median": -0.0173,
+          "min": -0.04,
+          "max": 0.0,
+          "iqr": 0.02
+        },
+        "ci_95_mean_diff_low": -0.04,
+        "ci_95_mean_diff_high": 0.0,
+        "relative_improvement_pct": -4.4381,
+        "percentage_point_change": -1.91
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 695.6357,
+          "std": 141.7114,
+          "median": 723.608,
+          "min": 542.024,
+          "max": 821.275,
+          "iqr": 139.6255
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 594.5943,
+          "std": 151.3743,
+          "median": 534.632,
+          "min": 482.387,
+          "max": 766.764,
+          "iqr": 142.1885
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -101.0413,
+          "std": 76.1968,
+          "median": -59.637,
+          "min": -188.976,
+          "max": -54.511,
+          "iqr": 67.2325
+        },
+        "ci_95_mean_diff_low": -188.976,
+        "ci_95_mean_diff_high": -54.511,
+        "relative_improvement_pct": 14.525,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1078.7173,
+          "std": 169.8411,
+          "median": 1000.06,
+          "min": 962.464,
+          "max": 1273.628,
+          "iqr": 155.582
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1085.1163,
+          "std": 199.063,
+          "median": 1058.794,
+          "min": 900.524,
+          "max": 1296.031,
+          "iqr": 197.7535
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 6.399,
+          "std": 61.9084,
+          "median": 22.403,
+          "min": -61.94,
+          "max": 58.734,
+          "iqr": 60.337
+        },
+        "ci_95_mean_diff_low": -61.94,
+        "ci_95_mean_diff_high": 58.734,
+        "relative_improvement_pct": -0.5932,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 54.9905,
+          "std": 11.9293,
+          "median": 52.0865,
+          "min": 44.7813,
+          "max": 68.1037,
+          "iqr": 11.6612
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 55.4488,
+          "std": 13.7036,
+          "median": 55.1455,
+          "min": 41.8994,
+          "max": 69.3016,
+          "iqr": 13.7011
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.4583,
+          "std": 3.0387,
+          "median": 1.1979,
+          "min": -2.8819,
+          "max": 3.059,
+          "iqr": 2.9704
+        },
+        "ci_95_mean_diff_low": -2.8819,
+        "ci_95_mean_diff_high": 3.059,
+        "relative_improvement_pct": -0.8335,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 90.46,
+          "std": 0.08,
+          "median": 90.46,
+          "min": 90.38,
+          "max": 90.54,
+          "iqr": 0.08
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 90.4267,
+          "std": 0.5552,
+          "median": 90.41,
+          "min": 89.88,
+          "max": 90.99,
+          "iqr": 0.555
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.0333,
+          "std": 0.5218,
+          "median": -0.13,
+          "min": -0.5,
+          "max": 0.53,
+          "iqr": 0.515
+        },
+        "ci_95_mean_diff_low": -0.5,
+        "ci_95_mean_diff_high": 0.53,
+        "relative_improvement_pct": -0.0368,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 4938.4893,
+          "std": 470.7358,
+          "median": 4835.665,
+          "min": 4527.665,
+          "max": 5452.138,
+          "iqr": 462.2365
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 6338.585,
+          "std": 509.4484,
+          "median": 6511.53,
+          "min": 5765.178,
+          "max": 6739.047,
+          "iqr": 486.9345
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 1400.0957,
+          "std": 444.8647,
+          "median": 1237.513,
+          "min": 1059.392,
+          "max": 1903.382,
+          "iqr": 421.995
+        },
+        "ci_95_mean_diff_low": 1059.392,
+        "ci_95_mean_diff_high": 1903.382,
+        "relative_improvement_pct": -28.3507,
+        "percentage_point_change": null
+      }
+    },
+    "multiday_72h::prolonged_high_demand": {
+      "experiment_group": "multiday_72h",
+      "scenario_name": "prolonged_high_demand",
+      "horizon_hours": 72.0,
+      "n_completed_pairs": 3,
+      "all_fingerprints_matched": true,
+      "admission_fulfillment_rate": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 0.2815,
+          "std": 0.0381,
+          "median": 0.2843,
+          "min": 0.2421,
+          "max": 0.3182,
+          "iqr": 0.0381
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 0.287,
+          "std": 0.034,
+          "median": 0.2971,
+          "min": 0.2491,
+          "max": 0.3147,
+          "iqr": 0.0328
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.0054,
+          "std": 0.0083,
+          "median": 0.007,
+          "min": -0.0035,
+          "max": 0.0128,
+          "iqr": 0.0081
+        },
+        "ci_95_mean_diff_low": -0.0035,
+        "ci_95_mean_diff_high": 0.0128,
+        "relative_improvement_pct": 1.9299,
+        "percentage_point_change": 0.5433
+      },
+      "mean_admitted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 832.5483,
+          "std": 169.7338,
+          "median": 877.976,
+          "min": 644.723,
+          "max": 974.946,
+          "iqr": 165.1115
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 818.4333,
+          "std": 238.4415,
+          "median": 848.751,
+          "min": 566.283,
+          "max": 1040.266,
+          "iqr": 236.9915
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -14.115,
+          "std": 73.0614,
+          "median": -29.225,
+          "min": -78.44,
+          "max": 65.32,
+          "iqr": 71.88
+        },
+        "ci_95_mean_diff_low": -78.44,
+        "ci_95_mean_diff_high": 65.32,
+        "relative_improvement_pct": 1.6954,
+        "percentage_point_change": null
+      },
+      "mean_all_arrival_restricted_waiting_time_mins": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 1336.0903,
+          "std": 135.3817,
+          "median": 1406.813,
+          "min": 1179.994,
+          "max": 1421.464,
+          "iqr": 120.735
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 1324.2413,
+          "std": 139.1046,
+          "median": 1402.788,
+          "min": 1163.63,
+          "max": 1406.306,
+          "iqr": 121.338
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -11.849,
+          "std": 6.8026,
+          "median": -15.158,
+          "min": -16.364,
+          "max": -4.025,
+          "iqr": 6.1695
+        },
+        "ci_95_mean_diff_low": -16.364,
+        "ci_95_mean_diff_high": -4.025,
+        "relative_improvement_pct": 0.8868,
+        "percentage_point_change": null
+      },
+      "time_weighted_avg_queue_length": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 91.2753,
+          "std": 12.1,
+          "median": 93.7771,
+          "min": 78.12,
+          "max": 101.9288,
+          "iqr": 11.9044
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 90.4836,
+          "std": 12.4596,
+          "median": 92.7771,
+          "min": 77.0366,
+          "max": 101.6372,
+          "iqr": 12.3003
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": -0.7917,
+          "std": 0.4351,
+          "median": -1.0,
+          "min": -1.0834,
+          "max": -0.2916,
+          "iqr": 0.3959
+        },
+        "ci_95_mean_diff_low": -1.0834,
+        "ci_95_mean_diff_high": -0.2916,
+        "relative_improvement_pct": 0.8673,
+        "percentage_point_change": null
+      },
+      "time_weighted_bed_utilization_pct": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 89.0,
+          "std": 2.3738,
+          "median": 89.58,
+          "min": 86.39,
+          "max": 91.03,
+          "iqr": 2.32
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 89.1333,
+          "std": 2.3383,
+          "median": 89.62,
+          "min": 86.59,
+          "max": 91.19,
+          "iqr": 2.3
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 0.1333,
+          "std": 0.0833,
+          "median": 0.16,
+          "min": 0.04,
+          "max": 0.2,
+          "iqr": 0.08
+        },
+        "ci_95_mean_diff_low": 0.04,
+        "ci_95_mean_diff_high": 0.2,
+        "relative_improvement_pct": 0.1498,
+        "percentage_point_change": null
+      },
+      "wall_execution_time_ms": {
+        "n_completed_pairs": 3,
+        "n_missing_pairs": 0,
+        "baseline": {
+          "n": 3,
+          "mean": 5455.3377,
+          "std": 348.9374,
+          "median": 5554.189,
+          "min": 5067.639,
+          "max": 5744.185,
+          "iqr": 338.273
+        },
+        "optimized": {
+          "n": 3,
+          "mean": 8135.017,
+          "std": 1247.4416,
+          "median": 8753.376,
+          "min": 6699.19,
+          "max": 8952.485,
+          "iqr": 1126.6475
+        },
+        "paired_diff_opt_minus_base": {
+          "n": 3,
+          "mean": 2679.6793,
+          "std": 928.3213,
+          "median": 3009.191,
+          "min": 1631.551,
+          "max": 3398.296,
+          "iqr": 883.3725
+        },
+        "ci_95_mean_diff_low": 1631.551,
+        "ci_95_mean_diff_high": 3398.296,
+        "relative_improvement_pct": -49.1203,
+        "percentage_point_change": null
+      }
+    }
+  },
+  "forecast_assisted_experiment": {
+    "runs": [
+      {
+        "scenario": "normal_operations",
+        "seed": 101,
+        "rule_fulfill": 0.6711,
+        "opt_fulfill": 0.6711,
+        "fc_opt_fulfill": 0.6711,
+        "rule_adm_wait": 25.585,
+        "opt_adm_wait": 20.744,
+        "fc_opt_adm_wait": 20.744
+      },
+      {
+        "scenario": "normal_operations",
+        "seed": 102,
+        "rule_fulfill": 0.494,
+        "opt_fulfill": 0.506,
+        "fc_opt_fulfill": 0.506,
+        "rule_adm_wait": 81.47,
+        "opt_adm_wait": 85.745,
+        "fc_opt_adm_wait": 85.745
+      },
+      {
+        "scenario": "normal_operations",
+        "seed": 103,
+        "rule_fulfill": 0.6769,
+        "opt_fulfill": 0.6923,
+        "fc_opt_fulfill": 0.6923,
+        "rule_adm_wait": 30.049,
+        "opt_adm_wait": 19.47,
+        "fc_opt_adm_wait": 19.47
+      },
+      {
+        "scenario": "emergency_surge",
+        "seed": 101,
+        "rule_fulfill": 0.4796,
+        "opt_fulfill": 0.4796,
+        "fc_opt_fulfill": 0.4796,
+        "rule_adm_wait": 83.475,
+        "opt_adm_wait": 79.012,
+        "fc_opt_adm_wait": 79.012
+      },
+      {
+        "scenario": "emergency_surge",
+        "seed": 102,
+        "rule_fulfill": 0.3173,
+        "opt_fulfill": 0.3269,
+        "fc_opt_fulfill": 0.3269,
+        "rule_adm_wait": 47.371,
+        "opt_adm_wait": 48.394,
+        "fc_opt_adm_wait": 48.394
+      },
+      {
+        "scenario": "emergency_surge",
+        "seed": 103,
+        "rule_fulfill": 0.2264,
+        "opt_fulfill": 0.2925,
+        "fc_opt_fulfill": 0.2925,
+        "rule_adm_wait": 25.61,
+        "opt_adm_wait": 88.756,
+        "fc_opt_adm_wait": 88.756
+      }
+    ],
+    "overlap_disclosure": "Because the trained XGBoost models were fitted on the 365-day synthetic dataset ending at the simulation initialization timestamp, forecast_assisted planning operates over causal simulation proxies for ICU reserve buffers without feeding future simulated events; exact historical dataset overlap is disclosed."
+  },
+  "latency_boundary_audit": {
+    "batch_size_requests": 15,
+    "repeats": 5,
+    "breakdown_by_strategy": {
+      "rule_based": {
+        "snapshot_copy_mean_ms": 5.78,
+        "request_build_mean_ms": 0.437,
+        "total_solver_or_greedy_call_mean_ms": 125.742,
+        "reported_internal_latency_mean_ms": 113.681,
+        "independent_validation_mean_ms": 0.24,
+        "end_to_end_decision_mean_ms": 132.2,
+        "end_to_end_decision_median_ms": 121.774,
+        "end_to_end_decision_p95_ms": 195.883
+      },
+      "optimized": {
+        "snapshot_copy_mean_ms": 7.212,
+        "request_build_mean_ms": 0.323,
+        "total_solver_or_greedy_call_mean_ms": 25.761,
+        "reported_internal_latency_mean_ms": 13.969,
+        "independent_validation_mean_ms": 0.212,
+        "end_to_end_decision_mean_ms": 33.508,
+        "end_to_end_decision_median_ms": 33.508,
+        "end_to_end_decision_p95_ms": 38.899
+      }
+    },
+    "diagnosis": "solve_cp_model() only times solver.Solve(model) inside OR-Tools, excluding CP-SAT variable/constraint construction and deep-copy/post-solve independent validation, whereas run_rule_based_baseline() times its snapshot deep copy and full eligibility loop cleanly. Measured with identical end-to-end boundaries, single decision calls are comparable in milliseconds while OR-Tools incurs additional model-construction overhead."
+  },
+  "max_queue_conservation_error_mins": 0.5
+}

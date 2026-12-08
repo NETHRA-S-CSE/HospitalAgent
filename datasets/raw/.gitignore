@@ -1,0 +1,5 @@
+# Ignore generated raw synthetic datasets; preserve .gitkeep and docs
+*
+!.gitignore
+!.gitkeep
+!*.md

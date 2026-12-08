@@ -1,0 +1,11 @@
+n_requests,n_beds,strategy,repeats,fulfilled_requests,unallocated_requests,fulfillment_rate,bed_utilization_pct,transfers_count,hard_constraint_violations,solver_status,timeout_count,objective_value,best_objective_bound,optimality_gap,mean_latency_ms,median_latency_ms,p95_latency_ms
+10,8,rule_based,3,6,4,0.6,75.0,0,0,FEASIBLE,0,,,,1.534,1.603,1.619
+10,8,optimized,3,6,4,0.6,75.0,0,0,OPTIMAL,0,3699290.0,3699290.0,0.0,3.382,1.81,6.153
+25,20,rule_based,3,19,6,0.76,95.0,0,0,FEASIBLE,0,,,,8.261,8.201,8.375
+25,20,optimized,3,19,6,0.76,95.0,0,0,OPTIMAL,0,10698598.0,10698598.0,0.0,10.558,10.668,10.826
+50,39,rule_based,3,39,11,0.78,100.0,0,0,FEASIBLE,0,,,,32.089,32.153,32.313
+50,39,optimized,3,40,10,0.8,102.56,0,0,OPTIMAL,0,22196538.0,22196538.0,0.0,56.931,55.392,60.68
+100,78,rule_based,3,78,22,0.78,100.0,0,0,FEASIBLE,0,,,,123.994,123.15,126.918
+100,78,optimized,3,78,22,0.78,100.0,0,0,OPTIMAL,0,42493260.0,42493260.0,0.0,382.769,366.076,413.381
+200,156,rule_based,3,171,29,0.855,109.62,0,0,FEASIBLE,0,,,,732.281,710.713,802.932
+200,156,optimized,3,172,28,0.86,110.26,0,0,OPTIMAL,0,82684312.0,82684312.0,0.0,3048.883,2687.076,4011.741
