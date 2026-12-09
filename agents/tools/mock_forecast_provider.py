@@ -1,4 +1,4 @@
-﻿"""Fixed synthetic forecast scenarios.
+"""Fixed synthetic forecast scenarios.
 
 These fixtures are not trained ML predictions.
 Member 2 owns the actual forecasting implementation.
@@ -14,6 +14,7 @@ from agents.core.forecast_models import (
     BedForecastRequest,
     BedForecastResult,
 )
+from agents.core.models import utc_now
 
 
 FORECAST_FIXTURES = {
@@ -57,6 +58,7 @@ class MockForecastProvider:
             )
 
         result = BedForecastResult(
+            generated_at=utc_now(),
             snapshot_id=request.snapshot_id,
 
             department_code=department,

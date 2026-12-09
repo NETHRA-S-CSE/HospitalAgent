@@ -66,9 +66,7 @@ class BedForecastResult(InternalModel):
 
     data_source: DataSource
 
-    generated_at: AwareDatetime = Field(
-        default_factory=utc_now
-    )
+    generated_at: AwareDatetime
 
     assumptions: list[str] = Field(min_length=1)
 
