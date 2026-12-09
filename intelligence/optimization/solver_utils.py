@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any, Sequence
 import time
 
@@ -56,6 +56,55 @@ class SolverOutcome:
 def create_cp_model() -> cp_model.CpModel:
     """Create a fresh CP-SAT integer/boolean model instance."""
     return cp_model.CpModel()
+
+
+def add_interval_exclusivity_cliques(
+    model: cp_model.CpModel,
+    var_intervals: Sequence[tuple[Any, datetime, datetime]],
+    *,
+    extra_rest_hours: float = 0.0,
+) -> int:
+    """Enforce mutual exclusion over [start, end + rest) via maximal sweep-line cliques.
+
+    In an interval graph, all maximal cliques occur when the sweep line crosses maximal
+    active sets right before the earliest interval end. Emitting ``model.AddAtMostOne``
+    per maximal clique is mathematically equivalent to O(n^2) pairwise exclusion while
+    dramatically reducing constraint count and tightening CP-SAT linear relaxations.
+    """
+    n = len(var_intervals)
+    if n <= 1:
+        return 0
+
+    rest_delta = (
+        timedelta(hours=float(extra_rest_hours)) - timedelta(microseconds=3600)
+        if extra_rest_hours > 0.0
+        else timedelta(0)
+    )
+    events: list[tuple[datetime, int, int]] = []
+    for idx, (_, start_t, end_t) in enumerate(var_intervals):
+        eff_end = end_t + rest_delta
+        if eff_end < start_t:
+            eff_end = end_t
+        events.append((start_t, 1, idx))
+        events.append((eff_end, 0, idx))
+
+    # End events (kind=0) are processed strictly before Start events (kind=1) at equal times
+    events.sort(key=lambda item: (item[0], item[1], item[2]))
+
+    active: set[int] = set()
+    just_added = False
+    cliques_added = 0
+    for _, kind, idx in events:
+        if kind == 1:
+            active.add(idx)
+            just_added = True
+        else:
+            if just_added and len(active) >= 2:
+                model.AddAtMostOne([var_intervals[k][0] for k in sorted(active)])
+                cliques_added += 1
+            just_added = False
+            active.discard(idx)
+    return cliques_added
 
 
 def scale_hours_to_minutes(hours: float) -> int:

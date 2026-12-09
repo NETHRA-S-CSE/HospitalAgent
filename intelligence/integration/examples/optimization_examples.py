@@ -46,6 +46,12 @@ def run_optimization_examples() -> dict[str, Any]:
         emergency_requests=emg_reqs,
         reference_time=t0,
     )
+    # Also include an explicit qualification-blocked emergency bundle diagnostic example
+    blocked_snap = snap.model_copy(deep=True)
+    for s in blocked_snap.staff:
+        if s.employee_code == "NUR-ER-01":
+            s.qualifications = ["triage"]  # lacks required 'acls'
+    emg_blocked_res = optimize_emergency_resources(blocked_snap, emg_reqs, policy, reference_time=t0)
     revalidation_violations = validate_optimization_result(
         multi_res,
         snap,
@@ -62,6 +68,7 @@ def run_optimization_examples() -> dict[str, Any]:
         "staff_optimization": staff_res.model_dump(mode="json"),
         "equipment_optimization": eq_res.model_dump(mode="json"),
         "emergency_optimization": emg_res.model_dump(mode="json"),
+        "emergency_qualification_blocked_diagnostic": emg_blocked_res.model_dump(mode="json"),
         "multi_resource_optimization": multi_res.model_dump(mode="json"),
         "rule_based_baseline": baseline_res.model_dump(mode="json"),
         "independent_revalidation_violations_count": len(revalidation_violations),

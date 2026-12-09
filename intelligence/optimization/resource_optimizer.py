@@ -253,8 +253,25 @@ def optimize_hospital_resources(
     return combined
 
 
+def _staff_satisfies_commitments_and_rest(
+    member_code: str,
+    start_time: datetime,
+    end_time: datetime,
+    commitments: dict[str, list[TimeInterval]],
+    min_rest: float,
+) -> bool:
+    for iv in commitments.get(member_code, []):
+        if intervals_overlap(start_time, end_time, iv.start_time, iv.end_time):
+            return False
+        if iv.end_time <= start_time and gap_hours_between(iv.end_time, start_time) < min_rest - 1e-6:
+            return False
+        if end_time <= iv.start_time and gap_hours_between(end_time, iv.start_time) < min_rest - 1e-6:
+            return False
+    return True
+
+
 def run_rule_based_baseline(
-    operation_type: Literal["bed", "staff", "equipment", "emergency"],
+    operation_type: OptimizationDomain,
     snapshot: OperationalResourceSnapshot,
     *,
     policy: OptimizationPolicyConfig,
@@ -264,7 +281,15 @@ def run_rule_based_baseline(
     emergency_requests: list[EmergencyResourceRequest] | None = None,
     reference_time: datetime | None = None,
 ) -> OptimizationResult:
-    """Reproducible first-available-compatible greedy baseline respecting all hard constraints."""
+    """Reproducible first-available-compatible greedy baseline respecting all hard constraints.
+
+    Supports single-domain runs (``bed``, ``staff``, ``equipment``, ``emergency``) and
+    coordinated ``multi_resource`` runs executing in the identical priority order as
+    ``optimize_hospital_resources`` (``emergency -> bed -> staff -> equipment``).
+    """
+    if operation_type not in ("bed", "staff", "equipment", "emergency", "multi_resource"):
+        raise InvalidOptimizationInputError(f"Unsupported operation_type '{operation_type}'.")
+
     validate_snapshot_freshness(snapshot, reference_time=reference_time)
     t_entry_ns = time.perf_counter_ns()
     working_snap = snapshot.model_copy(deep=True)
@@ -272,7 +297,11 @@ def run_rule_based_baseline(
     t_greedy0_ns = time.perf_counter_ns()
     proposals: list[AllocationProposal] = []
     unallocated: list[UnallocatedRequest] = []
-    existing_violations = detect_existing_staff_violations(snapshot.staff, policy) if operation_type in ("staff", "emergency") else []
+    check_hist = (
+        operation_type in ("staff", "emergency")
+        or (operation_type == "multi_resource" and (staff_shifts or emergency_requests))
+    )
+    existing_violations = detect_existing_staff_violations(snapshot.staff, policy) if check_hist else []
 
     def _order_key(req: Any) -> tuple[int, float, str]:
         if policy.baseline_ordering_policy == "fifo_arrival_order":
@@ -285,12 +314,10 @@ def run_rule_based_baseline(
         rid = getattr(req, "request_id", getattr(req, "shift_id", ""))
         return (-int(prio), -wait, str(rid))
 
-    if operation_type == "bed":
+    def _run_bed_greedy() -> None:
         if policy.bed_compatibility_rules is None or not policy.critical_bed_policy_configured:
             raise MissingOptimizationPolicyError("Missing bed compatibility policy.")
-        ordered = sorted(bed_requests or [], key=_order_key)
-        for req in ordered:
-            # Prefer non-transfer compatible bed first
+        for req in sorted(bed_requests or [], key=_order_key):
             candidates = sorted(
                 working_snap.beds,
                 key=lambda b: (0 if b.department_code == req.department_code else 1, b.bed_number),
@@ -330,15 +357,13 @@ def run_rule_based_baseline(
                     )
                 )
 
-    elif operation_type == "staff":
+    def _run_staff_greedy() -> None:
         if not policy.staffing_requirements_configured or policy.max_weekly_hours is None or policy.min_rest_hours_between_shifts is None:
             raise MissingOptimizationPolicyError("Missing staffing policy.")
-        ordered_shifts = sorted(staff_shifts or [], key=_order_key)
         min_rest = float(policy.min_rest_hours_between_shifts)
-        for shift in ordered_shifts:
+        for shift in sorted(staff_shifts or [], key=_order_key):
             assigned_here = 0
-            reasons_seen = set()
-            # Prefer home department and home shift, lowest committed hours first
+            reasons_seen: set[str] = set()
             candidates = sorted(
                 working_snap.staff,
                 key=lambda m: (
@@ -352,18 +377,11 @@ def run_rule_based_baseline(
                 if assigned_here >= shift.required_count:
                     break
                 ok, reasons = check_staff_eligibility(member, shift, policy, working_snap.existing_staff_commitments)
-                # Explicitly check min_rest against already reserved commitments inside working_snap
-                if ok:
-                    for iv in working_snap.existing_staff_commitments.get(member.employee_code, []):
-                        if intervals_overlap(shift.start_time, shift.end_time, iv.start_time, iv.end_time):
-                            ok = False
-                            break
-                        if iv.end_time <= shift.start_time and gap_hours_between(iv.end_time, shift.start_time) < min_rest - 1e-6:
-                            ok = False
-                            break
-                        if shift.end_time <= iv.start_time and gap_hours_between(shift.end_time, iv.start_time) < min_rest - 1e-6:
-                            ok = False
-                            break
+                if ok and not _staff_satisfies_commitments_and_rest(
+                    member.employee_code, shift.start_time, shift.end_time, working_snap.existing_staff_commitments, min_rest
+                ):
+                    ok = False
+                    reasons = [*reasons, "insufficient_rest_period"]
                 if ok:
                     prop = AllocationProposal(
                         resource_category="staff",
@@ -377,7 +395,7 @@ def run_rule_based_baseline(
                         role=member.role,
                     )
                     proposals.append(prop)
-                    working_snap = _reserve_proposed_commitments(working_snap, [prop])
+                    _reserve_proposed_commitments_inplace(working_snap, [prop], staff_map)
                     assigned_here += 1
                 else:
                     reasons_seen.update(reasons)
@@ -394,13 +412,12 @@ def run_rule_based_baseline(
                     )
                 )
 
-    elif operation_type == "equipment":
+    def _run_equipment_greedy() -> None:
         if not policy.equipment_policy_configured:
             raise MissingOptimizationPolicyError("Missing equipment policy.")
-        ordered_eq = sorted(equipment_requests or [], key=_order_key)
-        for req in ordered_eq:
+        for req in sorted(equipment_requests or [], key=_order_key):
             assigned_here = 0
-            reasons_seen = set()
+            reasons_seen: set[str] = set()
             candidates = sorted(
                 working_snap.equipment,
                 key=lambda e: (0 if e.department_code == req.department_code else 1, e.transfer_setup_mins, e.asset_tag),
@@ -422,7 +439,7 @@ def run_rule_based_baseline(
                         equipment_type=eq.equipment_type,
                     )
                     proposals.append(prop)
-                    working_snap = _reserve_proposed_commitments(working_snap, [prop])
+                    _reserve_proposed_commitments_inplace(working_snap, [prop], staff_map)
                     assigned_here += 1
                 else:
                     reasons_seen.update(reasons)
@@ -439,13 +456,12 @@ def run_rule_based_baseline(
                     )
                 )
 
-    elif operation_type == "emergency":
+    def _run_emergency_greedy() -> None:
         if not policy.emergency_policy_configured:
             raise MissingOptimizationPolicyError("Missing emergency policy.")
-        ordered_emg = sorted(emergency_requests or [], key=_order_key)
         all_depts = sorted({d.code for d in working_snap.departments} | {b.department_code for b in working_snap.beds})
         min_rest = float(policy.min_rest_hours_between_shifts or 0.0)
-        for req in ordered_emg:
+        for req in sorted(emergency_requests or [], key=_order_key):
             bundle_props: list[AllocationProposal] = []
             missing_cats: list[str] = []
 
@@ -508,7 +524,9 @@ def run_rule_based_baseline(
                     if got >= need_cnt or member.employee_code in used_emp_here:
                         continue
                     ok, _ = check_staff_eligibility(member, shift_req, policy, working_snap.existing_staff_commitments)
-                    if ok:
+                    if ok and _staff_satisfies_commitments_and_rest(
+                        member.employee_code, req.start_time, req.end_time, working_snap.existing_staff_commitments, min_rest
+                    ):
                         used_emp_here.add(member.employee_code)
                         bundle_props.append(
                             AllocationProposal(
@@ -571,18 +589,52 @@ def run_rule_based_baseline(
                     proposals.extend(bundle_props)
                     _reserve_proposed_commitments_inplace(working_snap, bundle_props, staff_map)
             if missing_cats:
+                allocated_flag = 1 if (bundle_props and policy.fulfillment_mode == "partial" and req.allow_partial_bundle) else 0
                 unallocated.append(
                     UnallocatedRequest(
                         request_id=req.request_id,
                         resource_category="emergency",
                         requested_quantity=1,
-                        allocated_quantity=0,
+                        allocated_quantity=allocated_flag,
                         missing_resource_categories=missing_cats,
-                        diagnostic_codes=["baseline_insufficient_resources"],
+                        diagnostic_codes=["baseline_insufficient_resources"] + [f"missing_{c.replace(':', '_')}" for c in missing_cats],
                         explanation=f"Baseline could not complete emergency bundle '{req.request_id}'.",
                     )
                 )
 
+    stages_executed: list[str] = []
+    if operation_type == "bed":
+        stages_executed.append("bed")
+        _run_bed_greedy()
+    elif operation_type == "staff":
+        stages_executed.append("staff")
+        _run_staff_greedy()
+    elif operation_type == "equipment":
+        stages_executed.append("equipment")
+        _run_equipment_greedy()
+    elif operation_type == "emergency":
+        stages_executed.append("emergency")
+        _run_emergency_greedy()
+    elif operation_type == "multi_resource":
+        if emergency_requests:
+            stages_executed.append("emergency")
+            _run_emergency_greedy()
+        if bed_requests:
+            stages_executed.append("bed")
+            _run_bed_greedy()
+        if staff_shifts:
+            stages_executed.append("staff")
+            _run_staff_greedy()
+        if equipment_requests:
+            stages_executed.append("equipment")
+            _run_equipment_greedy()
+
+    total_requests_evaluated = (
+        len(bed_requests or [])
+        + len(staff_shifts or [])
+        + len(equipment_requests or [])
+        + len(emergency_requests or [])
+    )
     greedy_only_ms = round((time.perf_counter_ns() - t_greedy0_ns) / 1_000_000.0, 3)
 
     if not unallocated:
@@ -608,14 +660,27 @@ def run_rule_based_baseline(
         unallocated_requests=unallocated,
         existing_historical_violations=existing_violations,
         resource_utilization={
+            "stages_executed": stages_executed,
+            "total_requests_evaluated": total_requests_evaluated,
+            "empty_request_batch": total_requests_evaluated == 0,
             "proposals_count": len(proposals),
             "unallocated_count": len(unallocated),
             "transfers_count": sum(1 for p in proposals if p.is_transfer),
         },
+        diagnostics=(
+            ["No optimization requests supplied (empty request batch)."]
+            if total_requests_evaluated == 0
+            else [f"Executed greedy baseline across stages: {', '.join(stages_executed)}."]
+        ),
         execution_time_ms=greedy_only_ms,
         validation_passed=False,
         policy_version=policy.policy_version,
         policy_source=policy.policy_source,
+        domain_details={
+            "stages_executed": stages_executed,
+            "empty_request_batch": total_requests_evaluated == 0,
+            "total_requests_evaluated": total_requests_evaluated,
+        },
     )
 
     if proposals:

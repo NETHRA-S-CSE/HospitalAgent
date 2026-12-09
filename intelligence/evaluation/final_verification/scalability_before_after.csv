@@ -1,0 +1,6 @@
+n_requests,n_beds,generated_requests,eligible_requests,ineligible_requests,before_status,after_status,before_fulfilled,after_fulfilled,unfulfilled_requests,fulfillment_rate,stage1_primary_objective,stage2_secondary_objective,after_violations,num_decision_vars,num_overlap_cliques,before_model_build_ms,after_model_build_ms,build_speedup_x,before_solver_ms,after_solver_ms,before_e2e_ms,after_e2e_ms,e2e_speedup_x
+10,130,10,10,0,OPTIMAL,OPTIMAL,10,10,0,1.0,27.0,1530.0,0,260,130,19.949,8.816,2.26,80.804,39.963,115.614,59.798,1.93
+25,130,25,25,0,OPTIMAL,OPTIMAL,25,25,0,1.0,64.0,4080.0,0,650,130,59.117,21.969,2.69,212.76,151.874,320.667,203.807,1.57
+50,130,50,50,0,OPTIMAL,OPTIMAL,50,50,0,1.0,127.0,8530.0,0,1300,130,161.27,40.537,3.98,709.434,344.918,931.45,437.396,2.13
+100,130,100,100,0,FEASIBLE,OPTIMAL,96,96,4,0.96,246.0,16908.0,0,2600,130,363.745,66.967,5.43,1902.382,880.584,2419.661,1041.357,2.32
+200,130,200,200,0,UNKNOWN,FEASIBLE,0,120,80,0.6,376.0,,0,5200,130,2108.78,157.146,13.42,1597.576,1873.016,3775.488,2233.67,1.69

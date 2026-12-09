@@ -130,7 +130,7 @@ def build_sample_optimization_bundle() -> tuple[
                 home_shift="day",
                 availability_status="available",
                 confirmed_available=True,
-                qualifications=["triage"],
+                qualifications=["triage", "acls"],
                 hours_worked_week_to_date=30.0,
                 max_weekly_hours=48.0,
             ),

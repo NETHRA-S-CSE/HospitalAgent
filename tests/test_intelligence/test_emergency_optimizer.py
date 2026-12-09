@@ -114,3 +114,40 @@ def test_coordinated_partial_bundle_when_explicitly_permitted() -> None:
     assert res.validation_passed is True
     assert res.domain_details["partially_fulfilled_request_ids"] == ["EMG-PART"]
     assert res.unallocated_requests[0].missing_resource_categories == ["equipment:ventilator"]
+
+
+def test_atomic_emergency_blocking_vs_rolled_back_diagnostics() -> None:
+    """When one mandatory category is missing on an atomic bundle, diagnostics isolate the blocker."""
+    t0 = _t0()
+    snap = OperationalResourceSnapshot(
+        snapshot_id="emg-diag",
+        snapshot_timestamp=t0,
+        beds=[BedResource(bed_number="ER-1", department_code="ER", ward_type="emergency", status="available", is_critical=True)],
+        staff=[
+            StaffResource(employee_code="DOC-1", role="doctor", department_code="ER", confirmed_available=True, qualifications=["acls"], hours_worked_week_to_date=10.0),
+            StaffResource(employee_code="NUR-1", role="nurse", department_code="ER", confirmed_available=True, qualifications=["triage"], hours_worked_week_to_date=10.0),
+        ],
+        equipment=[EquipmentResource(asset_tag="VENT-1", equipment_type="ventilator", department_code="ER", is_portable=True, status="available")],
+    )
+    req = [
+        EmergencyResourceRequest(
+            request_id="EMG-ACLS", patient_id="PAT-A", department_code="ER",
+            start_time=t0, end_time=t0 + timedelta(hours=4),
+            requires_bed=True, requires_critical_bed=True,
+            required_staff_roles={"doctor": 1, "nurse": 1},
+            required_qualifications=["acls"],
+            required_equipment_types={"ventilator": 1},
+            allow_partial_bundle=False,
+        )
+    ]
+    res = optimize_emergency_resources(snap, req, _emg_policy("partial"), reference_time=t0)
+    assert res.solver_status == "OPTIMAL"
+    assert res.fulfillment_status == "NONE"
+    assert res.proposed_assignments == []
+    unalloc = res.unallocated_requests[0]
+    assert unalloc.missing_resource_categories == ["staff:nurse"]
+    assert "missing_staff_nurse" in unalloc.diagnostic_codes
+    assert "atomic_bundle_blocked" in unalloc.diagnostic_codes
+    diag_detail = res.domain_details["unallocated_diagnostics"][0]
+    assert diag_detail["blocking_categories"] == ["staff:nurse"]
+    assert diag_detail["rolled_back_bundle_categories"] == ["bed", "staff:doctor", "equipment:ventilator"]

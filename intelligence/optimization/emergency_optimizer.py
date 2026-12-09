@@ -39,6 +39,7 @@ from intelligence.optimization.schemas import (
 )
 from intelligence.optimization.solver_utils import (
     SolverConfig,
+    add_interval_exclusivity_cliques,
     create_cp_model,
     scale_hours_to_minutes,
     solve_two_stage_lexicographic,
@@ -242,12 +243,14 @@ def optimize_emergency_resources(
     # 5. Global exclusivity & staff working-hour / rest constraints across ALL emergency requests
     for b_idx in range(len(snapshot.beds)):
         active_reqs = [r_idx for r_idx in range(len(requests)) if (r_idx, b_idx) in xb]
-        for i in range(len(active_reqs)):
-            r1 = active_reqs[i]
-            for j in range(i + 1, len(active_reqs)):
-                r2 = active_reqs[j]
-                if intervals_overlap(requests[r1].start_time, requests[r1].end_time, requests[r2].start_time, requests[r2].end_time):
-                    model.Add(xb[(r1, b_idx)] + xb[(r2, b_idx)] <= 1)
+        if len(active_reqs) > 1:
+            add_interval_exclusivity_cliques(
+                model,
+                [
+                    (xb[(r_idx, b_idx)], requests[r_idx].start_time, requests[r_idx].end_time)
+                    for r_idx in active_reqs
+                ],
+            )
 
     min_rest = float(policy.min_rest_hours_between_shifts or 0.0)
     for s_idx, member in enumerate(snapshot.staff):
@@ -348,8 +351,13 @@ def optimize_emergency_resources(
     partial_ids: list[str] = []
     unallocated: list[UnallocatedRequest] = []
     unfilled_ids: list[str] = []
+    unallocated_diagnostics: list[dict[str, Any]] = []
 
     if outcome.has_solution:
+        assigned_bed_idxs = {b_idx for (_, b_idx), var in xb.items() if var_vals.get(id(var), 0) == 1}
+        assigned_staff_idxs = {s_idx for (_, s_idx, _), var in xs.items() if var_vals.get(id(var), 0) == 1}
+        assigned_eq_idxs = {e_idx for (_, e_idx, _), var in xe.items() if var_vals.get(id(var), 0) == 1}
+
         for r_idx, req in enumerate(requests):
             is_full = var_vals.get(id(full_vars[r_idx]), 0) == 1
             req_props: list[AllocationProposal] = []
@@ -410,39 +418,77 @@ def optimize_emergency_resources(
 
             proposals.extend(req_props)
 
-            # Determine missing mandatory categories for non-full requests
-            missing_cats: list[str] = []
+            # Determine unallocated categories and distinguish blocking causes vs atomic bundle rollbacks
+            unallocated_bundle_cats: list[str] = []
             if req.requires_bed and not any(p.resource_category == "bed" for p in req_props):
-                missing_cats.append("bed")
+                unallocated_bundle_cats.append("bed")
             for role, need_cnt in req.required_staff_roles.items():
                 got = sum(1 for p in req_props if p.resource_category == "staff" and p.role == role)
                 if got < need_cnt:
-                    missing_cats.append(f"staff:{role}")
+                    unallocated_bundle_cats.append(f"staff:{role}")
             for eq_type, need_qty in req.required_equipment_types.items():
                 got = sum(1 for p in req_props if p.resource_category == "equipment" and p.equipment_type == eq_type)
                 if got < need_qty:
-                    missing_cats.append(f"equipment:{eq_type}")
+                    unallocated_bundle_cats.append(f"equipment:{eq_type}")
 
-            if is_full and not missing_cats:
+            if is_full and not unallocated_bundle_cats:
                 full_ids.append(req.request_id)
             else:
                 if req_props:
                     partial_ids.append(req.request_id)
                 else:
                     unfilled_ids.append(req.request_id)
-                diag_codes = sorted(set(missing_reasons[r_idx]) | {"insufficient_coordinated_resources"})
+
+                pre_solve_missing = sorted(set(missing_reasons[r_idx]))
+                contended_missing: list[str] = []
+                if not req_props and not pre_solve_missing:
+                    # Identify categories exhausted by competing higher-priority bundles
+                    avail_b = [bi for (ri, bi) in xb if ri == r_idx and bi not in assigned_bed_idxs]
+                    if req.requires_bed and not avail_b:
+                        contended_missing.append("bed")
+                    for role, need_cnt in req.required_staff_roles.items():
+                        avail_s = [si for (ri, si, rl) in xs if ri == r_idx and rl == role and si not in assigned_staff_idxs]
+                        if len(avail_s) < need_cnt:
+                            contended_missing.append(f"staff:{role}")
+                    for eq_type, need_qty in req.required_equipment_types.items():
+                        avail_e = [ei for (ri, ei, et) in xe if ri == r_idx and et == eq_type and ei not in assigned_eq_idxs]
+                        if len(avail_e) < need_qty:
+                            contended_missing.append(f"equipment:{eq_type}")
+
+                blocking_cats = sorted(set(pre_solve_missing or contended_missing))
+                reported_missing = blocking_cats if blocking_cats else unallocated_bundle_cats
+                rolled_back_cats = [c for c in unallocated_bundle_cats if c not in reported_missing]
+                diag_codes = sorted(
+                    {"insufficient_coordinated_resources"}
+                    | ({"atomic_bundle_blocked"} if rolled_back_cats and not req_props else set())
+                    | {f"missing_{c.replace(':', '_')}" for c in reported_missing}
+                )
+                exp_msg = (
+                    f"Emergency bundle '{req.request_id}' ({req.department_code}) blocked by insufficient eligible "
+                    f"{', '.join(reported_missing or ['resources'])}"
+                    + (
+                        f"; atomic bundle left {', '.join(rolled_back_cats)} unassigned."
+                        if rolled_back_cats
+                        else "."
+                    )
+                )
+                unallocated_diagnostics.append(
+                    {
+                        "request_id": req.request_id,
+                        "blocking_categories": reported_missing,
+                        "rolled_back_bundle_categories": rolled_back_cats,
+                        "all_unallocated_categories": unallocated_bundle_cats,
+                    }
+                )
                 unallocated.append(
                     UnallocatedRequest(
                         request_id=req.request_id,
                         resource_category="emergency",
                         requested_quantity=1,
                         allocated_quantity=0,
-                        missing_resource_categories=missing_cats or missing_reasons[r_idx],
+                        missing_resource_categories=reported_missing,
                         diagnostic_codes=diag_codes,
-                        explanation=(
-                            f"Emergency bundle '{req.request_id}' ({req.department_code}) missing: "
-                            f"{', '.join(missing_cats or ['resources'])}."
-                        ),
+                        explanation=exp_msg,
                     )
                 )
     elif outcome.solver_status in ("INFEASIBLE", "UNKNOWN"):
@@ -522,6 +568,7 @@ def optimize_emergency_resources(
             "fully_fulfilled_request_ids": full_ids,
             "partially_fulfilled_request_ids": partial_ids,
             "unfulfilled_request_ids": unfilled_ids,
+            "unallocated_diagnostics": unallocated_diagnostics,
             "bed_proposals": [p.model_dump() for p in bed_props],
             "staff_proposals": [p.model_dump() for p in staff_props],
             "equipment_proposals": [p.model_dump() for p in eq_props],

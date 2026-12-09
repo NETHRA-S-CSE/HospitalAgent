@@ -28,6 +28,7 @@ from intelligence.optimization.schemas import (
 )
 from intelligence.optimization.solver_utils import (
     SolverConfig,
+    add_interval_exclusivity_cliques,
     create_cp_model,
     scale_hours_to_minutes,
     solve_two_stage_lexicographic,
@@ -144,12 +145,15 @@ def optimize_staff_allocation(
 
     for s_idx, member in enumerate(snapshot.staff):
         active_shifts = [j_idx for j_idx in range(len(shift_requirements)) if (s_idx, j_idx) in y_vars]
-        for a_i in range(len(active_shifts)):
-            j1 = active_shifts[a_i]
-            for b_i in range(a_i + 1, len(active_shifts)):
-                j2 = active_shifts[b_i]
-                if shifts_conflict_for_same_staff(shift_requirements[j1], shift_requirements[j2], min_rest):
-                    model.Add(y_vars[(s_idx, j1)] + y_vars[(s_idx, j2)] <= 1)
+        if len(active_shifts) > 1:
+            add_interval_exclusivity_cliques(
+                model,
+                [
+                    (y_vars[(s_idx, j_idx)], shift_requirements[j_idx].start_time, shift_requirements[j_idx].end_time)
+                    for j_idx in active_shifts
+                ],
+                extra_rest_hours=min_rest,
+            )
 
         prior_mins = scale_hours_to_minutes(
             member.hours_worked_week_to_date + member.committed_hours_outside_horizon

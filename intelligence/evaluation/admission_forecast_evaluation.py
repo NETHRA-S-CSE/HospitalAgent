@@ -30,6 +30,7 @@ from intelligence.forecasting.admission_forecast import (
     DEFAULT_ADMISSION_MODEL_DIR,
     load_admission_forecast_bundle,
     postprocess_cumulative_matrix,
+    reconcile_admission_and_request_matrices,
 )
 from intelligence.forecasting.bed_forecast import (
     SUPPORTED_DEPARTMENTS,
@@ -276,6 +277,7 @@ def evaluate_admission_models(
     eval_results: dict[str, Any] = {"cum_admissions": {}, "cum_incoming_requests": {}}
     preds_by_target: dict[str, dict[str, dict[int, np.ndarray]]] = {}
     best_by_target_horizon: dict[str, str] = {}
+    raw_by_target_model: dict[str, dict[str, dict[int, np.ndarray]]] = {}
 
     for target_kind in ("cum_admissions", "cum_incoming_requests"):
         rate_col = _resolve_rate_column(test_df.columns, target_kind)
@@ -306,13 +308,40 @@ def evaluate_admission_models(
                     xgb_models[(target_kind, h, "POOLED")].predict(x_test), dtype=float
                 )
 
-        # Apply identical monotonic cumulative post-processing to every model
-        post_by_model = {
-            m_name: postprocess_cumulative_matrix(raw_map, horizons)[1]
-            for m_name, raw_map in raw_by_model.items()
-        }
-        preds_by_target[target_kind] = post_by_model
+        raw_by_target_model[target_kind] = raw_by_model
 
+    # Compute independent post-processing AND reconciled post-processing so pre/post reconciliation
+    # impact is measured without hiding raw model predictions.
+    unreconciled_by_target: dict[str, dict[str, dict[int, np.ndarray]]] = {}
+    unreconciled_exp_by_target: dict[str, dict[str, dict[int, np.ndarray]]] = {}
+    reconciled_exp_req_by_model: dict[str, dict[int, np.ndarray]] = {}
+    reconciled_int_req_by_model: dict[str, dict[int, np.ndarray]] = {}
+    cohort_adj_rate_by_model: dict[str, dict[int, float]] = {m: {} for m in raw_by_target_model["cum_admissions"]}
+
+    for target_kind in ("cum_admissions", "cum_incoming_requests"):
+        unreconciled_exp_by_target[target_kind] = {}
+        unreconciled_by_target[target_kind] = {}
+        for m_name, raw_map in raw_by_target_model[target_kind].items():
+            exp_m, int_m = postprocess_cumulative_matrix(raw_map, horizons)
+            unreconciled_exp_by_target[target_kind][m_name] = exp_m
+            unreconciled_by_target[target_kind][m_name] = int_m
+
+    for m_name in raw_by_target_model["cum_admissions"]:
+        _, _, rec_exp_req, rec_int_req, adj_mask = reconcile_admission_and_request_matrices(
+            raw_by_target_model["cum_admissions"][m_name],
+            raw_by_target_model["cum_incoming_requests"][m_name],
+            horizons,
+        )
+        reconciled_exp_req_by_model[m_name] = rec_exp_req
+        reconciled_int_req_by_model[m_name] = rec_int_req
+        for h in horizons:
+            cohort_adj_rate_by_model[m_name][h] = round(float(np.mean(adj_mask[h])), 6)
+
+    preds_by_target["cum_admissions"] = unreconciled_by_target["cum_admissions"]
+    preds_by_target["cum_incoming_requests"] = reconciled_int_req_by_model
+
+    for target_kind in ("cum_admissions", "cum_incoming_requests"):
+        post_by_model = preds_by_target[target_kind]
         for h in horizons:
             y_true = test_df[f"target_{target_kind}_{h}h"].to_numpy(dtype=float)
             overall = {
@@ -353,12 +382,21 @@ def evaluate_admission_models(
                         for m_name in post_by_model
                     }
 
-            eval_results[target_kind][str(h)] = {
+            entry: dict[str, Any] = {
                 "best_model_by_rmse": best_name,
                 "overall": overall,
                 "by_department": by_dept,
                 "normal_vs_surge": normal_vs_surge,
             }
+            if target_kind == "cum_incoming_requests":
+                entry["unreconciled_overall"] = {
+                    m_name: compute_admission_metrics(y_true, unreconciled_by_target[target_kind][m_name][h])
+                    for m_name in post_by_model
+                }
+                entry["cohort_reconciliation_rate"] = {
+                    m_name: cohort_adj_rate_by_model[m_name][h] for m_name in post_by_model
+                }
+            eval_results[target_kind][str(h)] = entry
 
     plot_paths: list[str] = []
     if generate_plots:

@@ -62,6 +62,16 @@ def run_forecasting_examples() -> dict[str, Any]:
         operational_state={"scheduled_roster_count": 6},
         staffing_policy={"min_required_staff": 6},
     )
+    staff_future_shift_16h = predict_staff_demand(
+        "ER",
+        16,
+        role="nurse",
+        issue_timestamp=inputs["staff_issue_ts"],
+        shift_history_df=inputs["shifts_df"],
+        hourly_occupancy_df=inputs["occ_with_emg"],
+        operational_state={"scheduled_roster_count": 6},
+        staffing_policy=None,
+    )
     inv_7d = predict_inventory_demand(
         "SUP-GLV-001",
         "ER",
@@ -99,6 +109,7 @@ def run_forecasting_examples() -> dict[str, Any]:
         "hospital_admission_forecast_6h": hosp_adm_6h,
         "staff_forecast_no_policy": staff_no_policy,
         "staff_forecast_with_policy": staff_with_policy,
+        "staff_forecast_future_shift_16h": staff_future_shift_16h,
         "inventory_forecast_er_gloves_7d": inv_7d,
         "hospital_inventory_forecast_gloves_7d": inv_hosp_7d,
         "standalone_stock_assessment": stock_check,

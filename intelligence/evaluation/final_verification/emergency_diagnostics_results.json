@@ -1,0 +1,48 @@
+{
+  "evaluated_at_utc": "2026-12-09T06:53:28.283985+00:00",
+  "feasible_acls_nurse_case": {
+    "fulfillment_status": "COMPLETE",
+    "proposals_count": 4,
+    "validation_passed": true
+  },
+  "missing_acls_nurse_case": {
+    "fulfillment_status": "NONE",
+    "proposals_count": 0,
+    "unallocated": [
+      {
+        "request_id": "REQ-EMG-ER-01",
+        "resource_category": "emergency",
+        "requested_quantity": 1,
+        "allocated_quantity": 0,
+        "missing_resource_categories": [
+          "staff:nurse"
+        ],
+        "diagnostic_codes": [
+          "atomic_bundle_blocked",
+          "insufficient_coordinated_resources",
+          "missing_staff_nurse"
+        ],
+        "explanation": "Emergency bundle 'REQ-EMG-ER-01' (ER) blocked by insufficient eligible staff:nurse; atomic bundle left bed, staff:doctor, equipment:ventilator unassigned."
+      }
+    ],
+    "unallocated_diagnostics": [
+      {
+        "request_id": "REQ-EMG-ER-01",
+        "blocking_categories": [
+          "staff:nurse"
+        ],
+        "rolled_back_bundle_categories": [
+          "bed",
+          "staff:doctor",
+          "equipment:ventilator"
+        ],
+        "all_unallocated_categories": [
+          "bed",
+          "staff:doctor",
+          "staff:nurse",
+          "equipment:ventilator"
+        ]
+      }
+    ]
+  }
+}

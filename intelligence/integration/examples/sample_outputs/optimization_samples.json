@@ -1,6 +1,6 @@
 {
   "bed_optimization": {
-    "optimization_id": "opt-0d1a25517512",
+    "optimization_id": "opt-6cc23b57a1c5",
     "optimization_type": "bed",
     "solver_engine": "ortools_cp_sat",
     "solver_status": "OPTIMAL",
@@ -10,7 +10,7 @@
     "snapshot_version": "provisional_v1",
     "proposed_assignments": [
       {
-        "assignment_id": "prop-bac91f6326a1",
+        "assignment_id": "prop-de2fe6b6f23e",
         "resource_category": "bed",
         "request_id": "REQ-BED-MED-01",
         "resource_id": "MED-202",
@@ -29,7 +29,7 @@
         }
       },
       {
-        "assignment_id": "prop-0ee16272554e",
+        "assignment_id": "prop-b2f3aaf1dc2c",
         "resource_category": "bed",
         "request_id": "REQ-BED-ICU-01",
         "resource_id": "ICU-301",
@@ -84,7 +84,7 @@
     "objective_value": 120.0,
     "best_objective_bound": 120.0,
     "optimality_gap": 0.0,
-    "execution_time_ms": 28.762,
+    "execution_time_ms": 22.977,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -104,22 +104,26 @@
         "MED-202"
       ],
       "latency_breakdown_ms": {
-        "model_build_ms": 1.753,
-        "solver_only_ms": 25.467,
-        "validation_ms": 0.113,
-        "end_to_end_decision_ms": 28.762,
+        "eligibility_scan_ms": 0.353,
+        "constraint_objective_build_ms": 0.406,
+        "model_build_ms": 1.752,
+        "solver_only_ms": 19.061,
+        "validation_ms": 0.17,
+        "end_to_end_decision_ms": 22.977,
+        "num_decision_vars": 3,
+        "num_overlap_cliques": 0,
         "lexicographic_two_stage": true,
         "stage1_solver_status": "OPTIMAL",
         "stage1_objective_value": 15.0,
-        "stage1_solver_only_ms": 20.802,
+        "stage1_solver_only_ms": 15.045,
         "stage2_solver_status": "OPTIMAL",
-        "stage2_solver_only_ms": 4.665,
-        "total_solver_only_ms": 25.467
+        "stage2_solver_only_ms": 4.016,
+        "total_solver_only_ms": 19.061
       }
     }
   },
   "staff_optimization": {
-    "optimization_id": "opt-e39db5d57fc5",
+    "optimization_id": "opt-ff9af59df505",
     "optimization_type": "staff",
     "solver_engine": "ortools_cp_sat",
     "solver_status": "OPTIMAL",
@@ -129,7 +133,7 @@
     "snapshot_version": "provisional_v1",
     "proposed_assignments": [
       {
-        "assignment_id": "prop-fb410736dc21",
+        "assignment_id": "prop-bfc3e58ce0c5",
         "resource_category": "staff",
         "request_id": "SHIFT-MED-DAY-01",
         "resource_id": "NUR-MED-01",
@@ -168,7 +172,7 @@
     "objective_value": -2160.0,
     "best_objective_bound": -2160.0,
     "optimality_gap": 0.0,
-    "execution_time_ms": 3.964,
+    "execution_time_ms": 7.477,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -208,22 +212,22 @@
         "NUR-MED-01": 12.0
       },
       "latency_breakdown_ms": {
-        "model_build_ms": 1.1,
-        "solver_only_ms": 2.005,
-        "validation_ms": 0.083,
-        "end_to_end_decision_ms": 3.964,
+        "model_build_ms": 2.093,
+        "solver_only_ms": 4.033,
+        "validation_ms": 0.099,
+        "end_to_end_decision_ms": 7.477,
         "lexicographic_two_stage": true,
         "stage1_solver_status": "OPTIMAL",
         "stage1_objective_value": 1.0,
-        "stage1_solver_only_ms": 0.973,
+        "stage1_solver_only_ms": 2.873,
         "stage2_solver_status": "OPTIMAL",
-        "stage2_solver_only_ms": 1.032,
-        "total_solver_only_ms": 2.005
+        "stage2_solver_only_ms": 1.16,
+        "total_solver_only_ms": 4.033
       }
     }
   },
   "equipment_optimization": {
-    "optimization_id": "opt-64f8d66eae84",
+    "optimization_id": "opt-28b3056995ea",
     "optimization_type": "equipment",
     "solver_engine": "ortools_cp_sat",
     "solver_status": "OPTIMAL",
@@ -233,7 +237,7 @@
     "snapshot_version": "provisional_v1",
     "proposed_assignments": [
       {
-        "assignment_id": "prop-45b2c56e90b1",
+        "assignment_id": "prop-acc4b809dd48",
         "resource_category": "equipment",
         "request_id": "REQ-EQ-MON-01",
         "resource_id": "EQ-MON-001",
@@ -278,7 +282,7 @@
     "objective_value": 1.0,
     "best_objective_bound": 1.0,
     "optimality_gap": 0.0,
-    "execution_time_ms": 2.27,
+    "execution_time_ms": 2.774,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -294,22 +298,238 @@
         "ventilator": 1
       },
       "latency_breakdown_ms": {
-        "model_build_ms": 1.144,
-        "solver_only_ms": 0.673,
-        "validation_ms": 0.056,
-        "end_to_end_decision_ms": 2.27,
+        "model_build_ms": 1.252,
+        "solver_only_ms": 0.922,
+        "validation_ms": 0.081,
+        "end_to_end_decision_ms": 2.774,
         "lexicographic_two_stage": true,
         "stage1_solver_status": "OPTIMAL",
         "stage1_objective_value": 1.0,
-        "stage1_solver_only_ms": 0.673,
+        "stage1_solver_only_ms": 0.922,
         "stage2_solver_status": null,
         "stage2_solver_only_ms": 0.0,
-        "total_solver_only_ms": 0.673
+        "total_solver_only_ms": 0.922
       }
     }
   },
   "emergency_optimization": {
-    "optimization_id": "opt-c3bab6b24751",
+    "optimization_id": "opt-649e6b6e664a",
+    "optimization_type": "emergency",
+    "solver_engine": "ortools_cp_sat",
+    "solver_status": "OPTIMAL",
+    "fulfillment_status": "COMPLETE",
+    "snapshot_id": "example-snap-001",
+    "snapshot_timestamp": "2026-12-08T08:00:00Z",
+    "snapshot_version": "provisional_v1",
+    "proposed_assignments": [
+      {
+        "assignment_id": "prop-a19dd2462ae5",
+        "resource_category": "bed",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "ER-101",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "is_critical": true,
+          "ward_type": "emergency"
+        }
+      },
+      {
+        "assignment_id": "prop-5b428f094baa",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "DOC-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "doctor",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "qualifications": [
+            "acls",
+            "emergency_medicine"
+          ]
+        }
+      },
+      {
+        "assignment_id": "prop-2a7cef48d5c2",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "NUR-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "nurse",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "qualifications": [
+            "triage",
+            "acls"
+          ]
+        }
+      },
+      {
+        "assignment_id": "prop-14ba0360d8c0",
+        "resource_category": "equipment",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "EQ-VENT-001",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": "ventilator",
+        "patient_id": "PAT-999",
+        "details": {
+          "is_portable": true
+        }
+      }
+    ],
+    "unallocated_requests": [],
+    "resource_utilization": {
+      "total_emergency_requests": 1,
+      "fully_fulfilled_requests": 1,
+      "partially_fulfilled_requests": 0,
+      "unfulfilled_requests": 0,
+      "fulfillment_rate": 1.0,
+      "beds_allocated": 1,
+      "staff_allocated": 2,
+      "equipment_allocated": 1,
+      "transfers_count": 0
+    },
+    "constraint_violations": [],
+    "existing_historical_violations": [],
+    "diagnostics": [],
+    "objective_value": 8000.0,
+    "best_objective_bound": 8000.0,
+    "optimality_gap": 0.0,
+    "execution_time_ms": 8.872,
+    "validation_passed": true,
+    "requires_human_approval": true,
+    "backend_revalidation_required": true,
+    "executable": false,
+    "synthetic_only": true,
+    "is_clinically_validated": false,
+    "policy_version": "synthetic_sim_policy_v0.1",
+    "policy_source": "synthetic_test_policy",
+    "domain_details": {
+      "fully_fulfilled_request_ids": [
+        "REQ-EMG-ER-01"
+      ],
+      "partially_fulfilled_request_ids": [],
+      "unfulfilled_request_ids": [],
+      "unallocated_diagnostics": [],
+      "bed_proposals": [
+        {
+          "assignment_id": "prop-a19dd2462ae5",
+          "resource_category": "bed",
+          "request_id": "REQ-EMG-ER-01",
+          "resource_id": "ER-101",
+          "target_department_code": "ER",
+          "source_department_code": "ER",
+          "is_transfer": false,
+          "start_time": "2026-12-08T08:00:00Z",
+          "end_time": "2026-12-08T12:00:00Z",
+          "role": null,
+          "equipment_type": null,
+          "patient_id": "PAT-999",
+          "details": {
+            "is_critical": true,
+            "ward_type": "emergency"
+          }
+        }
+      ],
+      "staff_proposals": [
+        {
+          "assignment_id": "prop-5b428f094baa",
+          "resource_category": "staff",
+          "request_id": "REQ-EMG-ER-01",
+          "resource_id": "DOC-ER-01",
+          "target_department_code": "ER",
+          "source_department_code": "ER",
+          "is_transfer": false,
+          "start_time": "2026-12-08T08:00:00Z",
+          "end_time": "2026-12-08T12:00:00Z",
+          "role": "doctor",
+          "equipment_type": null,
+          "patient_id": "PAT-999",
+          "details": {
+            "qualifications": [
+              "acls",
+              "emergency_medicine"
+            ]
+          }
+        },
+        {
+          "assignment_id": "prop-2a7cef48d5c2",
+          "resource_category": "staff",
+          "request_id": "REQ-EMG-ER-01",
+          "resource_id": "NUR-ER-01",
+          "target_department_code": "ER",
+          "source_department_code": "ER",
+          "is_transfer": false,
+          "start_time": "2026-12-08T08:00:00Z",
+          "end_time": "2026-12-08T12:00:00Z",
+          "role": "nurse",
+          "equipment_type": null,
+          "patient_id": "PAT-999",
+          "details": {
+            "qualifications": [
+              "triage",
+              "acls"
+            ]
+          }
+        }
+      ],
+      "equipment_proposals": [
+        {
+          "assignment_id": "prop-14ba0360d8c0",
+          "resource_category": "equipment",
+          "request_id": "REQ-EMG-ER-01",
+          "resource_id": "EQ-VENT-001",
+          "target_department_code": "ER",
+          "source_department_code": "ER",
+          "is_transfer": false,
+          "start_time": "2026-12-08T08:00:00Z",
+          "end_time": "2026-12-08T12:00:00Z",
+          "role": null,
+          "equipment_type": "ventilator",
+          "patient_id": "PAT-999",
+          "details": {
+            "is_portable": true
+          }
+        }
+      ],
+      "latency_breakdown_ms": {
+        "model_build_ms": 1.831,
+        "solver_only_ms": 3.078,
+        "validation_ms": 0.355,
+        "end_to_end_decision_ms": 8.872,
+        "lexicographic_two_stage": true,
+        "stage1_solver_status": "OPTIMAL",
+        "stage1_objective_value": 10.0,
+        "stage1_solver_only_ms": 1.727,
+        "stage2_solver_status": "OPTIMAL",
+        "stage2_solver_only_ms": 1.351,
+        "total_solver_only_ms": 3.078
+      }
+    }
+  },
+  "emergency_qualification_blocked_diagnostic": {
+    "optimization_id": "opt-733464d6c19a",
     "optimization_type": "emergency",
     "solver_engine": "ortools_cp_sat",
     "solver_status": "OPTIMAL",
@@ -325,16 +545,14 @@
         "requested_quantity": 1,
         "allocated_quantity": 0,
         "missing_resource_categories": [
-          "bed",
-          "staff:doctor",
-          "staff:nurse",
-          "equipment:ventilator"
-        ],
-        "diagnostic_codes": [
-          "insufficient_coordinated_resources",
           "staff:nurse"
         ],
-        "explanation": "Emergency bundle 'REQ-EMG-ER-01' (ER) missing: bed, staff:doctor, staff:nurse, equipment:ventilator."
+        "diagnostic_codes": [
+          "atomic_bundle_blocked",
+          "insufficient_coordinated_resources",
+          "missing_staff_nurse"
+        ],
+        "explanation": "Emergency bundle 'REQ-EMG-ER-01' (ER) blocked by insufficient eligible staff:nurse; atomic bundle left bed, staff:doctor, equipment:ventilator unassigned."
       }
     ],
     "resource_utilization": {
@@ -354,7 +572,7 @@
     "objective_value": -0.0,
     "best_objective_bound": -0.0,
     "optimality_gap": 0.0,
-    "execution_time_ms": 3.864,
+    "execution_time_ms": 5.359,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -369,36 +587,130 @@
       "unfulfilled_request_ids": [
         "REQ-EMG-ER-01"
       ],
+      "unallocated_diagnostics": [
+        {
+          "request_id": "REQ-EMG-ER-01",
+          "blocking_categories": [
+            "staff:nurse"
+          ],
+          "rolled_back_bundle_categories": [
+            "bed",
+            "staff:doctor",
+            "equipment:ventilator"
+          ],
+          "all_unallocated_categories": [
+            "bed",
+            "staff:doctor",
+            "staff:nurse",
+            "equipment:ventilator"
+          ]
+        }
+      ],
       "bed_proposals": [],
       "staff_proposals": [],
       "equipment_proposals": [],
       "latency_breakdown_ms": {
-        "model_build_ms": 1.177,
-        "solver_only_ms": 1.764,
-        "validation_ms": 0.039,
-        "end_to_end_decision_ms": 3.864,
+        "model_build_ms": 1.442,
+        "solver_only_ms": 2.352,
+        "validation_ms": 0.057,
+        "end_to_end_decision_ms": 5.359,
         "lexicographic_two_stage": true,
         "stage1_solver_status": "OPTIMAL",
         "stage1_objective_value": -0.0,
-        "stage1_solver_only_ms": 0.921,
+        "stage1_solver_only_ms": 1.159,
         "stage2_solver_status": "OPTIMAL",
-        "stage2_solver_only_ms": 0.843,
-        "total_solver_only_ms": 1.764
+        "stage2_solver_only_ms": 1.193,
+        "total_solver_only_ms": 2.352
       }
     }
   },
   "multi_resource_optimization": {
-    "optimization_id": "opt-cfd2e342ce7f",
+    "optimization_id": "opt-3bcdbff890a2",
     "optimization_type": "multi_resource",
     "solver_engine": "ortools_cp_sat",
     "solver_status": "OPTIMAL",
-    "fulfillment_status": "PARTIAL",
+    "fulfillment_status": "COMPLETE",
     "snapshot_id": "example-snap-001",
     "snapshot_timestamp": "2026-12-08T08:00:00Z",
     "snapshot_version": "provisional_v1",
     "proposed_assignments": [
       {
-        "assignment_id": "prop-f7314913109e",
+        "assignment_id": "prop-b23fba0b082b",
+        "resource_category": "bed",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "ER-101",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "is_critical": true,
+          "ward_type": "emergency"
+        }
+      },
+      {
+        "assignment_id": "prop-2995837322bf",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "DOC-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "doctor",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "qualifications": [
+            "acls",
+            "emergency_medicine"
+          ]
+        }
+      },
+      {
+        "assignment_id": "prop-65026cc76d18",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "NUR-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "nurse",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {
+          "qualifications": [
+            "triage",
+            "acls"
+          ]
+        }
+      },
+      {
+        "assignment_id": "prop-8e49e2a32c57",
+        "resource_category": "equipment",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "EQ-VENT-001",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": "ventilator",
+        "patient_id": "PAT-999",
+        "details": {
+          "is_portable": true
+        }
+      },
+      {
+        "assignment_id": "prop-37775dfa140e",
         "resource_category": "bed",
         "request_id": "REQ-BED-MED-01",
         "resource_id": "MED-202",
@@ -417,7 +729,7 @@
         }
       },
       {
-        "assignment_id": "prop-5ae47d354e79",
+        "assignment_id": "prop-14c23c28d482",
         "resource_category": "bed",
         "request_id": "REQ-BED-ICU-01",
         "resource_id": "ICU-301",
@@ -436,7 +748,7 @@
         }
       },
       {
-        "assignment_id": "prop-a08aec9762b2",
+        "assignment_id": "prop-1e9b96876f8c",
         "resource_category": "staff",
         "request_id": "SHIFT-MED-DAY-01",
         "resource_id": "NUR-MED-01",
@@ -457,7 +769,7 @@
         }
       },
       {
-        "assignment_id": "prop-455188caeade",
+        "assignment_id": "prop-cd43a60586fa",
         "resource_category": "equipment",
         "request_id": "REQ-EQ-MON-01",
         "resource_id": "EQ-MON-001",
@@ -475,25 +787,7 @@
         }
       }
     ],
-    "unallocated_requests": [
-      {
-        "request_id": "REQ-EMG-ER-01",
-        "resource_category": "emergency",
-        "requested_quantity": 1,
-        "allocated_quantity": 0,
-        "missing_resource_categories": [
-          "bed",
-          "staff:doctor",
-          "staff:nurse",
-          "equipment:ventilator"
-        ],
-        "diagnostic_codes": [
-          "insufficient_coordinated_resources",
-          "staff:nurse"
-        ],
-        "explanation": "Emergency bundle 'REQ-EMG-ER-01' (ER) missing: bed, staff:doctor, staff:nurse, equipment:ventilator."
-      }
-    ],
+    "unallocated_requests": [],
     "resource_utilization": {
       "stages_executed": [
         "emergency",
@@ -501,14 +795,14 @@
         "staff",
         "equipment"
       ],
-      "total_proposals": 4,
-      "total_unallocated": 1,
+      "total_proposals": 8,
+      "total_unallocated": 0,
       "transfers_count": 0
     },
     "constraint_violations": [],
     "existing_historical_violations": [],
     "diagnostics": [
-      "[emergency] solver=OPTIMAL, fulfillment=NONE, proposals=0",
+      "[emergency] solver=OPTIMAL, fulfillment=COMPLETE, proposals=4",
       "[bed] solver=OPTIMAL, fulfillment=COMPLETE, proposals=2",
       "[staff] solver=OPTIMAL, fulfillment=COMPLETE, proposals=1",
       "[equipment] solver=OPTIMAL, fulfillment=COMPLETE, proposals=1"
@@ -516,7 +810,7 @@
     "objective_value": null,
     "best_objective_bound": null,
     "optimality_gap": null,
-    "execution_time_ms": 28.723,
+    "execution_time_ms": 20.782,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -527,21 +821,21 @@
     "policy_source": "synthetic_test_policy",
     "domain_details": {
       "stage_summaries": {
-        "emergency": "NONE",
+        "emergency": "COMPLETE",
         "bed": "COMPLETE",
         "staff": "COMPLETE",
         "equipment": "COMPLETE"
       },
       "latency_breakdown_ms": {
-        "model_build_ms": 8.747,
-        "solver_only_ms": 10.217,
-        "validation_ms": 1.15,
-        "end_to_end_decision_ms": 28.723
+        "model_build_ms": 5.863,
+        "solver_only_ms": 8.515,
+        "validation_ms": 0.312,
+        "end_to_end_decision_ms": 20.782
       }
     }
   },
   "rule_based_baseline": {
-    "optimization_id": "opt-ed62c653039d",
+    "optimization_id": "opt-7904dce326dd",
     "optimization_type": "multi_resource",
     "solver_engine": "rule_based_greedy_baseline",
     "solver_status": "FEASIBLE",
@@ -549,20 +843,151 @@
     "snapshot_id": "example-snap-001",
     "snapshot_timestamp": "2026-12-08T08:00:00Z",
     "snapshot_version": "provisional_v1",
-    "proposed_assignments": [],
+    "proposed_assignments": [
+      {
+        "assignment_id": "prop-b43c72389d8a",
+        "resource_category": "bed",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "ER-101",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-57b25e899a18",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "DOC-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "doctor",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-8375f5d3ffa6",
+        "resource_category": "staff",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "NUR-ER-01",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": "nurse",
+        "equipment_type": null,
+        "patient_id": "PAT-999",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-914d9de59d10",
+        "resource_category": "equipment",
+        "request_id": "REQ-EMG-ER-01",
+        "resource_id": "EQ-VENT-001",
+        "target_department_code": "ER",
+        "source_department_code": "ER",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": "ventilator",
+        "patient_id": "PAT-999",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-21865f9ec827",
+        "resource_category": "bed",
+        "request_id": "REQ-BED-ICU-01",
+        "resource_id": "ICU-301",
+        "target_department_code": "ICU",
+        "source_department_code": "ICU",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T16:00:00Z",
+        "role": null,
+        "equipment_type": null,
+        "patient_id": "PAT-102",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-b34e7dbba4a0",
+        "resource_category": "bed",
+        "request_id": "REQ-BED-MED-01",
+        "resource_id": "MED-201",
+        "target_department_code": "MED",
+        "source_department_code": "MED",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T14:00:00Z",
+        "role": null,
+        "equipment_type": null,
+        "patient_id": "PAT-101",
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-ad939166b134",
+        "resource_category": "staff",
+        "request_id": "SHIFT-MED-DAY-01",
+        "resource_id": "NUR-MED-01",
+        "target_department_code": "MED",
+        "source_department_code": "MED",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T16:00:00Z",
+        "role": "nurse",
+        "equipment_type": null,
+        "patient_id": null,
+        "details": {}
+      },
+      {
+        "assignment_id": "prop-cd6d0b751808",
+        "resource_category": "equipment",
+        "request_id": "REQ-EQ-MON-01",
+        "resource_id": "EQ-MON-001",
+        "target_department_code": "MED",
+        "source_department_code": "MED",
+        "is_transfer": false,
+        "start_time": "2026-12-08T08:00:00Z",
+        "end_time": "2026-12-08T12:00:00Z",
+        "role": null,
+        "equipment_type": "patient_monitor",
+        "patient_id": null,
+        "details": {}
+      }
+    ],
     "unallocated_requests": [],
     "resource_utilization": {
-      "proposals_count": 0,
+      "stages_executed": [
+        "emergency",
+        "bed",
+        "staff",
+        "equipment"
+      ],
+      "total_requests_evaluated": 5,
+      "empty_request_batch": false,
+      "proposals_count": 8,
       "unallocated_count": 0,
       "transfers_count": 0
     },
     "constraint_violations": [],
     "existing_historical_violations": [],
-    "diagnostics": [],
+    "diagnostics": [
+      "Executed greedy baseline across stages: emergency, bed, staff, equipment."
+    ],
     "objective_value": null,
     "best_objective_bound": null,
     "optimality_gap": null,
-    "execution_time_ms": 0.651,
+    "execution_time_ms": 1.918,
     "validation_passed": true,
     "requires_human_approval": true,
     "backend_revalidation_required": true,
@@ -572,12 +997,20 @@
     "policy_version": "synthetic_sim_policy_v0.1",
     "policy_source": "synthetic_test_policy",
     "domain_details": {
+      "stages_executed": [
+        "emergency",
+        "bed",
+        "staff",
+        "equipment"
+      ],
+      "empty_request_batch": false,
+      "total_requests_evaluated": 5,
       "latency_breakdown_ms": {
-        "snapshot_prep_ms": 0.549,
-        "greedy_only_ms": 0.005,
-        "solver_only_ms": 0.005,
-        "validation_ms": 0.0,
-        "end_to_end_decision_ms": 0.651
+        "snapshot_prep_ms": 0.557,
+        "greedy_only_ms": 0.874,
+        "solver_only_ms": 0.874,
+        "validation_ms": 0.397,
+        "end_to_end_decision_ms": 1.918
       }
     }
   },

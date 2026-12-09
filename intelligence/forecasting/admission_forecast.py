@@ -66,6 +66,46 @@ def postprocess_cumulative_matrix(
     return expected_out, rounded_out
 
 
+def reconcile_admission_and_request_matrices(
+    raw_admissions_by_horizon: dict[int, np.ndarray],
+    raw_requests_by_horizon: dict[int, np.ndarray],
+    horizons: tuple[int, ...] | list[int],
+) -> tuple[
+    dict[int, np.ndarray],
+    dict[int, np.ndarray],
+    dict[int, np.ndarray],
+    dict[int, np.ndarray],
+    dict[int, np.ndarray],
+]:
+    """Reconcile cumulative admissions and incoming-request forecasts on the same cohort.
+
+    In the synthetic hospital generator, ``incoming_requests_count == admissions_count +
+    unmet_bed_demand`` at every hour (admissions never drain an external queue), so
+    ``expected_admissions <= expected_incoming_requests`` must hold continuously BEFORE
+    rounding across all horizons. Because ``max(f(h), g(h))`` of two non-decreasing
+    curves is also non-decreasing, both horizon monotonicity and cohort consistency hold
+    jointly.
+
+    Returns ``(exp_adm, int_adm, exp_req, int_req, cohort_adjusted_mask)``.
+    """
+    sorted_h = sorted(int(h) for h in horizons)
+    exp_adm_map, int_adm_map = postprocess_cumulative_matrix(raw_admissions_by_horizon, sorted_h)
+    exp_req_map, _ = postprocess_cumulative_matrix(raw_requests_by_horizon, sorted_h)
+
+    rec_exp_req_map: dict[int, np.ndarray] = {}
+    rec_int_req_map: dict[int, np.ndarray] = {}
+    adjusted_map: dict[int, np.ndarray] = {}
+    for h in sorted_h:
+        adj_mask = exp_req_map[h] < exp_adm_map[h] - 1e-12
+        rec_exp = np.maximum(exp_req_map[h], exp_adm_map[h])
+        rec_int = np.maximum(int_adm_map[h], np.rint(rec_exp).astype(int))
+        rec_exp_req_map[h] = rec_exp
+        rec_int_req_map[h] = rec_int
+        adjusted_map[h] = adj_mask
+
+    return exp_adm_map, int_adm_map, rec_exp_req_map, rec_int_req_map, adjusted_map
+
+
 def load_admission_forecast_bundle(
     model_dir: Path | None = None,
     horizons: tuple[int, ...] | None = None,
@@ -278,23 +318,26 @@ def predict_admission_demand(
         for h in supported_horizons
     }
 
-    exp_adm_map, int_adm_map = postprocess_cumulative_matrix(raw_adm, supported_horizons)
-    exp_req_map, int_req_map = postprocess_cumulative_matrix(raw_req, supported_horizons)
+    exp_adm_map, int_adm_map, exp_req_map, int_req_map, cohort_adj_map = (
+        reconcile_admission_and_request_matrices(raw_adm, raw_req, supported_horizons)
+    )
 
     raw_adm_h = float(max(0.0, raw_adm[horizon][0]))
-    exp_adm_h = float(exp_adm_map[horizon][0])
+    exp_adm_h = round(float(exp_adm_map[horizon][0]), 4)
     pred_adm_h = int(int_adm_map[horizon][0])
 
     raw_req_h = float(max(0.0, raw_req[horizon][0]))
-    exp_req_h = float(exp_req_map[horizon][0])
-    pred_req_h = int(int_req_map[horizon][0])
+    exp_req_h = round(float(exp_req_map[horizon][0]), 4)
+    if exp_req_h < exp_adm_h:
+        exp_req_h = exp_adm_h
+    pred_req_h = max(pred_adm_h, int(int_req_map[horizon][0]))
 
-    # Ensure incoming_requests >= admitted patients when reconciling both cumulative targets
-    if pred_req_h < pred_adm_h:
-        pred_req_h = pred_adm_h
-        exp_req_h = max(exp_req_h, exp_adm_h)
+    expected_overflow = round(max(0.0, exp_req_h - exp_adm_h), 4)
+    cohort_reconciled = bool(cohort_adj_map[horizon][0]) or (round(raw_req_h, 4) < round(raw_adm_h, 4))
 
-    monotonicity_adjusted = bool(abs(exp_adm_h - raw_adm_h) > 1e-9 or abs(exp_req_h - raw_req_h) > 1e-9)
+    monotonicity_adjusted = bool(
+        (exp_adm_h > round(raw_adm_h, 4) + 1e-6) or (exp_req_h > round(raw_req_h, 4) + 1e-6)
+    )
     interval_end = issue_ts + pd.Timedelta(hours=horizon)
 
     return {
@@ -304,11 +347,15 @@ def predict_admission_demand(
         "forecast_issued_at": issue_ts.isoformat(),
         "forecast_interval_start": issue_ts.isoformat(),
         "forecast_interval_end": interval_end.isoformat(),
-        "expected_admissions": round(exp_adm_h, 4),
+        "raw_expected_admissions": round(raw_adm_h, 4),
+        "raw_expected_incoming_requests": round(raw_req_h, 4),
+        "expected_admissions": exp_adm_h,
         "predicted_admissions": pred_adm_h,
-        "expected_incoming_requests": round(exp_req_h, 4),
+        "expected_incoming_requests": exp_req_h,
         "predicted_incoming_requests": pred_req_h,
+        "expected_overflow": expected_overflow,
         "predicted_expected_overflow": max(0, pred_req_h - pred_adm_h),
+        "cohort_reconciled": cohort_reconciled,
         "monotonicity_adjusted": monotonicity_adjusted,
         "model_version": metadata["model_version"],
         "selected_architecture": arch,
@@ -320,7 +367,7 @@ def predict_admission_demand(
             "Model trained exclusively on 365-day synthetic hospital operational data (seed=42).",
             "Cumulative forecast spans (forecast_interval_start, forecast_interval_end].",
             "Not capped at physical bed capacity because patient turnover enables > capacity admissions.",
-            "Monotonic cumulative post-processing applied identically across evaluation and inference.",
+            "Monotonic cumulative post-processing and continuous cohort reconciliation (admissions <= incoming_requests) applied identically across evaluation and inference.",
             "Not clinically validated admission guidance; requires authorized human review.",
         ],
     }
@@ -351,6 +398,9 @@ def predict_hospital_admission_demand(
     total_exp_adm = round(sum(item["expected_admissions"] for item in by_department.values()), 4)
     total_req = sum(item["predicted_incoming_requests"] for item in by_department.values())
     total_exp_req = round(sum(item["expected_incoming_requests"] for item in by_department.values()), 4)
+    total_raw_adm = round(sum(item["raw_expected_admissions"] for item in by_department.values()), 4)
+    total_raw_req = round(sum(item["raw_expected_incoming_requests"] for item in by_department.values()), 4)
+    total_exp_overflow = round(max(0.0, total_exp_req - total_exp_adm), 4)
     sample = next(iter(by_department.values()))
 
     return {
@@ -359,10 +409,14 @@ def predict_hospital_admission_demand(
         "forecast_issued_at": sample["forecast_issued_at"],
         "forecast_interval_start": sample["forecast_interval_start"],
         "forecast_interval_end": sample["forecast_interval_end"],
+        "total_raw_expected_admissions": total_raw_adm,
+        "total_raw_expected_incoming_requests": total_raw_req,
         "total_predicted_admissions": total_adm,
         "total_expected_admissions": total_exp_adm,
         "total_predicted_incoming_requests": total_req,
         "total_expected_incoming_requests": total_exp_req,
+        "total_expected_overflow": total_exp_overflow,
+        "total_predicted_expected_overflow": max(0, total_req - total_adm),
         "by_department": by_department,
         "model_version": sample["model_version"],
         "data_source": "intelligence",

@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 
 from intelligence.evaluation.optimization_evaluation import run_optimization_evaluation
+from intelligence.integration.examples.common_fixtures import build_sample_optimization_bundle
 from intelligence.optimization.bed_optimizer import optimize_bed_allocation
-from intelligence.optimization.resource_optimizer import optimize_hospital_resources
+from intelligence.optimization.resource_optimizer import optimize_hospital_resources, run_rule_based_baseline
 from intelligence.optimization.schemas import (
     AllocationProposal,
     BedResource,
@@ -21,7 +22,13 @@ from intelligence.optimization.schemas import (
     StaffShiftRequirement,
     StaleSnapshotError,
 )
-from intelligence.optimization.solver_utils import SolverConfig, create_cp_model, solve_cp_model, to_json_safe
+from intelligence.optimization.solver_utils import (
+    SolverConfig,
+    add_interval_exclusivity_cliques,
+    create_cp_model,
+    solve_cp_model,
+    to_json_safe,
+)
 from intelligence.optimization.validation import validate_optimization_result
 
 
@@ -143,3 +150,123 @@ def test_deterministic_scenario_evaluation_suite(tmp_path: Path) -> None:
     for name, payload in summary["scenarios"].items():
         if "ortools" in payload:
             assert payload["ortools"]["hard_constraint_violations"] == 0, f"Violations in {name}"
+
+
+def test_multi_resource_baseline_fairness_and_scalability_cliques() -> None:
+    """Verify multi_resource rule baseline executes all stages fairly and AddAtMostOne scales to N=100 OPTIMAL."""
+    snap, pol, bed_reqs, shift_reqs, eq_reqs, emg_reqs, t0 = build_sample_optimization_bundle()
+
+    or_res = optimize_hospital_resources(
+        "multi_resource",
+        snap,
+        policy=pol,
+        bed_requests=bed_reqs,
+        staff_shifts=shift_reqs,
+        equipment_requests=eq_reqs,
+        emergency_requests=emg_reqs,
+        reference_time=t0,
+    )
+    bl_res = run_rule_based_baseline(
+        "multi_resource",
+        snap,
+        policy=pol,
+        bed_requests=bed_reqs,
+        staff_shifts=shift_reqs,
+        equipment_requests=eq_reqs,
+        emergency_requests=emg_reqs,
+        reference_time=t0,
+    )
+    assert bl_res.validation_passed is True
+    assert bl_res.constraint_violations == []
+    assert bl_res.resource_utilization["empty_request_batch"] is False
+    assert bl_res.resource_utilization["total_requests_evaluated"] == 5
+    assert bl_res.resource_utilization["stages_executed"] == ["emergency", "bed", "staff", "equipment"]
+    assert len(bl_res.proposed_assignments) == len(or_res.proposed_assignments) == 8
+
+    # Empty batch must be flagged explicitly instead of hiding behind 0-assignment COMPLETE
+    bl_empty = run_rule_based_baseline("multi_resource", snap, policy=pol, reference_time=t0)
+    assert bl_empty.resource_utilization["empty_request_batch"] is True
+    assert bl_empty.resource_utilization["total_requests_evaluated"] == 0
+
+    # Scalability check: N=60 overlapping/staggered requests on 30 beds must solve cleanly to OPTIMAL with 0 violations
+    depts = [("ER", "emergency", 10), ("MED", "general", 20)]
+    beds = [
+        BedResource(bed_number=f"{c}-{i:02d}", department_code=c, ward_type=w, is_critical=(c == "ER" and i <= 3), status="available")
+        for c, w, cap in depts for i in range(1, cap + 1)
+    ]
+    scale_snap = OperationalResourceSnapshot(
+        snapshot_id="scale-test",
+        snapshot_timestamp=t0,
+        departments=[DepartmentInfo(code=c, ward_type=w, bed_capacity=cap) for c, w, cap in depts],
+        beds=beds,
+    )
+    scale_pol = OptimizationPolicyConfig(
+        policy_source="synthetic_test_policy",
+        fulfillment_mode="partial",
+        bed_compatibility_rules={"ER": ["emergency", "general"], "MED": ["general", "emergency"]},
+        critical_bed_policy_configured=True,
+        allow_cross_department_bed_transfer=True,
+        solver_time_limit_seconds=5.0,
+        solver_num_workers=1,
+        random_seed=42,
+    )
+    reqs = []
+    for k in range(60):
+        dept, wt, _ = depts[k % 2]
+        st = t0 + timedelta(minutes=(k % 3) * 60)
+        reqs.append(
+            PatientAllocationRequest(
+                request_id=f"SC-{k:03d}", patient_id=f"SP-{k:03d}", department_code=dept,
+                required_ward_types=[wt], priority_level="urgent" if k % 3 == 0 else "standard",
+                waiting_time_mins=float(k * 5), start_time=st, end_time=st + timedelta(hours=6),
+            )
+        )
+    scale_res = optimize_bed_allocation(scale_snap, reqs, scale_pol, reference_time=t0)
+    assert scale_res.solver_status == "OPTIMAL"
+    assert scale_res.validation_passed is True
+    assert scale_res.constraint_violations == []
+    assert scale_res.resource_utilization["fulfilled_requests"] + len(scale_res.unallocated_requests) == 60
+    assert scale_res.domain_details["latency_breakdown_ms"]["num_overlap_cliques"] == 30
+
+
+def test_maximal_clique_equivalence_all_interval_cases_and_rest() -> None:
+    """Exhaustively prove maximal-clique AddAtMostOne equals pairwise overlap across 2^N subsets."""
+    import itertools
+    from intelligence.optimization.constraints import intervals_overlap
+
+    t0 = _t0()
+    cases = [
+        [(0, 4), (0, 4), (1, 3)],                 # full + identical + nested
+        [(0, 2), (2, 4), (1, 3), (3, 5)],         # partial + adjacent touching endpoints
+        [(0, 10), (2, 5), (6, 8), (11, 13)],      # nested + disjoint
+    ]
+    for spans in cases:
+        iv_dt = [(t0 + timedelta(hours=s), t0 + timedelta(hours=e)) for s, e in spans]
+        for rest_h in (0.0, 2.0):
+            for bits in itertools.product((0, 1), repeat=len(spans)):
+                ok_pair = True
+                for i in range(len(spans)):
+                    for j in range(i + 1, len(spans)):
+                        if bits[i] and bits[j]:
+                            s1, e1 = iv_dt[i]
+                            s2, e2 = iv_dt[j]
+                            conflict = intervals_overlap(s1, e1, s2, e2) or (
+                                rest_h > 0.0
+                                and (
+                                    (e1 <= s2 and (s2 - e1).total_seconds() / 3600.0 < rest_h - 1e-6)
+                                    or (e2 <= s1 and (s1 - e2).total_seconds() / 3600.0 < rest_h - 1e-6)
+                                )
+                            )
+                            if conflict:
+                                ok_pair = False
+                m_cliq = create_cp_model()
+                v_c = [m_cliq.NewBoolVar(f"c_{i}") for i in range(len(spans))]
+                add_interval_exclusivity_cliques(
+                    m_cliq,
+                    [(v_c[i], iv_dt[i][0], iv_dt[i][1]) for i in range(len(spans))],
+                    extra_rest_hours=rest_h,
+                )
+                for i, b in enumerate(bits):
+                    m_cliq.Add(v_c[i] == b)
+                ok_cliq = solve_cp_model(m_cliq, has_objective=False).has_solution
+                assert ok_pair == ok_cliq

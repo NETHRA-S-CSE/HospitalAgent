@@ -1,0 +1,17 @@
+{
+  "evaluated_at_utc": "2026-12-09T07:05:35+00:00",
+  "command": ".venv\\Scripts\\python.exe -m pytest tests/test_intelligence/ -v --durations=10",
+  "python_version": "3.12.16",
+  "pytest_version": "9.2.0",
+  "total_collected": 85,
+  "passed": 85,
+  "failed": 0,
+  "skipped": 0,
+  "wall_duration_seconds": 191.10,
+  "checks": {
+    "compileall_exit_code": 0,
+    "uv_pip_check": "Checked 139 packages in 163ms; All installed packages are compatible",
+    "reproduce_artifacts_verify_only": "verified (63 XGBoost models + 13 raw CSVs + splits)",
+    "run_all_examples": "passed"
+  }
+}

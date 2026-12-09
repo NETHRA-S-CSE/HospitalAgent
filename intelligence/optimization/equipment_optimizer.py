@@ -26,6 +26,7 @@ from intelligence.optimization.schemas import (
 )
 from intelligence.optimization.solver_utils import (
     SolverConfig,
+    add_interval_exclusivity_cliques,
     create_cp_model,
     solve_two_stage_lexicographic,
 )
@@ -127,22 +128,17 @@ def optimize_equipment_allocation(
                 if req.request_id == eq.locked_for_request_id and (r_idx, e_idx) in z_vars:
                     model.Add(z_vars[(r_idx, e_idx)] == 1)
 
-    # 2. Prevent overlapping equipment bookings across requests
+    # 2. Prevent overlapping equipment bookings across requests via maximal overlap cliques
     for e_idx in range(len(snapshot.equipment)):
         active_reqs = [r_idx for r_idx in range(len(requests)) if (r_idx, e_idx) in z_vars]
-        if len(active_reqs) <= 1:
-            continue
-        for i in range(len(active_reqs)):
-            r1 = active_reqs[i]
-            for j in range(i + 1, len(active_reqs)):
-                r2 = active_reqs[j]
-                if intervals_overlap(
-                    requests[r1].start_time,
-                    requests[r1].end_time,
-                    requests[r2].start_time,
-                    requests[r2].end_time,
-                ):
-                    model.Add(z_vars[(r1, e_idx)] + z_vars[(r2, e_idx)] <= 1)
+        if len(active_reqs) > 1:
+            add_interval_exclusivity_cliques(
+                model,
+                [
+                    (z_vars[(r_idx, e_idx)], requests[r_idx].start_time, requests[r_idx].end_time)
+                    for r_idx in active_reqs
+                ],
+            )
 
     # 3. Staged Lexicographic Objectives (Stage 1: primary fulfillment; Stage 2: transfers, setup, reserves)
     w = policy.objective_weights

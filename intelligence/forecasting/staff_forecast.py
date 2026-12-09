@@ -419,15 +419,21 @@ def predict_staff_demand(
         else None
     )
 
+    is_ongoing_shift = bool(target_start < issue_ts < target_end)
+    target_shift_status = "ongoing_shift_estimate" if is_ongoing_shift else "future_shift_forecast"
+
     return {
         "department": dept,
         "department_code": dept,
         "role": role_norm,
         "forecast_hours": horizon_h,
         "forecast_issued_at": issue_ts.isoformat(),
+        "historical_feature_cutoff": completed_end.isoformat(),
         "target_shift_start": target_start.isoformat(),
         "target_shift_end": target_end.isoformat(),
         "target_shift_category": target_cat,
+        "is_ongoing_shift": is_ongoing_shift,
+        "target_shift_status": target_shift_status,
         "scheduled_roster_count": effective_roster,
         "expected_available_staff": round(max(0.0, raw_avail), 4),
         "predicted_available_staff": pred_avail,
@@ -448,6 +454,8 @@ def predict_staff_demand(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "assumptions": [
             "Model trained exclusively on 365-day synthetic hospital shift history (seed=42).",
+            "Features use strictly prior completed shifts (shift_end_utc <= historical_feature_cutoff) and prior completed hours (< historical_feature_cutoff).",
+            "When issued mid-shift, hours=8 estimates the ongoing 8h shift from pre-shift history (target_shift_status='ongoing_shift_estimate'); hours=16/24 forecast strictly future shifts.",
             "Forecasts observed staff attendance and workload; not clinical staffing standards.",
             "predicted_assignment_slots counts staff-patient assignment slots, not unique patients.",
             "Historical synthetic shifts exceeded max_weekly_hours=48; feasibility belongs to OR-Tools (STEP 10).",

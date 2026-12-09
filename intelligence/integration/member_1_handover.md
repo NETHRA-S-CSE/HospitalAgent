@@ -23,3 +23,12 @@ This guide explains how **Member 1 (Agents)** replaces mock providers in `agents
 1. Catch Member 2's typed exceptions (`InvalidDepartmentError`, `InsufficientHistoryError`, `StaleOperationalInputError`, `MissingModelArtifactError`, `MissingOptimizationPolicyError`, `StaleSnapshotError`) and translate cleanly to Member 1's `InvalidResourceDataError`, `StaleResourceDataError`, `InvalidForecastError`, or `ProviderUnavailableError` (`agents/core/exceptions.py`).
 2. Never swallow `solver_status == "INFEASIBLE"` or `"UNKNOWN"` (`SOLVER_TIMEOUT`) or rewrite `covered_shortage` to fake feasibility.
 3. Explicitly construct or fetch `OptimizationPolicyConfig` (`policy_source`, `bed_compatibility_rules`, `critical_bed_policy_configured=True`, `staff_policy_configured=True`, `equipment_policy_configured=True`, `emergency_policy_configured=True`) from backend policy configuration; never fabricate defaults silently in production adapters.
+
+---
+
+## 3. STEP 15D Compatibility Additions & Pending Contract Decisions
+
+- **Staff Mid-Shift Semantics (Backward-Compatible Addition):** `predict_staff_demand` preserves existing 8h UTC shift-grid behavior (`07:00`, `15:00`, `23:00`): at `08:00 UTC`, `hours=8` returns an ongoing-shift estimate (`is_ongoing_shift=True`, `target_shift_status="ongoing_shift_estimate"`) strictly using pre-shift features (`<= historical_feature_cutoff`), while `hours=16` targets the next unstarted shift (`target_shift_status="future_shift_forecast"`). Whether mid-shift `hours=8` should jump ahead to the next unstarted shift remains a pending cross-team contract decision.
+- **Admission Cohort Reconciliation (Additive Fields):** `predict_admission_demand` and `predict_hospital_admission_demand` expose `raw_expected_admissions` and `raw_expected_incoming_requests` alongside continuous cohort-reconciled `expected_admissions <= expected_incoming_requests`, `expected_overflow`, and `cohort_reconciled`.
+- **Emergency Blocking vs Rollback Diagnostics:** `optimize_emergency_resources` isolates true blockers in `UnallocatedRequest.missing_resource_categories`, structured `missing_<cat>` / `atomic_bundle_blocked` `diagnostic_codes`, and `domain_details["unallocated_diagnostics"]` (`blocking_categories` vs `rolled_back_bundle_categories`).
+- **Multi-Resource Baseline Support:** `run_rule_based_baseline` now accepts `operation_type="multi_resource"` alongside single domains and flags `empty_request_batch` / `total_requests_evaluated`.

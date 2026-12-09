@@ -1,0 +1,34 @@
+{
+  "evaluated_at_utc": "2026-12-09T06:53:28.268082+00:00",
+  "multi_resource_sample": {
+    "total_requests_evaluated": 5,
+    "ortools": {
+      "fulfillment_status": "COMPLETE",
+      "proposals_count": 8,
+      "unallocated_count": 0,
+      "validation_passed": true,
+      "end_to_end_ms": 19.823
+    },
+    "rule_based_fixed": {
+      "fulfillment_status": "COMPLETE",
+      "proposals_count": 8,
+      "unallocated_count": 0,
+      "validation_passed": true,
+      "empty_request_batch": false,
+      "stages_executed": [
+        "emergency",
+        "bed",
+        "staff",
+        "equipment"
+      ],
+      "end_to_end_ms": 2.11
+    },
+    "empty_request_sample": {
+      "fulfillment_status": "COMPLETE",
+      "proposals_count": 0,
+      "empty_request_batch": true,
+      "total_requests_evaluated": 0
+    }
+  },
+  "scenarios_a_j_count": 10
+}

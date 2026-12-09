@@ -15,6 +15,7 @@ from intelligence.forecasting.admission_forecast import (
     postprocess_cumulative_matrix,
     predict_admission_demand,
     predict_hospital_admission_demand,
+    reconcile_admission_and_request_matrices,
 )
 from intelligence.forecasting.bed_forecast import (
     InsufficientHistoryError,
@@ -310,3 +311,67 @@ def test_admission_error_handling(trained_admission_fixture: dict, tmp_path: Pat
     future_ts = (pd.Timestamp(issue_ts) + timedelta(hours=10)).isoformat()
     with pytest.raises(StaleOperationalInputError):
         predict_admission_demand("ER", 1, issue_timestamp=future_ts, history_df=tail_hist, model_dir=model_dir)
+
+
+def test_admission_cohort_reconciliation_edge_cases_and_aggregation(
+    trained_admission_fixture: dict,
+) -> None:
+    """Verify admissions <= incoming_requests both continuously and rounded across edge cases."""
+    horizons = [1, 6, 12, 24]
+    # Covers: raw admissions > raw requests (like SURG 2.2018 vs 1.9956), negatives, zero demand, fractional, non-monotonic
+    raw_adm = {
+        1: np.array([-0.5, 0.0, 1.49]),
+        6: np.array([2.2018, 0.0, 2.51]),
+        12: np.array([2.1000, 0.0, 2.40]),
+        24: np.array([5.4000, 0.0, 4.90]),
+    }
+    raw_req = {
+        1: np.array([0.4, -0.2, 1.40]),
+        6: np.array([1.9956, 0.0, 2.49]),
+        12: np.array([2.0500, 0.0, 2.55]),
+        24: np.array([5.1000, 0.0, 4.80]),
+    }
+    exp_adm, int_adm, exp_req, int_req, adj_mask = reconcile_admission_and_request_matrices(
+        raw_adm, raw_req, horizons
+    )
+
+    for idx in range(3):
+        for i, h in enumerate(horizons):
+            assert exp_adm[h][idx] >= 0.0
+            assert exp_req[h][idx] >= 0.0
+            assert int_adm[h][idx] >= 0
+            assert int_req[h][idx] >= 0
+            assert exp_adm[h][idx] <= exp_req[h][idx] + 1e-12
+            assert int_adm[h][idx] <= int_req[h][idx]
+            if i > 0:
+                prev_h = horizons[i - 1]
+                assert exp_adm[h][idx] >= exp_adm[prev_h][idx] - 1e-12
+                assert exp_req[h][idx] >= exp_req[prev_h][idx] - 1e-12
+                assert int_adm[h][idx] >= int_adm[prev_h][idx]
+                assert int_req[h][idx] >= int_req[prev_h][idx]
+
+    # Exact SURG-style fractional inversion at 6h (2.2018 > 1.9956) must reconcile cleanly
+    assert bool(adj_mask[6][0]) is True
+    assert pytest.approx(exp_req[6][0]) == 2.2018
+    # Zero demand remains zero
+    assert pytest.approx(exp_adm[24][1]) == 0.0
+    assert pytest.approx(exp_req[24][1]) == 0.0
+    assert int_req[24][1] == 0
+
+    # End-to-end hospital reconciliation across all 5 departments on trained models
+    hist = trained_admission_fixture["caller_hist"]
+    issue_ts = str(hist["timestamp"].max())
+    tail_hist = hist.groupby("department_code", group_keys=False).tail(10).copy()
+    hosp_6h = predict_hospital_admission_demand(
+        6, issue_timestamp=issue_ts, history_df=tail_hist, model_dir=trained_admission_fixture["model_dir"]
+    )
+    assert hosp_6h["total_expected_admissions"] <= hosp_6h["total_expected_incoming_requests"] + 1e-9
+    assert hosp_6h["total_predicted_admissions"] <= hosp_6h["total_predicted_incoming_requests"]
+    assert pytest.approx(hosp_6h["total_expected_overflow"], abs=1e-4) == round(
+        hosp_6h["total_expected_incoming_requests"] - hosp_6h["total_expected_admissions"], 4
+    )
+    for dept_out in hosp_6h["by_department"].values():
+        assert dept_out["expected_admissions"] >= 0.0
+        assert dept_out["expected_incoming_requests"] >= dept_out["expected_admissions"]
+        assert dept_out["predicted_incoming_requests"] >= dept_out["predicted_admissions"]
+        assert dept_out["expected_overflow"] >= 0.0

@@ -26,6 +26,7 @@ from intelligence.optimization.schemas import (
 )
 from intelligence.optimization.solver_utils import (
     SolverConfig,
+    add_interval_exclusivity_cliques,
     create_cp_model,
     scale_to_int,
     solve_two_stage_lexicographic,
@@ -131,16 +132,49 @@ def optimize_bed_allocation(
     x_vars: dict[tuple[int, int], Any] = {}
     ineligible_reasons_by_req: dict[int, set[str]] = defaultdict(set)
     eligible_beds_for_req: dict[int, list[int]] = defaultdict(list)
+    eligible_reqs_for_bed: dict[int, list[int]] = defaultdict(list)
+
+    # Pre-index beds by department excluding globally unavailable beds (occupied/maintenance)
+    # when collecting candidate variables; fall back to full scan only if a request has 0 candidates.
+    t_elig0_ns = time.perf_counter_ns()
+    all_candidate_indices = [
+        b_idx for b_idx, bed in enumerate(snapshot.beds)
+        if bed.status not in ("occupied", "maintenance")
+    ]
+    candidate_beds_by_dept: dict[str, list[int]] = defaultdict(list)
+    for b_idx in all_candidate_indices:
+        candidate_beds_by_dept[snapshot.beds[b_idx].department_code].append(b_idx)
 
     for p_idx, req in enumerate(requests):
-        for b_idx, bed in enumerate(snapshot.beds):
+        if not policy.allow_cross_department_bed_transfer:
+            cand_indices = candidate_beds_by_dept.get(req.department_code, [])
+        elif req.allowed_transfer_departments:
+            target_depts = [req.department_code]
+            seen_d = {req.department_code}
+            for td in req.allowed_transfer_departments:
+                if td not in seen_d:
+                    seen_d.add(td)
+                    target_depts.append(td)
+            cand_indices = [b_idx for d in target_depts for b_idx in candidate_beds_by_dept.get(d, ())]
+        else:
+            cand_indices = all_candidate_indices
+        for b_idx in cand_indices:
+            bed = snapshot.beds[b_idx]
             ok, reasons = check_bed_eligibility(bed, req, policy, snapshot.existing_bed_commitments)
             if ok:
                 var = model.NewBoolVar(f"x_p{p_idx}_b{b_idx}")
                 x_vars[(p_idx, b_idx)] = var
                 eligible_beds_for_req[p_idx].append(b_idx)
+                eligible_reqs_for_bed[b_idx].append(p_idx)
             else:
                 ineligible_reasons_by_req[p_idx].update(reasons)
+
+        if not eligible_beds_for_req[p_idx]:
+            for bed in snapshot.beds:
+                ok, reasons = check_bed_eligibility(bed, req, policy, snapshot.existing_bed_commitments)
+                if not ok:
+                    ineligible_reasons_by_req[p_idx].update(reasons)
+    t_elig1_ns = time.perf_counter_ns()
 
     # 1. Request assignment & strict/partial constraints
     for p_idx, req in enumerate(requests):
@@ -164,26 +198,22 @@ def optimize_bed_allocation(
 
     for b_idx, bed in enumerate(snapshot.beds):
         if bed.locked_for_request_id is not None:
-            for p_idx, req in enumerate(requests):
-                if req.request_id == bed.locked_for_request_id and (p_idx, b_idx) in x_vars:
+            for p_idx in eligible_reqs_for_bed[b_idx]:
+                if requests[p_idx].request_id == bed.locked_for_request_id:
                     model.Add(x_vars[(p_idx, b_idx)] == 1)
 
-    # 2. Prevent overlapping assignments on the same bed via pairwise conflict cliques at start times
-    for b_idx in range(len(snapshot.beds)):
-        active_reqs = [p_idx for p_idx in range(len(requests)) if (p_idx, b_idx) in x_vars]
+    # 2. Prevent overlapping assignments on the same bed via exact maximal overlap cliques
+    overlap_constraints_count = 0
+    for b_idx, active_reqs in eligible_reqs_for_bed.items():
         if len(active_reqs) <= 1:
             continue
-        for i in range(len(active_reqs)):
-            p_i = active_reqs[i]
-            for j in range(i + 1, len(active_reqs)):
-                p_j = active_reqs[j]
-                if intervals_overlap(
-                    requests[p_i].start_time,
-                    requests[p_i].end_time,
-                    requests[p_j].start_time,
-                    requests[p_j].end_time,
-                ):
-                    model.Add(x_vars[(p_i, b_idx)] + x_vars[(p_j, b_idx)] <= 1)
+        overlap_constraints_count += add_interval_exclusivity_cliques(
+            model,
+            [
+                (x_vars[(p_idx, b_idx)], requests[p_idx].start_time, requests[p_idx].end_time)
+                for p_idx in active_reqs
+            ],
+        )
 
     # 3. Staged Lexicographic Objectives:
     #    Stage 1: Strict weighted fulfillment (priorities ONLY - wait/transfer penalties cannot discourage fulfillment)
@@ -224,8 +254,7 @@ def optimize_bed_allocation(
             used_terms = [
                 x_vars[(p_idx, b_idx)]
                 for b_idx in avail_beds_dept
-                for p_idx in range(len(requests))
-                if (p_idx, b_idx) in x_vars
+                for p_idx in eligible_reqs_for_bed[b_idx]
             ]
             shortfall = model.NewIntVar(0, target_res, f"reserve_shortfall_{dept}")
             remaining_var = len(avail_beds_dept) - sum(used_terms)
@@ -393,10 +422,14 @@ def optimize_bed_allocation(
     model_build_ms = round((t_model_built_ns - t_entry_ns) / 1_000_000.0, 3)
     result.execution_time_ms = end_to_end_ms
     result.domain_details["latency_breakdown_ms"] = {
+        "eligibility_scan_ms": round((t_elig1_ns - t_elig0_ns) / 1_000_000.0, 3),
+        "constraint_objective_build_ms": round((t_model_built_ns - t_elig1_ns) / 1_000_000.0, 3),
         "model_build_ms": model_build_ms,
         "solver_only_ms": outcome.execution_time_ms,
         "validation_ms": val_ms,
         "end_to_end_decision_ms": end_to_end_ms,
+        "num_decision_vars": len(x_vars),
+        "num_overlap_cliques": overlap_constraints_count,
         **stage_info,
     }
 

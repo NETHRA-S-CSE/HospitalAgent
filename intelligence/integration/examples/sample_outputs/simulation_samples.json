@@ -39,25 +39,29 @@
     "solver_status_distribution": {
       "OPTIMAL": 6
     },
-    "mean_allocation_latency_ms": 36.107,
-    "median_allocation_latency_ms": 37.399,
-    "p95_allocation_latency_ms": 41.778,
-    "mean_solver_only_latency_ms": 2.24,
+    "mean_allocation_latency_ms": 23.568,
+    "median_allocation_latency_ms": 23.353,
+    "p95_allocation_latency_ms": 25.195,
+    "mean_solver_only_latency_ms": 1.553,
     "latency_breakdown_ms": {
-      "candidate_prep_ms": 0.082,
-      "commit_ms": 1.714,
-      "decision_engine_ms": 8.372,
-      "inner_end_to_end_decision_ms": 8.103,
-      "inner_model_build_ms": 3.576,
-      "inner_solver_only_ms": 2.24,
+      "candidate_prep_ms": 0.093,
+      "commit_ms": 0.55,
+      "decision_engine_ms": 4.789,
+      "inner_constraint_objective_build_ms": 0.368,
+      "inner_eligibility_scan_ms": 0.471,
+      "inner_end_to_end_decision_ms": 4.615,
+      "inner_model_build_ms": 1.832,
+      "inner_num_decision_vars": 5.167,
+      "inner_num_overlap_cliques": 0.0,
+      "inner_solver_only_ms": 1.553,
       "inner_stage1_objective_value": 4.167,
-      "inner_stage1_solver_only_ms": 2.24,
+      "inner_stage1_solver_only_ms": 1.553,
       "inner_stage2_solver_only_ms": 0.0,
-      "inner_total_solver_only_ms": 2.24,
-      "inner_validation_ms": 0.652,
-      "snapshot_prep_ms": 25.94,
-      "solver_only_ms": 2.24,
-      "total_e2e_decision_ms": 36.107
+      "inner_total_solver_only_ms": 1.553,
+      "inner_validation_ms": 0.232,
+      "snapshot_prep_ms": 18.136,
+      "solver_only_ms": 1.553,
+      "total_e2e_decision_ms": 23.568
     },
     "independent_validation_failures": 0,
     "hard_constraint_violations": 0,
@@ -87,7 +91,7 @@
       "avg_queue_length_diff": 0.0,
       "bed_util_diff_pct": 0.0,
       "transfer_diff": 0,
-      "latency_diff_ms": -21.832,
+      "latency_diff_ms": -16.949,
       "constraint_violations_rule": 0,
       "constraint_violations_opt": 0
     }
@@ -100,7 +104,7 @@
       "avg_queue_length_diff": 0.0,
       "bed_util_diff_pct": 0.0,
       "transfer_diff": 0,
-      "latency_diff_ms": -10.728,
+      "latency_diff_ms": -6.709,
       "constraint_violations_rule": 0,
       "constraint_violations_opt": 0
     },
@@ -111,7 +115,7 @@
       "avg_queue_length_diff": 0.0,
       "bed_util_diff_pct": 0.0,
       "transfer_diff": 0,
-      "latency_diff_ms": -17.899,
+      "latency_diff_ms": -19.88,
       "constraint_violations_rule": 0,
       "constraint_violations_opt": 0
     }
