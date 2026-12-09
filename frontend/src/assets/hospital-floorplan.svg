@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" fill="none" role="img" aria-label="Hospital ward bed capacity floorplan overview">
+  <rect width="560" height="220" rx="12" fill="#f8fafc" />
+  <g stroke="#e2e8f0" stroke-width="1">
+    <rect x="16" y="16" width="168" height="90" rx="8" fill="#ffffff" />
+    <rect x="196" y="16" width="168" height="90" rx="8" fill="#ffffff" />
+    <rect x="376" y="16" width="168" height="90" rx="8" fill="#ffffff" />
+    <rect x="16" y="118" width="258" height="86" rx="8" fill="#ffffff" />
+    <rect x="286" y="118" width="258" height="86" rx="8" fill="#ffffff" />
+  </g>
+
+  <!-- Unit Header Bars -->
+  <text x="28" y="37" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">EMERGENCY (ER)</text>
+  <text x="208" y="37" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">INTENSIVE CARE (ICU)</text>
+  <text x="388" y="37" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">GENERAL MED (MED)</text>
+  <text x="28" y="139" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">SURGERY WING (SURG)</text>
+  <text x="298" y="139" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">PEDIATRICS (PED)</text>
+
+  <!-- ER Beds (2 occupied, 1 available) -->
+  <rect x="28" y="50" width="42" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="78" y="50" width="42" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="128" y="50" width="42" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+
+  <!-- ICU Beds (2 occupied, 1 available) -->
+  <rect x="208" y="50" width="42" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="258" y="50" width="42" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="308" y="50" width="42" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+
+  <!-- MED Beds (1 occupied, 1 pending approval amber MED-202, 1 available) -->
+  <rect x="388" y="50" width="42" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="438" y="50" width="42" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <rect x="488" y="50" width="42" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+  <text x="459" y="74" text-anchor="middle" fill="#92400e" font-family="ui-monospace, monospace" font-size="9" font-weight="700">202</text>
+
+  <!-- SURG Beds -->
+  <rect x="28" y="152" width="50" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="86" y="152" width="50" height="36" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+  <rect x="144" y="152" width="50" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <rect x="202" y="152" width="50" height="36" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+
+  <!-- PED Beds -->
+  <rect x="298" y="152" width="72" height="36" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+  <rect x="378" y="152" width="72" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <rect x="458" y="152" width="72" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" />
+</svg>
+

@@ -115,9 +115,16 @@ export interface AuditLogRecord {
   created_at: string;
 }
 
+export interface BedBookingRequestPayload {
+  bed_number: string;
+  target_status: "reserved" | "occupied";
+  priority: "routine" | "urgent" | "emergency";
+  reason: string;
+}
+
 export interface ApprovalDecisionPayload {
   decision: "approve" | "reject";
-  reviewed_by: string;
+  reviewed_by?: string;
   review_note: string;
 }
 

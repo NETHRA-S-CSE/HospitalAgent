@@ -17,6 +17,7 @@ if config.config_file_name is not None:
 # add your model's MetaData object here
 # for 'autogenerate' support
 from backend.config import settings
+from backend.database import auth_models  # noqa: F401 - register auth ORM models
 from backend.database import models  # noqa: F401 - register ORM models
 from backend.database.connection import Base
 

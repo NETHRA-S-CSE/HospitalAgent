@@ -9,6 +9,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from backend.auth.dependencies import AuthenticatedUser, get_current_user
 from backend.database import connection as db_connection
 from backend.database.connection import Base, get_db
 from backend.database.models import ApprovalAction, Bed
@@ -35,7 +36,16 @@ def approval_client(
     def override_get_db() -> Generator[Session, None, None]:
         yield session
 
+    def override_current_user() -> AuthenticatedUser:
+        return AuthenticatedUser(
+            user_id="test-ops-mgr",
+            email="ops-manager@hospital.org",
+            full_name="Ops Manager",
+            role="operations_manager",
+        )
+
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_current_user
     monkeypatch.setattr(db_connection, "SessionLocal", TestingSessionLocal)
     monkeypatch.setattr(ws_manager, "broadcast_json", AsyncMock())
 

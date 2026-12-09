@@ -1,10 +1,17 @@
 /** Typed REST API client for the HospitalAgent FastAPI backend. */
 
+import { getActiveAccessToken, useAuthStore } from "@/store/authStore";
+import type {
+  AuthProfile,
+  UpdateUserRolePayload,
+  UserRoleAssignmentRecord,
+} from "@/types/auth";
 import type {
   ApprovalActionRecord,
   ApprovalDecisionPayload,
   ApprovalDecisionResponse,
   AuditLogRecord,
+  BedBookingRequestPayload,
   BedRecord,
   EquipmentRecord,
   HealthResponse,
@@ -28,22 +35,80 @@ function buildQuery(params?: Record<string, string | boolean | undefined>): stri
   return encoded ? `?${encoded}` : "";
 }
 
-async function fetchJson<T>(path: string): Promise<T> {
+function buildAuthHeaders(extra?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...extra,
+  };
+  const token = getActiveAccessToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+async function parseErrorDetail(response: Response, fallback: string): Promise<string> {
+  try {
+    const errBody = (await response.json()) as { detail?: string };
+    if (errBody.detail) {
+      return errBody.detail;
+    }
+  } catch {
+    // Keep default message
+  }
+  return fallback;
+}
+
+async function requestJson<T>(
+  path: string,
+  init: RequestInit = {},
+  options: { skipAuthRedirect?: boolean } = {}
+): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { Accept: "application/json" },
+    ...init,
+    headers: buildAuthHeaders(init.headers as Record<string, string> | undefined),
   });
+  if (response.status === 401 && !options.skipAuthRedirect) {
+    useAuthStore.getState().handleSessionExpired();
+  }
   if (!response.ok) {
-    throw new Error(`API request failed (${response.status}) for ${path}`);
+    const detail = await parseErrorDetail(
+      response,
+      `API request failed (${response.status}) for ${path}`
+    );
+    throw new Error(detail);
   }
   return (await response.json()) as T;
 }
 
 export function fetchHealth(): Promise<HealthResponse> {
-  return fetchJson<HealthResponse>("/health");
+  return requestJson<HealthResponse>("/health", {}, { skipAuthRedirect: true });
+}
+
+export function fetchAuthProfile(): Promise<AuthProfile> {
+  return requestJson<AuthProfile>("/api/v1/auth/me", {}, { skipAuthRedirect: true });
+}
+
+export function fetchAdminUsers(): Promise<UserRoleAssignmentRecord[]> {
+  return requestJson<UserRoleAssignmentRecord[]>("/api/v1/admin/users");
+}
+
+export function updateAdminUserRole(
+  supabaseUserId: string,
+  payload: UpdateUserRolePayload
+): Promise<UserRoleAssignmentRecord> {
+  return requestJson<UserRoleAssignmentRecord>(
+    `/api/v1/admin/users/${encodeURIComponent(supabaseUserId)}/role`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
 }
 
 export function fetchOverview(): Promise<HospitalOverview> {
-  return fetchJson<HospitalOverview>("/api/v1/overview");
+  return requestJson<HospitalOverview>("/api/v1/overview");
 }
 
 export function fetchBeds(filters?: {
@@ -52,7 +117,7 @@ export function fetchBeds(filters?: {
   ward_type?: string;
   is_critical?: boolean;
 }): Promise<BedRecord[]> {
-  return fetchJson<BedRecord[]>(`/api/v1/beds${buildQuery(filters)}`);
+  return requestJson<BedRecord[]>(`/api/v1/beds${buildQuery(filters)}`);
 }
 
 export function fetchStaff(filters?: {
@@ -61,54 +126,48 @@ export function fetchStaff(filters?: {
   availability_status?: string;
   shift?: string;
 }): Promise<StaffRecord[]> {
-  return fetchJson<StaffRecord[]>(`/api/v1/staff${buildQuery(filters)}`);
+  return requestJson<StaffRecord[]>(`/api/v1/staff${buildQuery(filters)}`);
 }
 
 export function fetchInventory(filters?: {
   category?: string;
   low_stock_only?: boolean;
 }): Promise<InventoryRecord[]> {
-  return fetchJson<InventoryRecord[]>(`/api/v1/inventory${buildQuery(filters)}`);
+  return requestJson<InventoryRecord[]>(`/api/v1/inventory${buildQuery(filters)}`);
 }
 
 export function fetchEquipment(filters?: {
   department_code?: string;
   status?: string;
 }): Promise<EquipmentRecord[]> {
-  return fetchJson<EquipmentRecord[]>(`/api/v1/equipment${buildQuery(filters)}`);
+  return requestJson<EquipmentRecord[]>(`/api/v1/equipment${buildQuery(filters)}`);
 }
 
 export function fetchApprovals(status?: string): Promise<ApprovalActionRecord[]> {
-  return fetchJson<ApprovalActionRecord[]>(`/api/v1/approvals${buildQuery({ status })}`);
+  return requestJson<ApprovalActionRecord[]>(`/api/v1/approvals${buildQuery({ status })}`);
+}
+
+export function submitBedBookingRequest(
+  payload: BedBookingRequestPayload
+): Promise<ApprovalActionRecord> {
+  return requestJson<ApprovalActionRecord>("/api/v1/approvals", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
 }
 
 export function fetchAuditLogs(limit = 50): Promise<AuditLogRecord[]> {
-  return fetchJson<AuditLogRecord[]>(`/api/v1/audit-logs?limit=${limit}`);
+  return requestJson<AuditLogRecord[]>(`/api/v1/audit-logs?limit=${limit}`);
 }
 
-export async function submitApprovalDecision(
+export function submitApprovalDecision(
   approvalId: number,
   payload: ApprovalDecisionPayload
 ): Promise<ApprovalDecisionResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/approvals/${approvalId}/decision`, {
+  return requestJson<ApprovalDecisionResponse>(`/api/v1/approvals/${approvalId}/decision`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!response.ok) {
-    let detail = `Approval request failed (${response.status})`;
-    try {
-      const errBody = (await response.json()) as { detail?: string };
-      if (errBody.detail) {
-        detail = errBody.detail;
-      }
-    } catch {
-      // Keep default message
-    }
-    throw new Error(detail);
-  }
-  return (await response.json()) as ApprovalDecisionResponse;
 }

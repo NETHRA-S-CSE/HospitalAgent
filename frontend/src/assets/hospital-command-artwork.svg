@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-label="Modern hospital architectural and clinical telemetry illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1938" />
+      <stop offset="55%" stop-color="#122b63" />
+      <stop offset="100%" stop-color="#0f3b7a" />
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="40" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1" />
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.95" />
+      <stop offset="75%" stop-color="#34d399" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.15" />
+    </linearGradient>
+    <radialGradient id="halo" cx="0.72" cy="0.28" r="0.6">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0b1938" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="420" rx="20" fill="url(#bgGrad)" />
+  <rect width="640" height="420" rx="20" fill="url(#halo)" />
+
+  <!-- Subtle architectural blueprint grid -->
+  <g stroke="#93c5fd" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640" />
+    <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420" />
+  </g>
+
+  <!-- Modern Hospital Wing Architecture Silhouette -->
+  <g>
+    <!-- Main Wing -->
+    <rect x="76" y="138" width="236" height="222" rx="12" fill="url(#glassCard)" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="1.5" />
+    <!-- East Wing -->
+    <rect x="312" y="182" width="166" height="178" rx="10" fill="url(#glassCard)" stroke="#93c5fd" stroke-opacity="0.24" stroke-width="1.5" />
+    <!-- Clinical Tower Accent & Medical Cross -->
+    <rect x="160" y="96" width="68" height="42" rx="8" fill="#1d4ed8" fill-opacity="0.85" stroke="#60a5fa" stroke-opacity="0.5" />
+    <rect x="189" y="106" width="10" height="22" rx="2" fill="#ffffff" />
+    <rect x="183" y="112" width="22" height="10" rx="2" fill="#ffffff" />
+
+    <!-- Illuminated Ward Windows Grid -->
+    <g fill="#60a5fa" fill-opacity="0.35">
+      <rect x="100" y="168" width="42" height="22" rx="4" />
+      <rect x="156" y="168" width="42" height="22" rx="4" />
+      <rect x="212" y="168" width="42" height="22" rx="4" />
+      <rect x="100" y="204" width="42" height="22" rx="4" />
+      <rect x="156" y="204" width="42" height="22" rx="4" fill="#34d399" fill-opacity="0.6" />
+      <rect x="212" y="204" width="42" height="22" rx="4" />
+      <rect x="100" y="240" width="42" height="22" rx="4" />
+      <rect x="156" y="240" width="42" height="22" rx="4" />
+      <rect x="212" y="240" width="42" height="22" rx="4" fill="#fbbf24" fill-opacity="0.65" />
+    </g>
+
+    <g fill="#38bdf8" fill-opacity="0.28">
+      <rect x="334" y="206" width="36" height="20" rx="4" />
+      <rect x="382" y="206" width="36" height="20" rx="4" fill="#34d399" fill-opacity="0.55" />
+      <rect x="430" y="206" width="28" height="20" rx="4" />
+      <rect x="334" y="240" width="36" height="20" rx="4" />
+      <rect x="382" y="240" width="36" height="20" rx="4" />
+      <rect x="430" y="240" width="28" height="20" rx="4" />
+    </g>
+
+    <!-- Entrance Canopy -->
+    <rect x="152" y="302" width="84" height="58" rx="6" fill="#0f172a" fill-opacity="0.45" stroke="#60a5fa" stroke-opacity="0.45" />
+  </g>
+
+  <!-- Floating Telemetry / Bed Status Node Overlay -->
+  <g>
+    <rect x="412" y="64" width="184" height="92" rx="12" fill="#0f1f44" fill-opacity="0.92" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.2" />
+    <circle cx="432" cy="86" r="5" fill="#34d399" />
+    <rect x="446" y="81" width="94" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.9" />
+    <rect x="428" y="106" width="148" height="8" rx="4" fill="#1e3a8a" />
+    <rect x="428" y="106" width="96" height="8" rx="4" fill="#38bdf8" />
+    <rect x="428" y="124" width="148" height="8" rx="4" fill="#1e3a8a" />
+    <rect x="428" y="124" width="118" height="8" rx="4" fill="#34d399" />
+  </g>
+
+  <!-- Clinical ECG / Live Telemetry Waveform -->
+  <path
+    d="M36 332 H152 L170 304 L188 352 L208 268 L226 356 L242 320 L258 332 H408 L424 310 L438 346 L454 286 L470 350 L484 326 L496 332 H604"
+    stroke="url(#pulseGrad)"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
+

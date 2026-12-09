@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
 import * as mockAgentService from "@/services/mockAgentActivity";
+import { useAuthStore } from "@/store/authStore";
 
 function renderAgentsRoute() {
   const queryClient = new QueryClient({
@@ -22,6 +23,25 @@ function renderAgentsRoute() {
 describe("Agent Activity Monitor Page (Milestone 6)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    useAuthStore.setState({
+      isInitializing: false,
+      accessToken: "test-jwt-token",
+      profile: {
+        user_id: "viewer-uuid",
+        email: "viewer@hospital.org",
+        full_name: "Viewer Test",
+        role: "viewer",
+        capabilities: {
+          can_view_operations: true,
+          can_submit_bed_requests: false,
+          can_view_all_approvals: false,
+          can_decide_approvals: false,
+          can_view_audit_logs: false,
+          can_manage_roles: false,
+        },
+      },
+      authError: null,
+    });
   });
 
   it("renders mock disclaimer, KPIs, 6 conceptual agents, workflow graph, and trace detail", async () => {

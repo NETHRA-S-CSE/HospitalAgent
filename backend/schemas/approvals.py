@@ -6,6 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 ApprovalDecision = Literal["approve", "reject"]
+RequestPriority = Literal["routine", "urgent", "emergency"]
 
 
 class ApprovalActionRead(BaseModel):
@@ -27,11 +28,20 @@ class ApprovalActionRead(BaseModel):
     reviewed_at: datetime | None = None
 
 
+class BedBookingRequestCreate(BaseModel):
+    """Payload for an authenticated user submitting a bed booking/reallocation request."""
+
+    bed_number: str = Field(..., min_length=2, max_length=32)
+    target_status: Literal["reserved", "occupied"] = "reserved"
+    priority: RequestPriority = "routine"
+    reason: str = Field(..., min_length=5, max_length=500)
+
+
 class ApprovalDecisionRequest(BaseModel):
     """Payload for an authorized human approve/reject decision."""
 
     decision: ApprovalDecision
-    reviewed_by: str = Field(..., min_length=2, max_length=120)
+    reviewed_by: str | None = Field(default=None, max_length=120)
     review_note: str = Field(..., min_length=3, max_length=1000)
 
 

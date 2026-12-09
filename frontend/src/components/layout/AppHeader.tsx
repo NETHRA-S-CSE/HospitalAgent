@@ -1,34 +1,60 @@
-import { Activity, Bot, Menu, PanelLeft, Radio, UserCircle2 } from "lucide-react";
-import { useLocation } from "react-router-dom";
-import { StatusBadge, type OperationalStatus } from "@/components/common/StatusBadge";
+import { useQueryClient } from "@tanstack/react-query";
+import { LogOut, Menu, PanelLeft, UserCircle2 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { findNavItemByPath } from "@/components/layout/navigation";
 import { Button } from "@/components/ui/button";
 import { useHospitalOverview } from "@/hooks/useHospitalOverview";
+import { formatLabel } from "@/lib/resourceUtils";
+import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/authStore";
 import { useUiStore } from "@/store/uiStore";
 import type { WebSocketStatus } from "@/types/hospital";
 
-function mapWsBadge(status: WebSocketStatus): OperationalStatus {
+function wsDotClass(status: WebSocketStatus): string {
   switch (status) {
     case "connected":
-      return "healthy";
+      return "bg-emerald-500";
     case "reconnecting":
-      return "warning";
+      return "bg-amber-500";
     case "offline":
-      return "offline";
+      return "bg-rose-500";
     case "connecting":
-      return "coming_soon";
+      return "bg-slate-400";
   }
 }
 
 export function AppHeader() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const activeRoute = findNavItemByPath(location.pathname);
   const pageTitle = activeRoute?.title ?? "HospitalAgent";
 
   const toggleMobileNav = useUiStore((state) => state.toggleMobileNav);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
   const wsStatus = useUiStore((state) => state.wsStatus);
+  const profile = useAuthStore((state) => state.profile);
+  const signOut = useAuthStore((state) => state.signOut);
   const { healthQuery } = useHospitalOverview();
+
+  const handleSignOut = async () => {
+    await signOut();
+    queryClient.clear();
+    navigate("/login", { replace: true });
+  };
+
+  const apiLabel = healthQuery.data
+    ? `API: ${healthQuery.data.status}`
+    : healthQuery.isError
+      ? "API: offline"
+      : "API: checking";
+  const apiDotClass = healthQuery.data
+    ? healthQuery.data.status === "healthy"
+      ? "bg-emerald-500"
+      : "bg-amber-500"
+    : healthQuery.isError
+      ? "bg-rose-500"
+      : "bg-slate-400";
 
   return (
     <header className="sticky top-0 z-30 flex min-h-16 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200/90 bg-white/95 px-4 py-2.5 backdrop-blur-md sm:px-6">
@@ -59,56 +85,65 @@ export function AppHeader() {
             {pageTitle}
           </p>
           <p className="hidden truncate text-xs text-slate-500 sm:block">
-            HospitalAgent Operations Console · Prototype
+            HospitalAgent Operations Console
           </p>
         </div>
       </div>
 
-      <div
-        aria-label="System connectivity and execution statuses"
-        className="flex flex-wrap items-center gap-2"
-      >
-        {healthQuery.data ? (
-          <span title="FastAPI REST API health status">
-            <StatusBadge
-              status={healthQuery.data.status === "healthy" ? "healthy" : "warning"}
-              label={`API: ${healthQuery.data.status}`}
-              icon={<Activity className="h-3.5 w-3.5" aria-hidden="true" />}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div
+          aria-label="System connectivity and execution statuses"
+          className="inline-flex flex-wrap items-center divide-x divide-slate-200 rounded-lg border border-slate-200/90 bg-slate-50/80 text-[11px] font-medium text-slate-700"
+        >
+          <span
+            title="FastAPI REST API health status"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1"
+          >
+            <span className={cn("h-1.5 w-1.5 rounded-full", apiDotClass)} aria-hidden="true" />
+            <span>{apiLabel}</span>
+          </span>
+
+          <span
+            title="WebSocket real-time telemetry channel (/ws/operations)"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1"
+          >
+            <span
+              className={cn("h-1.5 w-1.5 rounded-full", wsDotClass(wsStatus))}
+              aria-hidden="true"
             />
+            <span>{`WS: ${wsStatus}`}</span>
           </span>
-        ) : healthQuery.isError ? (
-          <span title="FastAPI REST API unreachable">
-            <StatusBadge status="offline" label="API: offline" />
+
+          <span
+            title="AI agent execution is isolated in mock fixtures; LangGraph and Groq are not connected"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-slate-600"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
+            <span>Agents: simulated</span>
           </span>
-        ) : (
-          <span title="Checking FastAPI REST API health">
-            <StatusBadge status="coming_soon" label="API: checking" />
-          </span>
-        )}
-
-        <span title="WebSocket real-time telemetry channel (/ws/operations)">
-          <StatusBadge
-            status={mapWsBadge(wsStatus)}
-            label={`WS: ${wsStatus}`}
-            icon={<Radio className="h-3.5 w-3.5" aria-hidden="true" />}
-          />
-        </span>
-
-        <span title="AI agent execution is isolated in mock fixtures; LangGraph and Groq are not connected">
-          <StatusBadge
-            status="prototype"
-            label="Agents: simulated"
-            icon={<Bot className="h-3.5 w-3.5" aria-hidden="true" />}
-          />
-        </span>
-
-        <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3 py-1 shadow-2xs md:flex">
-          <UserCircle2 className="h-4 w-4 text-blue-900" aria-hidden="true" />
-          <div className="text-left leading-tight">
-            <p className="text-xs font-semibold text-slate-800">Ops Manager</p>
-            <p className="text-[10px] text-slate-500">Prototype Profile</p>
-          </div>
         </div>
+
+        {profile && (
+          <div className="flex items-center gap-2 rounded-lg border border-slate-200/90 bg-white py-1 pr-1.5 pl-2.5">
+            <UserCircle2 className="h-4 w-4 shrink-0 text-[#0f1f44]" aria-hidden="true" />
+            <div className="hidden text-left leading-tight md:block">
+              <p className="max-w-36 truncate text-xs font-semibold text-slate-800">
+                {profile.full_name || profile.email || "Authenticated User"}
+              </p>
+              <p className="text-[10px] text-slate-500">{formatLabel(profile.role)}</p>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => void handleSignOut()}
+              aria-label="Sign out"
+              title="Sign out"
+              className="h-7 w-7 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+        )}
       </div>
     </header>
   );

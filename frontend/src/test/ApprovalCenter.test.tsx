@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
+import { useAuthStore } from "@/store/authStore";
 
 const MOCK_APPROVALS = [
   {
@@ -50,6 +51,25 @@ function renderApprovals() {
 describe("Approval Center Page", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    useAuthStore.setState({
+      isInitializing: false,
+      accessToken: "test-jwt-token",
+      profile: {
+        user_id: "ops-mgr-uuid",
+        email: "ops-manager@hospital.org",
+        full_name: "Ops Manager",
+        role: "operations_manager",
+        capabilities: {
+          can_view_operations: true,
+          can_submit_bed_requests: true,
+          can_view_all_approvals: true,
+          can_decide_approvals: true,
+          can_view_audit_logs: true,
+          can_manage_roles: false,
+        },
+      },
+      authError: null,
+    });
   });
 
   it("renders approval proposals, submits decision, and shows audit logs", async () => {
@@ -103,6 +123,7 @@ describe("Approval Center Page", () => {
     });
 
     expect(screen.getByRole("heading", { name: "Approval Center" })).toBeInTheDocument();
+    expect(screen.getByText("Verified Reviewer (Server-Attributed)")).toBeInTheDocument();
     expect(screen.getByText("Immutable Audit Log Trail")).toBeInTheDocument();
     expect(screen.getByText("Recorded At")).toBeInTheDocument();
     expect(screen.getByText(/bed_number:/i)).toBeInTheDocument();
@@ -116,7 +137,6 @@ describe("Approval Center Page", () => {
     });
     expect(JSON.parse(submittedPayload!)).toEqual({
       decision: "approve",
-      reviewed_by: "Ops Manager (Prototype)",
       review_note: "Approved after bed check",
     });
   });

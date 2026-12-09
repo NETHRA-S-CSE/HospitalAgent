@@ -1,18 +1,20 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { buildOperationsWsUrl, setActiveOperationsSocket } from "@/services/ws";
+import { useAuthStore } from "@/store/authStore";
 import { useUiStore } from "@/store/uiStore";
 import type { OperationsWsEvent } from "@/types/hospital";
 
 const MAX_RECONNECT_DELAY_MS = 15_000;
 
-/** Maintain a single provisional WebSocket connection synced with TanStack Query. */
+/** Maintain an authenticated WebSocket connection synced with TanStack Query. */
 export function useRealtimeOverview() {
   const queryClient = useQueryClient();
   const setWsState = useUiStore((state) => state.setWsState);
+  const accessToken = useAuthStore((state) => state.accessToken);
 
   useEffect(() => {
-    if (typeof WebSocket === "undefined") {
+    if (typeof WebSocket === "undefined" || !accessToken) {
       setWsState("offline");
       return;
     }
@@ -36,6 +38,7 @@ export function useRealtimeOverview() {
       socket.onopen = () => {
         if (cancelled) return;
         attempt = 0;
+        socket?.send(JSON.stringify({ type: "auth", token: accessToken }));
         setActiveOperationsSocket(socket);
         setWsState("connected");
       };
@@ -81,6 +84,6 @@ export function useRealtimeOverview() {
         socket.close();
       }
     };
-  }, [queryClient, setWsState]);
+  }, [accessToken, queryClient, setWsState]);
 }
 

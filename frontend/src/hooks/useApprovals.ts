@@ -1,18 +1,50 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { fetchApprovals, fetchAuditLogs, submitApprovalDecision } from "@/services/api";
-import type { ApprovalDecisionPayload } from "@/types/hospital";
+import {
+  fetchAdminUsers,
+  fetchApprovals,
+  fetchAuditLogs,
+  submitApprovalDecision,
+  submitBedBookingRequest,
+  updateAdminUserRole,
+} from "@/services/api";
+import type { UpdateUserRolePayload } from "@/types/auth";
+import type { ApprovalDecisionPayload, BedBookingRequestPayload } from "@/types/hospital";
 
-export function useApprovals() {
+export function useApprovals(enabled = true) {
   return useQuery({
     queryKey: ["approvals"],
     queryFn: () => fetchApprovals(),
+    enabled,
   });
 }
 
-export function useAuditLogs() {
+export function useAuditLogs(enabled = true) {
   return useQuery({
     queryKey: ["audit-logs"],
     queryFn: () => fetchAuditLogs(),
+    enabled,
+  });
+}
+
+export function useAdminUsers(enabled = false) {
+  return useQuery({
+    queryKey: ["admin-users"],
+    queryFn: () => fetchAdminUsers(),
+    enabled,
+  });
+}
+
+export function useSubmitBedBookingRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: BedBookingRequestPayload) => submitBedBookingRequest(payload),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["approvals"] }),
+        queryClient.invalidateQueries({ queryKey: ["overview"] }),
+        queryClient.invalidateQueries({ queryKey: ["beds"] }),
+      ]);
+    },
   });
 }
 
@@ -37,3 +69,21 @@ export function useApprovalDecision() {
   });
 }
 
+export function useUpdateAdminUserRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      supabaseUserId,
+      payload,
+    }: {
+      supabaseUserId: string;
+      payload: UpdateUserRolePayload;
+    }) => updateAdminUserRole(supabaseUserId, payload),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["admin-users"] }),
+        queryClient.invalidateQueries({ queryKey: ["audit-logs"] }),
+      ]);
+    },
+  });
+}

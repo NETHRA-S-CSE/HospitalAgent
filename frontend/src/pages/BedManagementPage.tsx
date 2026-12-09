@@ -1,13 +1,19 @@
 import { useMemo, useState } from "react";
-import { BedDouble, CheckCircle2, ShieldAlert, Wrench } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { BedDouble, CalendarPlus, CheckCircle2, ShieldAlert, Wrench, X } from "lucide-react";
+import { toast } from "sonner";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { KpiCard } from "@/components/common/KpiCard";
 import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
 import { ResourcePageShell } from "@/components/common/ResourcePageShell";
 import { StatusBadge } from "@/components/common/StatusBadge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useSubmitBedBookingRequest } from "@/hooks/useApprovals";
 import { useBeds } from "@/hooks/useResources";
 import { extractDepartmentOptions, formatLabel, mapResourceStatus } from "@/lib/resourceUtils";
-import type { BedRecord } from "@/types/hospital";
+import { useAuthStore } from "@/store/authStore";
+import type { BedBookingRequestPayload, BedRecord } from "@/types/hospital";
 
 const BED_STATUS_OPTIONS = [
   { value: "available", label: "Available" },
@@ -18,9 +24,53 @@ const BED_STATUS_OPTIONS = [
 
 export function BedManagementPage() {
   const { data: beds = [], isLoading, isFetching, error, refetch } = useBeds();
+  const profile = useAuthStore((state) => state.profile);
+  const submitBookingMutation = useSubmitBedBookingRequest();
+
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [requestedBed, setRequestedBed] = useState<BedRecord | null>(null);
+
+  const canRequestBed = profile?.capabilities.can_submit_bed_requests ?? false;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<BedBookingRequestPayload>({
+    defaultValues: {
+      bed_number: "",
+      target_status: "reserved",
+      priority: "routine",
+      reason: "",
+    },
+  });
+
+  const openRequestPanel = (bed: BedRecord) => {
+    setRequestedBed(bed);
+    reset({
+      bed_number: bed.bed_number,
+      target_status: "reserved",
+      priority: bed.is_critical ? "urgent" : "routine",
+      reason: "",
+    });
+  };
+
+  const onSubmitBedRequest = async (values: BedBookingRequestPayload) => {
+    try {
+      const created = await submitBookingMutation.mutateAsync(values);
+      toast.success(`Submitted request ${created.plan_reference} for ${values.bed_number}`, {
+        description: "Pending Admin / Operations Manager approval before bed allocation updates.",
+      });
+      setRequestedBed(null);
+      reset();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Unable to submit bed booking request";
+      toast.error("Bed request rejected", { description: message });
+    }
+  };
 
   const departmentOptions = useMemo(() => extractDepartmentOptions(beds), [beds]);
 
@@ -95,12 +145,31 @@ export function BedManagementPage() {
         <StatusBadge status={mapResourceStatus(bed.status)} label={formatLabel(bed.status)} />
       ),
     },
+    ...(canRequestBed
+      ? [
+          {
+            key: "request",
+            header: "Booking Request",
+            className: "text-right",
+            headerClassName: "text-right",
+            render: (bed: BedRecord) =>
+              bed.status === "available" ? (
+                <Button size="sm" variant="outline" onClick={() => openRequestPanel(bed)}>
+                  <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  Request Bed
+                </Button>
+              ) : (
+                <span className="text-xs text-slate-400">Unavailable</span>
+              ),
+          },
+        ]
+      : []),
   ];
 
   return (
     <ResourcePageShell
       title="Bed Management"
-      description="Read-only live hospital bed capacity, ward types, and occupancy status from PostgreSQL."
+      description="Live hospital bed capacity, ward occupancy, and human-gated booking requests from PostgreSQL."
       icon={BedDouble}
       isLoading={isLoading}
       isFetching={isFetching}
@@ -175,6 +244,88 @@ export function BedManagementPage() {
         emptyTitle="No matching beds found"
         emptyDescription="Adjust your search or filters, or verify that synthetic bed data has been seeded."
       />
+
+      {requestedBed && (
+        <Card data-testid="bed-booking-panel" className="border-blue-200/90">
+          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <CardTitle className="text-base font-semibold text-slate-900">
+                Submit Bed Booking Request — {requestedBed.bed_number}
+              </CardTitle>
+              <p className="text-xs text-slate-500">
+                Creates a pending proposal in PostgreSQL requiring Admin / Operations Manager
+                approval before reserving the bed.
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Close bed booking form"
+              onClick={() => setRequestedBed(null)}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </CardHeader>
+          <CardContent className="pt-4">
+            <form onSubmit={handleSubmit(onSubmitBedRequest)} className="space-y-4">
+              <input type="hidden" {...register("bed_number")} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-medium text-slate-600">
+                  <span>Requested Bed State</span>
+                  <select
+                    aria-label="Requested Bed State"
+                    {...register("target_status")}
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                  >
+                    <option value="reserved">Reserve Bed (Hold for Incoming Patient)</option>
+                    <option value="occupied">Allocate Occupied</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1.5 text-xs font-medium text-slate-600">
+                  <span>Clinical Priority</span>
+                  <select
+                    aria-label="Clinical Priority"
+                    {...register("priority")}
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                  >
+                    <option value="routine">Routine Transfer</option>
+                    <option value="urgent">Urgent Admission</option>
+                    <option value="emergency">Emergency Surge</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+                <label className="flex-1 space-y-1.5 text-xs font-medium text-slate-600">
+                  <span>Operational Justification (De-identified)</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. ER step-down overflow transfer (no patient PII)"
+                    {...register("reason", {
+                      required: "Justification reason is required",
+                      minLength: { value: 5, message: "Minimum 5 characters" },
+                    })}
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                  />
+                  {errors.reason && (
+                    <span className="block text-xs text-rose-600">{errors.reason.message}</span>
+                  )}
+                </label>
+
+                <Button
+                  type="submit"
+                  disabled={submitBookingMutation.isPending}
+                  className="h-10 w-full shrink-0 sm:w-auto"
+                >
+                  <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                  {submitBookingMutation.isPending ? "Submitting…" : "Submit Request"}
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      )}
     </ResourcePageShell>
   );
 }

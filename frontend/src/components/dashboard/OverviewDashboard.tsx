@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from "react";
 import {
-  Activity,
+  ArrowRight,
   BedDouble,
   Building2,
   ClipboardCheck,
@@ -10,6 +10,7 @@ import {
   Stethoscope,
   Users,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { ErrorState } from "@/components/common/ErrorState";
 import { KpiCard } from "@/components/common/KpiCard";
@@ -99,8 +100,7 @@ function buildKpis(overview: HospitalOverview, warningThreshold: number): KpiDef
 }
 
 export function OverviewDashboard() {
-  const { healthQuery, overviewQuery, isLoading, isFetching, error, refetchAll } =
-    useHospitalOverview();
+  const { overviewQuery, isLoading, isFetching, error, refetchAll } = useHospitalOverview();
   const wsStatus = useUiStore((state) => state.wsStatus);
   const [warningThreshold, setWarningThreshold] = useState(80);
   const [departmentFocus, setDepartmentFocus] = useState("ALL");
@@ -128,31 +128,22 @@ export function OverviewDashboard() {
         description={`Live hospital operational overview served by FastAPI (${API_BASE_URL}).`}
         icon={LayoutDashboard}
         badges={
-          <>
-            <StatusBadge status="prototype" label="Synthetic Prototype Data" />
-            <StatusBadge status="coming_soon" label="Agents: Simulated Fixtures" />
-            {overviewQuery.data && (
-              <StatusBadge
-                status="coming_soon"
-                label={`Contract: ${overviewQuery.data.contract_status}`}
-              />
-            )}
-          </>
+          overviewQuery.data ? (
+            <StatusBadge
+              status="coming_soon"
+              label={`Contract: ${overviewQuery.data.contract_status}`}
+            />
+          ) : undefined
         }
         actions={
           <>
-            {healthQuery.data ? (
-              <StatusBadge
-                status={healthQuery.data.status === "healthy" ? "healthy" : "warning"}
-                label={`Backend: ${healthQuery.data.status}`}
-                icon={<Activity className="h-3.5 w-3.5" aria-hidden="true" />}
-              />
-            ) : healthQuery.isError ? (
-              <StatusBadge status="offline" label="Backend: offline" />
-            ) : (
-              <StatusBadge status="coming_soon" label="Checking backend…" />
-            )}
-
+            <Link
+              to="/beds"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+            >
+              Manage Beds
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
             <Button variant="outline" onClick={() => void handleRefresh()} disabled={isFetching}>
               <RefreshCw
                 className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
@@ -226,19 +217,28 @@ export function OverviewDashboard() {
                   {overviewQuery.data.low_stock_inventory_count} /{" "}
                   {overviewQuery.data.total_inventory_items}
                 </p>
-                <p className="mt-1 text-xs font-medium text-slate-700">
-                  {overviewQuery.data.low_stock_inventory_count} of{" "}
-                  {overviewQuery.data.total_inventory_items} items at/below threshold
-                </p>
+                <div className="mt-1 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-slate-700">
+                    {overviewQuery.data.low_stock_inventory_count} at/below threshold
+                  </span>
+                  <Link to="/inventory" className="font-semibold text-blue-700 hover:underline">
+                    View →
+                  </Link>
+                </div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Human-in-the-Loop</p>
                 <p className="mt-2 text-lg font-bold text-slate-900 tabular-nums">
                   {overviewQuery.data.pending_approvals} pending
                 </p>
-                <p className="mt-1 text-xs font-medium text-slate-700">
-                  {overviewQuery.data.pending_approvals} proposal(s) awaiting review
-                </p>
+                <div className="mt-1 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-slate-700">
+                    {overviewQuery.data.pending_approvals} proposal(s) awaiting review
+                  </span>
+                  <Link to="/approvals" className="font-semibold text-blue-700 hover:underline">
+                    Review →
+                  </Link>
+                </div>
               </div>
             </CardContent>
           </Card>

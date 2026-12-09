@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
 import { buildOperationsWsUrl } from "@/services/ws";
+import { useAuthStore } from "@/store/authStore";
 import { useUiStore } from "@/store/uiStore";
 
 const INITIAL_OVERVIEW = {
@@ -76,6 +77,25 @@ describe("WebSocket Real-Time Updates", () => {
     MockWebSocket.instances = [];
     vi.stubGlobal("WebSocket", MockWebSocket);
     useUiStore.setState({ wsStatus: "connecting", lastWsSyncAt: null });
+    useAuthStore.setState({
+      isInitializing: false,
+      accessToken: "test-jwt-token",
+      profile: {
+        user_id: "coord-uuid",
+        email: "coord@hospital.org",
+        full_name: "Coordinator Test",
+        role: "coordinator",
+        capabilities: {
+          can_view_operations: true,
+          can_submit_bed_requests: true,
+          can_view_all_approvals: false,
+          can_decide_approvals: false,
+          can_view_audit_logs: false,
+          can_manage_roles: false,
+        },
+      },
+      authError: null,
+    });
 
     vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
       const url = typeof input === "string" ? input : input.toString();
@@ -150,6 +170,8 @@ describe("WebSocket Real-Time Updates", () => {
       expect(screen.getByText("WS: connected")).toBeInTheDocument();
       expect(screen.getByText("Agents: simulated")).toBeInTheDocument();
     });
+
+    expect(socket.sentMessages).toContain(JSON.stringify({ type: "auth", token: "test-jwt-token" }));
 
     await user.click(screen.getByRole("button", { name: /refresh/i }));
     expect(socket.sentMessages).toContain("refresh");

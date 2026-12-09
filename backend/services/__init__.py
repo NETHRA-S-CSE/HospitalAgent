@@ -1,6 +1,7 @@
 """Service package exports for HospitalAgent."""
 
 from backend.services.approval_service import (
+    create_bed_booking_request,
     list_approval_actions,
     list_audit_logs,
     process_approval_decision,

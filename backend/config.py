@@ -29,6 +29,13 @@ def _parse_origins(value: str | None) -> tuple[str, ...]:
     return tuple(origin.strip() for origin in value.split(",") if origin.strip())
 
 
+def _parse_csv_lower(value: str | None) -> tuple[str, ...]:
+    """Parse comma-separated values into lowercase unique entries."""
+    if not value:
+        return ()
+    return tuple(item.strip().lower() for item in value.split(",") if item.strip())
+
+
 @dataclass(frozen=True)
 class Settings:
     """Central configuration settings for the HospitalAgent backend."""
@@ -47,6 +54,20 @@ class Settings:
     database_url: str = (
         "postgresql+psycopg2://postgres:postgres@localhost:5432/hospital_agent"
     )
+    supabase_url: str = ""
+    supabase_jwks_url: str = ""
+    supabase_jwt_audience: str = "authenticated"
+    supabase_jwt_secret: str = ""
+    admin_bootstrap_emails: tuple[str, ...] = ()
+
+    @property
+    def effective_supabase_jwks_url(self) -> str:
+        """Return explicit JWKS URL or derive it from SUPABASE_URL."""
+        if self.supabase_jwks_url:
+            return self.supabase_jwks_url
+        if self.supabase_url:
+            return f"{self.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
+        return ""
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -64,6 +85,11 @@ class Settings:
                 "DATABASE_URL",
                 "postgresql+psycopg2://postgres:postgres@localhost:5432/hospital_agent",
             ),
+            supabase_url=os.getenv("SUPABASE_URL", "").strip(),
+            supabase_jwks_url=os.getenv("SUPABASE_JWKS_URL", "").strip(),
+            supabase_jwt_audience=os.getenv("SUPABASE_JWT_AUDIENCE", "authenticated").strip(),
+            supabase_jwt_secret=os.getenv("SUPABASE_JWT_SECRET", "").strip(),
+            admin_bootstrap_emails=_parse_csv_lower(os.getenv("ADMIN_BOOTSTRAP_EMAILS")),
         )
 
 

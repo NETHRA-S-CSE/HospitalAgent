@@ -14,6 +14,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from backend.auth.dependencies import AuthenticatedUser, get_current_user
 from backend.database import connection
 from backend.database.connection import Base, get_db
 from backend.database.models import Bed, Department, EquipmentItem, InventoryItem, StaffMember
@@ -48,7 +49,16 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
     def override_get_db() -> Generator[Session, None, None]:
         yield db_session
 
+    def override_current_user() -> AuthenticatedUser:
+        return AuthenticatedUser(
+            user_id="test-admin-user",
+            email="test-admin@hospital.org",
+            full_name="Test Admin",
+            role="admin",
+        )
+
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_current_user
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()

@@ -1,14 +1,17 @@
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
+  BedDouble,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   FileCheck2,
   RefreshCw,
   ShieldAlert,
+  Users,
   XCircle,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -21,9 +24,17 @@ import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
 import { StatusBadge, type OperationalStatus } from "@/components/common/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useApprovalDecision, useApprovals, useAuditLogs } from "@/hooks/useApprovals";
+import {
+  useAdminUsers,
+  useApprovalDecision,
+  useApprovals,
+  useAuditLogs,
+  useUpdateAdminUserRole,
+} from "@/hooks/useApprovals";
 import { formatLabel } from "@/lib/resourceUtils";
 import { API_BASE_URL } from "@/services/api";
+import { useAuthStore } from "@/store/authStore";
+import type { UserRoleAssignmentRecord, UserRoleName } from "@/types/auth";
 import type {
   ApprovalActionRecord,
   ApprovalDecisionPayload,
@@ -50,9 +61,16 @@ function mapApprovalBadge(status: string): OperationalStatus {
 }
 
 export function ApprovalCenterPage() {
-  const approvalsQuery = useApprovals();
-  const auditLogsQuery = useAuditLogs();
+  const profile = useAuthStore((state) => state.profile);
+  const canDecide = profile?.capabilities.can_decide_approvals ?? false;
+  const canViewAuditLogs = profile?.capabilities.can_view_audit_logs ?? false;
+  const canManageRoles = profile?.capabilities.can_manage_roles ?? false;
+
+  const approvalsQuery = useApprovals(true);
+  const auditLogsQuery = useAuditLogs(canViewAuditLogs);
+  const adminUsersQuery = useAdminUsers(canManageRoles);
   const decisionMutation = useApprovalDecision();
+  const roleMutation = useUpdateAdminUserRole();
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
@@ -60,6 +78,7 @@ export function ApprovalCenterPage() {
 
   const approvals = approvalsQuery.data ?? [];
   const auditLogs = auditLogsQuery.data ?? [];
+  const adminUsers = adminUsersQuery.data ?? [];
 
   const {
     register,
@@ -69,7 +88,6 @@ export function ApprovalCenterPage() {
   } = useForm<ApprovalDecisionPayload>({
     defaultValues: {
       decision: "approve",
-      reviewed_by: "Ops Manager (Prototype)",
       review_note: "",
     },
   });
@@ -104,7 +122,10 @@ export function ApprovalCenterPage() {
   }, [filteredApprovals, selectedId]);
 
   const handleRefresh = async () => {
-    await Promise.all([approvalsQuery.refetch(), auditLogsQuery.refetch()]);
+    const tasks: Array<Promise<unknown>> = [approvalsQuery.refetch()];
+    if (canViewAuditLogs) tasks.push(auditLogsQuery.refetch());
+    if (canManageRoles) tasks.push(adminUsersQuery.refetch());
+    await Promise.all(tasks);
   };
 
   const onSubmitDecision = async (values: ApprovalDecisionPayload) => {
@@ -112,11 +133,13 @@ export function ApprovalCenterPage() {
     try {
       const result = await decisionMutation.mutateAsync({
         approvalId: activeApproval.id,
-        payload: values,
+        payload: {
+          decision: values.decision,
+          review_note: values.review_note,
+        },
       });
       reset({
         decision: "approve",
-        reviewed_by: values.reviewed_by,
         review_note: "",
       });
       toast.success(
@@ -130,6 +153,25 @@ export function ApprovalCenterPage() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to submit decision";
       toast.error("Approval decision blocked", { description: message });
+    }
+  };
+
+  const handleRoleChange = async (userRecord: UserRoleAssignmentRecord, nextRole: UserRoleName) => {
+    try {
+      await roleMutation.mutateAsync({
+        supabaseUserId: userRecord.supabase_user_id,
+        payload: {
+          role: nextRole,
+          is_active: userRecord.is_active,
+          reason: `Role updated to ${nextRole} via Approval Center`,
+        },
+      });
+      toast.success(`Updated role for ${userRecord.email || userRecord.supabase_user_id}`, {
+        description: `New server role: ${formatLabel(nextRole)}`,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to update role";
+      toast.error("Role update rejected", { description: message });
     }
   };
 
@@ -254,40 +296,115 @@ export function ApprovalCenterPage() {
     },
   ];
 
-  const isLoading = approvalsQuery.isLoading || auditLogsQuery.isLoading;
-  const error = approvalsQuery.error ?? auditLogsQuery.error;
+  const userColumns: Array<TableColumn<UserRoleAssignmentRecord>> = [
+    {
+      key: "user",
+      header: "Account",
+      render: (user) => (
+        <div className="space-y-0.5">
+          <span className="block font-medium text-slate-900">
+            {user.full_name || user.email || user.supabase_user_id}
+          </span>
+          {user.email && <span className="block text-xs text-slate-500">{user.email}</span>}
+        </div>
+      ),
+    },
+    {
+      key: "role",
+      header: "Assigned RBAC Role",
+      render: (user) => (
+        <select
+          aria-label={`Role for ${user.email || user.supabase_user_id}`}
+          value={user.role}
+          disabled={user.supabase_user_id === profile?.user_id || roleMutation.isPending}
+          onChange={(event) => void handleRoleChange(user, event.target.value as UserRoleName)}
+          className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 disabled:opacity-60"
+        >
+          <option value="viewer">Viewer (Read-Only)</option>
+          <option value="coordinator">Coordinator (View + Request Beds)</option>
+          <option value="operations_manager">Operations Manager (Approve / Reject)</option>
+          <option value="admin">Admin (Full Governance)</option>
+        </select>
+      ),
+    },
+    {
+      key: "status",
+      header: "Account Status",
+      render: (user) => (
+        <StatusBadge
+          status={user.is_active ? "healthy" : "critical"}
+          label={user.is_active ? "Active" : "Suspended"}
+        />
+      ),
+    },
+  ];
+
+  const isLoading =
+    approvalsQuery.isLoading ||
+    (canViewAuditLogs && auditLogsQuery.isLoading) ||
+    (canManageRoles && adminUsersQuery.isLoading);
+  const error =
+    approvalsQuery.error ??
+    (canViewAuditLogs ? auditLogsQuery.error : null) ??
+    (canManageRoles ? adminUsersQuery.error : null);
 
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="Provisional Approval & Audit Workflow:">
-        Approving a proposal revalidates live PostgreSQL state before execution and writes an
-        immutable audit log. Supabase Auth role enforcement will be layered in before production.
+      <NoticeBanner
+        lead={
+          canDecide
+            ? "Authenticated Approval & Audit Workflow:"
+            : "Coordinator Bed Request Queue:"
+        }
+      >
+        {canDecide
+          ? "Server-verified Operations Managers and Admins can approve or reject proposals. Every decision revalidates live PostgreSQL state before execution and logs the verified actor."
+          : "Showing your submitted bed booking requests. Requests stay pending until an authorized Operations Manager or Admin reviews and approves them."}
       </NoticeBanner>
 
       <PageHeader
-        title="Approval Center"
-        description={`Human-in-the-loop review queue, live constraint revalidation, and audit log (${API_BASE_URL}).`}
+        title={canDecide ? "Approval Center" : "My Bed Requests & Approvals"}
+        description={
+          canDecide
+            ? `Human-in-the-loop review queue, live constraint revalidation, and audit log (${API_BASE_URL}).`
+            : "Track pending, approved, and rejected bed requests submitted under your authenticated account."
+        }
         icon={ClipboardCheck}
         badges={
           <>
-            <StatusBadge status="prototype" label="Provisional Workflow" />
-            <StatusBadge status="warning" label="Human Decision Required" />
+            <StatusBadge
+              status="prototype"
+              label={`Role: ${profile ? formatLabel(profile.role) : "Guest"}`}
+            />
+            <StatusBadge
+              status={canDecide ? "warning" : "coming_soon"}
+              label={canDecide ? "Approval Authority Enabled" : "Read-Only Request Tracking"}
+            />
           </>
         }
         actions={
-          <Button
-            variant="outline"
-            onClick={() => void handleRefresh()}
-            disabled={approvalsQuery.isFetching || auditLogsQuery.isFetching}
-          >
-            <RefreshCw
-              className={`h-4 w-4 ${
-                approvalsQuery.isFetching || auditLogsQuery.isFetching ? "animate-spin" : ""
-              }`}
-              aria-hidden="true"
-            />
-            Refresh
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/beds"
+              className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 shadow-2xs hover:border-slate-300 hover:bg-slate-50"
+            >
+              <BedDouble className="h-4 w-4" aria-hidden="true" />
+              Request Bed
+            </Link>
+            <Button
+              variant="outline"
+              onClick={() => void handleRefresh()}
+              disabled={approvalsQuery.isFetching || auditLogsQuery.isFetching}
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${
+                  approvalsQuery.isFetching || auditLogsQuery.isFetching ? "animate-spin" : ""
+                }`}
+                aria-hidden="true"
+              />
+              Refresh
+            </Button>
+          </div>
         }
       />
 
@@ -325,13 +442,15 @@ export function ApprovalCenterPage() {
               icon={XCircle}
               tone="red"
             />
-            <KpiCard
-              title="Audit Log Entries"
-              value={metrics.auditCount}
-              subtitle="Immutable PostgreSQL trail"
-              icon={FileCheck2}
-              tone="blue"
-            />
+            {canViewAuditLogs && (
+              <KpiCard
+                title="Audit Log Entries"
+                value={metrics.auditCount}
+                subtitle="Immutable PostgreSQL trail"
+                icon={FileCheck2}
+                tone="blue"
+              />
+            )}
           </div>
 
           <ResourceFilterBar
@@ -407,25 +526,20 @@ export function ApprovalCenterPage() {
                     </div>
                   </div>
 
-                  {activeApproval.status === "pending" ? (
+                  {activeApproval.status === "pending" && canDecide ? (
                     <form onSubmit={handleSubmit(onSubmitDecision)} className="space-y-4">
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="space-y-1.5 text-xs font-medium text-slate-600">
-                          <span>Reviewer (Name / Role)</span>
-                          <input
-                            type="text"
-                            {...register("reviewed_by", {
-                              required: "Reviewer name is required",
-                              minLength: { value: 2, message: "Minimum 2 characters" },
-                            })}
-                            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
-                          />
-                          {errors.reviewed_by && (
-                            <span className="block text-xs text-rose-600">
-                              {errors.reviewed_by.message}
+                        <div className="space-y-1.5 text-xs font-medium text-slate-600">
+                          <span>Verified Reviewer (Server-Attributed)</span>
+                          <div className="flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800">
+                            <span className="truncate font-medium">
+                              {profile?.full_name || profile?.email || "Authenticated User"}
                             </span>
-                          )}
-                        </label>
+                            <span className="ml-2 shrink-0 text-xs text-slate-500">
+                              {profile ? formatLabel(profile.role) : ""}
+                            </span>
+                          </div>
+                        </div>
 
                         <label className="space-y-1.5 text-xs font-medium text-slate-600">
                           <span>Decision</span>
@@ -469,6 +583,13 @@ export function ApprovalCenterPage() {
                         </Button>
                       </div>
                     </form>
+                  ) : activeApproval.status === "pending" ? (
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950">
+                      Awaiting review by an authorized <strong>Operations Manager</strong> or{" "}
+                      <strong>Admin</strong>. Your current role (
+                      <strong>{profile ? formatLabel(profile.role) : "Coordinator"}</strong>) cannot
+                      approve or reject proposals.
+                    </div>
                   ) : (
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
                       Reviewed by <strong>{activeApproval.reviewed_by ?? "Unknown"}</strong>:{" "}
@@ -480,19 +601,43 @@ export function ApprovalCenterPage() {
             </CardContent>
           </Card>
 
-          <section aria-label="Audit Log History" className="space-y-3">
-            <h2 className="text-base font-semibold text-slate-900">
-              Immutable Audit Log Trail
-            </h2>
-            <DataTable
-              ariaLabel="Audit logs table"
-              rows={auditLogs}
-              columns={auditColumns}
-              getRowKey={(log) => log.id}
-              emptyTitle="No audit log entries yet"
-              emptyDescription="Approval and rejection decisions will be recorded here automatically."
-            />
-          </section>
+          {canViewAuditLogs && (
+            <section aria-label="Audit Log History" className="space-y-3">
+              <h2 className="text-base font-semibold text-slate-900">
+                Immutable Audit Log Trail
+              </h2>
+              <DataTable
+                ariaLabel="Audit logs table"
+                rows={auditLogs}
+                columns={auditColumns}
+                getRowKey={(log) => log.id}
+                emptyTitle="No audit log entries yet"
+                emptyDescription="Approval, rejection, and booking request events will appear here automatically."
+              />
+            </section>
+          )}
+
+          {canManageRoles && (
+            <section aria-label="Access Control & User Roles" className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+                  <Users className="h-4 w-4 text-blue-800" aria-hidden="true" />
+                  User Access &amp; RBAC Role Management (Admin)
+                </h2>
+                <span className="text-xs text-slate-500">
+                  Changes take effect server-side immediately and are recorded in the audit log.
+                </span>
+              </div>
+              <DataTable
+                ariaLabel="User role assignments table"
+                rows={adminUsers}
+                columns={userColumns}
+                getRowKey={(user) => user.supabase_user_id}
+                emptyTitle="No registered user profiles yet"
+                emptyDescription="Users appear here after their first verified Supabase Auth API request."
+              />
+            </section>
+          )}
         </>
       )}
     </div>

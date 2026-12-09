@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status as http_status
 from sqlalchemy.orm import Session
 
+from backend.auth.dependencies import ALLOWED_ROLES, AuthenticatedUser, require_roles
 from backend.database.connection import get_db
 from backend.schemas.staff import StaffAvailabilityStatus, StaffRead, StaffShift
 from backend.services.staff_service import get_staff_by_id, list_staff
@@ -18,6 +19,7 @@ def read_staff(
         default=None, description="Filter by availability status"
     ),
     shift: StaffShift | None = Query(default=None, description="Filter by shift"),
+    _current_user: AuthenticatedUser = Depends(require_roles(*ALLOWED_ROLES)),
     db: Session = Depends(get_db),
 ) -> list[StaffRead]:
     """List hospital staff members with optional filtering."""
@@ -31,7 +33,11 @@ def read_staff(
 
 
 @router.get("/{staff_id}", response_model=StaffRead)
-def read_staff_detail(staff_id: int, db: Session = Depends(get_db)) -> StaffRead:
+def read_staff_detail(
+    staff_id: int,
+    _current_user: AuthenticatedUser = Depends(require_roles(*ALLOWED_ROLES)),
+    db: Session = Depends(get_db),
+) -> StaffRead:
     """Return details for a single staff member by ID."""
     staff_member = get_staff_by_id(db, staff_id)
     if staff_member is None:

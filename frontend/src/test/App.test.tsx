@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
 import { NAV_ITEMS } from "@/components/layout/navigation";
+import { useAuthStore } from "@/store/authStore";
 import { useUiStore } from "@/store/uiStore";
 
 const SAMPLE_OVERVIEW = {
@@ -130,6 +131,9 @@ function mockApiSuccess() {
     if (url.includes("/api/v1/audit-logs")) {
       return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
     }
+    if (url.endsWith("/api/v1/admin/users")) {
+      return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+    }
     return Promise.reject(new Error(`Unexpected URL: ${url}`));
   });
 }
@@ -153,6 +157,25 @@ describe("HospitalAgent Milestone 5 Frontend", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     useUiStore.setState({ isSidebarCollapsed: false, isMobileNavOpen: false });
+    useAuthStore.setState({
+      isInitializing: false,
+      accessToken: "test-jwt-token",
+      profile: {
+        user_id: "test-admin-uuid",
+        email: "admin@hospital.org",
+        full_name: "Admin Reviewer",
+        role: "admin",
+        capabilities: {
+          can_view_operations: true,
+          can_submit_bed_requests: true,
+          can_view_all_approvals: true,
+          can_decide_approvals: true,
+          can_view_audit_logs: true,
+          can_manage_roles: true,
+        },
+      },
+      authError: null,
+    });
   });
 
   it("renders application layout, sidebar with all 10 routes, and active highlight", async () => {

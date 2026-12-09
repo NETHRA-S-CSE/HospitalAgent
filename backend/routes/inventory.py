@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status as http_status
 from sqlalchemy.orm import Session
 
+from backend.auth.dependencies import ALLOWED_ROLES, AuthenticatedUser, require_roles
 from backend.database.connection import get_db
 from backend.schemas.inventory import InventoryRead
 from backend.services.inventory_service import get_inventory_item_by_id, list_inventory
@@ -17,6 +18,7 @@ def read_inventory(
         default=False,
         description="Return only items at or below reorder threshold",
     ),
+    _current_user: AuthenticatedUser = Depends(require_roles(*ALLOWED_ROLES)),
     db: Session = Depends(get_db),
 ) -> list[InventoryRead]:
     """List medical inventory items with optional category or low-stock filter."""
@@ -24,7 +26,11 @@ def read_inventory(
 
 
 @router.get("/{item_id}", response_model=InventoryRead)
-def read_inventory_detail(item_id: int, db: Session = Depends(get_db)) -> InventoryRead:
+def read_inventory_detail(
+    item_id: int,
+    _current_user: AuthenticatedUser = Depends(require_roles(*ALLOWED_ROLES)),
+    db: Session = Depends(get_db),
+) -> InventoryRead:
     """Return details for a single inventory item by ID."""
     item = get_inventory_item_by_id(db, item_id)
     if item is None:

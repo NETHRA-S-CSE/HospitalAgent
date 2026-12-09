@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
+import { useAuthStore } from "@/store/authStore";
 
 const MOCK_BEDS = [
   {
@@ -158,6 +159,25 @@ function mockEndpoints(overrides?: { failResource?: boolean }) {
 describe("Resource Management Read-Only Pages", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    useAuthStore.setState({
+      isInitializing: false,
+      accessToken: "test-jwt-token",
+      profile: {
+        user_id: "coord-uuid",
+        email: "coord@hospital.org",
+        full_name: "Coordinator Test",
+        role: "coordinator",
+        capabilities: {
+          can_view_operations: true,
+          can_submit_bed_requests: true,
+          can_view_all_approvals: false,
+          can_decide_approvals: false,
+          can_view_audit_logs: false,
+          can_manage_roles: false,
+        },
+      },
+      authError: null,
+    });
   });
 
   it("Bed Management renders KPIs, table, search/filters, loading and error/retry states", async () => {

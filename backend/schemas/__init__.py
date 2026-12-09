@@ -6,6 +6,14 @@ from backend.schemas.approvals import (
     ApprovalDecisionRequest,
     ApprovalDecisionResponse,
     AuditLogRead,
+    BedBookingRequestCreate,
+)
+from backend.schemas.auth import (
+    AuthCapabilities,
+    AuthProfileResponse,
+    UpdateUserRoleRequest,
+    UserRoleAssignmentRead,
+    UserRoleName,
 )
 from backend.schemas.bed import BedCreate, BedRead, BedUpdate
 from backend.schemas.department import (

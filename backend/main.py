@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.config import settings
 from backend.routes import (
     approvals_router,
+    auth_router,
     beds_router,
     equipment_router,
     inventory_router,
@@ -28,6 +29,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
 app.include_router(overview_router)
 app.include_router(beds_router)
 app.include_router(staff_router)

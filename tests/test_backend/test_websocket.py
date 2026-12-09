@@ -9,6 +9,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from backend.auth.dependencies import AuthenticatedUser
 from backend.database import connection as db_connection
 from backend.database.connection import Base
 from backend.database.seed import seed_database
@@ -35,10 +36,24 @@ def isolated_ws_db(monkeypatch: pytest.MonkeyPatch):
     test_engine.dispose()
 
 
-def test_websocket_operations_snapshot_ping_and_refresh(isolated_ws_db) -> None:
-    """Verify /ws/operations sends overview_snapshot on connect and handles commands."""
+def test_websocket_operations_snapshot_ping_and_refresh(
+    isolated_ws_db, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify /ws/operations authenticates caller, sends overview_snapshot, and handles commands."""
+    monkeypatch.setattr(
+        "backend.routes.ws.resolve_user_from_token",
+        lambda token, session: AuthenticatedUser(
+            user_id="ws-test-user",
+            email="ws@hospital.org",
+            full_name="WS Test",
+            role="coordinator",
+        ),
+    )
+
     with TestClient(app) as client:
-        with client.websocket_connect("/ws/operations") as websocket:
+        with client.websocket_connect(
+            "/ws/operations", headers={"Authorization": "Bearer test-ws-token"}
+        ) as websocket:
             initial = websocket.receive_json()
             assert initial["event"] == "overview_snapshot"
             assert initial["contract_status"] == "provisional"
