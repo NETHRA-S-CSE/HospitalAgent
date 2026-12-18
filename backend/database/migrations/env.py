@@ -1,4 +1,5 @@
 from logging.config import fileConfig
+import os
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
@@ -18,10 +19,14 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 from backend.config import settings
 from backend.database import auth_models  # noqa: F401 - register auth ORM models
+from backend.database import integration_models  # noqa: F401 - register Stage 2 ORM models
 from backend.database import models  # noqa: F401 - register ORM models
 from backend.database.connection import Base
 
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option(
+    "sqlalchemy.url",
+    os.getenv("ALEMBIC_DATABASE_URL") or settings.database_url,
+)
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

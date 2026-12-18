@@ -30,25 +30,14 @@ Hospitals frequently face simultaneous bottlenecks across bed capacity, staff wo
 
 ## 4. Features
 
-### Currently Implemented (Milestones 1–4)
-- FastAPI backend entry point (`backend/main.py`) with `GET /`, `GET /health`, and automatic Swagger UI (`/docs`).
-- Centralized environment-based backend configuration (`backend/config.py` and `.env.example`).
-- Provisional PostgreSQL SQLAlchemy models and Alembic migrations (`backend/database/`, `alembic.ini`).
-- Idempotent synthetic operational seed data (`python -m backend.database.seed`).
-- Provisional REST resource APIs (`/api/v1/overview`, `/api/v1/beds`, `/api/v1/staff`, `/api/v1/inventory`, `/api/v1/equipment`) backed by Pydantic v2 schemas (`backend/schemas/`) and service modules (`backend/services/`).
-- Automated backend test suite (`tests/test_backend/`) using Pytest and FastAPI `TestClient` with isolated test DB fixtures.
-- Detailed backend setup and API reference in `docs/backend_api_guide.md`.
-- React + Vite + TypeScript + Tailwind CSS v4 frontend shell with collapsible sidebar, 10 application routes, Command Center KPIs, Recharts charts, static React Flow architecture prototype, Zustand UI state, React Hook Form + Sonner preview, and Vitest tests (`docs/frontend_guide.md`).
-
-### Planned Features (Upcoming Milestones — Not Yet Implemented)
-- **Command Center:** Hospital KPIs, alerts, and resource overview.
-- **Bed & Staff Management:** Capacity, occupancy, workload, shifts, and demand forecasts.
-- **Emergency Response Center:** Surge planning and emergency resource plans.
-- **Inventory & Equipment:** Stock levels, shortage alerts, and equipment utilization.
-- **Agent Activity Monitor:** Multi-agent execution traces and reasoning visibility.
-- **Digital Twin:** Scenario inputs and SimPy simulation results.
-- **Approval Center:** Role-protected review, rejection, approval, constraint revalidation, and audit logging.
-- **Performance Analytics:** Forecasting, optimization, and baseline comparisons.
+### Currently Implemented (Milestones 1–14)
+- FastAPI backend entry point (`backend/main.py`) with `GET /`, `GET /health`, Supabase JWT authentication & RBAC, and automatic Swagger UI (`/docs`).
+- PostgreSQL SQLAlchemy operational + integration models (`backend/database/models.py`, `backend/database/integration_models.py`) and Alembic migrations (`alembic.ini`).
+- Live snapshot builder, policy provenance service (`synthetic_test_policy` vs `caller_approved_policy`), Member 2 XGBoost forecasting routes (`/api/v1/forecasts/*`), Member 2 OR-Tools CP-SAT optimization (`/api/v1/optimization/run`), Member 1 ready LangGraph agents (`/api/v1/agents/*` for `BedAgent` & `StaffAgent`, explicitly distinguishing deferred 0-byte placeholders), and async SimPy Digital Twin simulation (`/api/v1/simulations/*`).
+- Atomic Stage 6 single- and multi-resource revalidation & execution (`/api/v1/approvals/{id}/decision`) with row-level locking, duplicate conflict detection (`409`), WebSocket broadcasts (`/ws/operations`), and immutable PostgreSQL audit logging.
+- React + Vite + TypeScript + Tailwind CSS frontend with Supabase Auth landing/login, RBAC UI gating, resource dashboards, live forecast/optimization/agent/simulation panels, and Approval Center.
+- Automated Pytest (`tests/test_backend/`), Vitest (`frontend/src/test/`), Docker (`Dockerfile`, `docker-compose.yml`), Render/Vercel configs (`render.yaml`, `frontend/vercel.json`), and GitHub Actions CI (`.github/workflows/ci.yml`).
+- Detailed documentation in `docs/backend_api_guide.md`, `docs/frontend_guide.md`, and `docs/deployment_guide.md`.
 
 ---
 
@@ -251,11 +240,11 @@ npm run build
 - [x] **Milestone 7:** Bed and Staff Management pages (read-only views connected to `/api/v1/beds` and `/api/v1/staff`)
 - [x] **Milestone 8:** Inventory and Equipment pages (read-only views connected to `/api/v1/inventory` and `/api/v1/equipment`)
 - [x] **Milestone 9:** Agent Activity Monitor using clearly labelled mock fixtures (`/agents`)
-- [ ] **Milestone 10:** Integration with Member 1's agents and Member 2's ML tools
-- [x] **Milestone 11:** WebSockets and real-time updates (`/ws/operations` provisional live overview snapshots)
-- [x] **Milestone 12:** Provisional Approval Center UI/APIs (`/approvals`), current-state constraint revalidation, and immutable audit logging (pending final Supabase Auth role enforcement)
-- [ ] **Milestone 13:** Integration, security, and end-to-end testing
-- [ ] **Milestone 14:** Deployment using approved free-tier services
+- [x] **Milestone 10:** Integration with Member 1's ready agents (`BedAgent`, `StaffAgent`) and Member 2's ML/OR-Tools/SimPy tools
+- [x] **Milestone 11:** WebSockets and real-time updates (`/ws/operations` live overview & event broadcasts)
+- [x] **Milestone 12:** Approval Center UI/APIs (`/approvals`), Supabase Auth RBAC, current-state constraint revalidation, and immutable audit logging
+- [x] **Milestone 13:** Integration, security, RBAC boundary, and end-to-end testing (`tests/test_backend/`, `frontend/src/test/`)
+- [x] **Milestone 14:** Deployment configs & CI using approved free-tier services (`Dockerfile`, `docker-compose.yml`, `render.yaml`, `frontend/vercel.json`, `.github/workflows/ci.yml`, `docs/deployment_guide.md`)
 
 ---
 

@@ -8,7 +8,7 @@ from backend.database.connection import get_db
 from backend.schemas.overview import HospitalOverviewResponse
 from backend.services.overview_service import get_hospital_overview
 
-router = APIRouter(prefix="/api/v1", tags=["Overview (Provisional)"])
+router = APIRouter(prefix="/api/v1", tags=["Overview"])
 
 
 @router.get("/overview", response_model=HospitalOverviewResponse)

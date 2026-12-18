@@ -5,12 +5,16 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
 from backend.routes import (
+    agents_router,
     approvals_router,
     auth_router,
     beds_router,
     equipment_router,
+    forecasts_router,
     inventory_router,
+    optimization_router,
     overview_router,
+    simulations_router,
     staff_router,
     ws_router,
 )
@@ -35,6 +39,10 @@ app.include_router(beds_router)
 app.include_router(staff_router)
 app.include_router(inventory_router)
 app.include_router(equipment_router)
+app.include_router(forecasts_router)
+app.include_router(optimization_router)
+app.include_router(agents_router)
+app.include_router(simulations_router)
 app.include_router(approvals_router)
 app.include_router(ws_router)
 

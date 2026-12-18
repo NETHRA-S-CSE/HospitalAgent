@@ -2,10 +2,30 @@
 
 import { getActiveAccessToken, useAuthStore } from "@/store/authStore";
 import type {
+  LiveAgentActivityResponse,
+  LiveAgentAnalyzeRequest,
+  LiveAgentAnalyzeResponse,
+} from "@/types/agentActivity";
+import type {
   AuthProfile,
   UpdateUserRolePayload,
   UserRoleAssignmentRecord,
 } from "@/types/auth";
+import type {
+  OptimizationRunRequestPayload,
+  OptimizationRunResponse,
+} from "@/types/optimization";
+import type {
+  SimulationCatalogResponse,
+  SimulationJobResponse,
+  SimulationRunPayload,
+} from "@/types/simulation";
+import type {
+  AdmissionForecastResponse,
+  BedForecastResponse,
+  InventoryForecastResponse,
+  StaffForecastResponse,
+} from "@/types/forecasts";
 import type {
   ApprovalActionRecord,
   ApprovalDecisionPayload,
@@ -170,4 +190,108 @@ export function submitApprovalDecision(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
+}
+
+export function fetchBedForecast(params: {
+  department_code: string;
+  hours: number;
+}): Promise<BedForecastResponse> {
+  return requestJson<BedForecastResponse>(
+    `/api/v1/forecasts/beds${buildQuery({
+      department_code: params.department_code,
+      hours: String(params.hours),
+    })}`
+  );
+}
+
+export function fetchAdmissionForecast(params: {
+  department_code: string;
+  hours: number;
+}): Promise<AdmissionForecastResponse> {
+  return requestJson<AdmissionForecastResponse>(
+    `/api/v1/forecasts/admissions${buildQuery({
+      department_code: params.department_code,
+      hours: String(params.hours),
+    })}`
+  );
+}
+
+export function fetchStaffForecast(params: {
+  department_code: string;
+  role: string;
+  hours: number;
+}): Promise<StaffForecastResponse> {
+  return requestJson<StaffForecastResponse>(
+    `/api/v1/forecasts/staff${buildQuery({
+      department_code: params.department_code,
+      role: params.role,
+      hours: String(params.hours),
+    })}`
+  );
+}
+
+export function fetchInventoryForecast(params: {
+  sku: string;
+  days: number;
+}): Promise<InventoryForecastResponse> {
+  return requestJson<InventoryForecastResponse>(
+    `/api/v1/forecasts/inventory${buildQuery({
+      sku: params.sku,
+      days: String(params.days),
+    })}`
+  );
+}
+
+export function runOptimization(
+  payload: OptimizationRunRequestPayload
+): Promise<OptimizationRunResponse> {
+  return requestJson<OptimizationRunResponse>("/api/v1/optimization/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchLiveAgentActivity(
+  limit = 20
+): Promise<LiveAgentActivityResponse> {
+  return requestJson<LiveAgentActivityResponse>(
+    `/api/v1/agents/activity${buildQuery({ limit: String(limit) })}`
+  );
+}
+
+export function runAgentAnalysis(
+  payload: LiveAgentAnalyzeRequest
+): Promise<LiveAgentAnalyzeResponse> {
+  return requestJson<LiveAgentAnalyzeResponse>("/api/v1/agents/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchSimulationCatalog(
+  limit = 15
+): Promise<SimulationCatalogResponse> {
+  return requestJson<SimulationCatalogResponse>(
+    `/api/v1/simulations${buildQuery({ limit: String(limit) })}`
+  );
+}
+
+export function runSimulationJob(
+  payload: SimulationRunPayload
+): Promise<SimulationJobResponse> {
+  return requestJson<SimulationJobResponse>("/api/v1/simulations/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchSimulationJob(
+  jobId: string
+): Promise<SimulationJobResponse> {
+  return requestJson<SimulationJobResponse>(
+    `/api/v1/simulations/${encodeURIComponent(jobId)}`
+  );
 }

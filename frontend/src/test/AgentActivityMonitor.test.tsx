@@ -23,6 +23,25 @@ function renderAgentsRoute() {
 describe("Agent Activity Monitor Page (Milestone 6)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.endsWith("/health")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ status: "healthy", application: "HospitalAgent API" }), {
+            status: 200,
+          })
+        );
+      }
+      if (url.includes("/api/v1/agents/activity")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ detail: "Mock offline in isolated fixture test" }), {
+            status: 503,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
     useAuthStore.setState({
       isInitializing: false,
       accessToken: "test-jwt-token",

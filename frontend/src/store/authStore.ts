@@ -15,6 +15,7 @@ interface AuthState {
   initializeAuth: () => () => void;
   signIn: (email: string, password: string) => Promise<boolean>;
   signUp: (email: string, password: string, fullName: string) => Promise<boolean>;
+  resetPassword: (email: string) => Promise<boolean>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   clearMessages: () => void;
@@ -150,6 +151,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       return false;
     }
 
+    if (Array.isArray(data.user?.identities) && data.user.identities.length === 0) {
+      set({
+        isSubmitting: false,
+        authError:
+          "An account with this email already exists. Switch to Sign In or click Forgot password.",
+      });
+      return false;
+    }
+
     if (data.session) {
       set({
         session: data.session,
@@ -172,6 +182,32 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       isSubmitting: false,
       signUpSuccessMessage:
         "Account created. Check your email to confirm your address before signing in.",
+    });
+    return true;
+  },
+
+  resetPassword: async (email) => {
+    const client = getSupabaseClient();
+    if (!client) {
+      set({ authError: "Supabase Auth is not configured in frontend/.env." });
+      return false;
+    }
+    const cleanEmail = email.trim();
+    if (!cleanEmail) {
+      set({ authError: "Enter your email address first to reset your password." });
+      return false;
+    }
+    set({ isSubmitting: true, authError: null, signUpSuccessMessage: null });
+    const { error } = await client.auth.resetPasswordForEmail(cleanEmail, {
+      redirectTo: `${window.location.origin}/login`,
+    });
+    if (error) {
+      set({ isSubmitting: false, authError: error.message });
+      return false;
+    }
+    set({
+      isSubmitting: false,
+      signUpSuccessMessage: `Password reset email sent to ${cleanEmail}. Check your inbox.`,
     });
     return true;
   },

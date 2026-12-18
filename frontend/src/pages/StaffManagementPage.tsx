@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Building2, UserCheck, Users, UserX } from "lucide-react";
+import { LiveForecastPanel } from "@/components/forecasts/LiveForecastPanel";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { KpiCard } from "@/components/common/KpiCard";
 import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
@@ -246,6 +247,8 @@ export function StaffManagementPage() {
         emptyTitle="No matching staff members found"
         emptyDescription="Adjust your search or filters, or verify that synthetic staff data has been seeded."
       />
+
+      <LiveForecastPanel domain="staff" />
     </ResourcePageShell>
   );
 }

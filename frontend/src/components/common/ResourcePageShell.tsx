@@ -6,7 +6,6 @@ import { NoticeBanner } from "@/components/common/NoticeBanner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { API_BASE_URL } from "@/services/api";
 
 interface ResourcePageShellProps {
   title: string;
@@ -33,9 +32,9 @@ export function ResourcePageShell({
 }: ResourcePageShellProps) {
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="Read-Only Synthetic Prototype View:">
-        Displaying live PostgreSQL synthetic data via provisional APIs. Resource mutations and
-        approvals are disabled in this milestone.
+      <NoticeBanner lead="Synthetic Operational View:">
+        Displaying live operational data using synthetic prototype records. Resource mutations
+        require authorization in Approval Center.
       </NoticeBanner>
 
       <PageHeader
@@ -44,7 +43,7 @@ export function ResourcePageShell({
         icon={icon}
         badges={
           <>
-            <StatusBadge status="prototype" label="Read-Only" />
+            <StatusBadge status="prototype" label="Operational View" />
             <StatusBadge status="warning" label="Synthetic Prototype Data" />
           </>
         }
@@ -64,7 +63,7 @@ export function ResourcePageShell({
       {!isLoading && error && (
         <ErrorState
           message={error.message}
-          hint={`Ensure FastAPI is running on ${API_BASE_URL} (uvicorn backend.main:app --reload).`}
+          hint="Verify the backend API server is running and reachable."
           onRetry={onRefresh}
         />
       )}

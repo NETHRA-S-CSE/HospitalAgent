@@ -23,7 +23,7 @@ from backend.services.approval_service import (
 )
 from backend.services.ws_manager import ws_manager
 
-router = APIRouter(prefix="/api/v1", tags=["Approvals & Audit (Provisional)"])
+router = APIRouter(prefix="/api/v1", tags=["Approvals & Audit"])
 
 ApprovalStatusFilter = Literal["pending", "approved", "rejected"]
 

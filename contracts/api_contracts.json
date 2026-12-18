@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0-stage1",
+  "contract_status": "mapped_provisional_pending_stage2_approval",
+  "master_architecture": [
+    "React frontend (Vite + TypeScript)",
+    "FastAPI backend (REST APIs, WebSockets, Supabase Auth + RBAC, Approval Revalidation, Audit Persistence)",
+    "LangGraph central coordinator / Member 1 specialized agents (Groq LLM)",
+    "Member 2 local Python XGBoost forecasting, OR-Tools CP-SAT optimization, and SimPy discrete-event simulation",
+    "PostgreSQL operational source of truth (synthetic operational data)"
+  ],
+  "global_safety_invariants": {
+    "synthetic_only": true,
+    "is_clinically_validated": false,
+    "executable": false,
+    "requires_human_approval": true,
+    "backend_revalidation_required": true,
+    "strict_json_no_nan_inf": true,
+    "groq_only_no_gemini": true,
+    "approval_roles_allowed": ["operations_manager", "admin"],
+    "utc_convention": {
+      "timezone": "UTC",
+      "iso8601_format": "YYYY-MM-DDTHH:MM:SSZ or explicit +00:00 aware datetime",
+      "naive_datetimes_policy": "reject_with_validation_error",
+      "db_normalization_rule": "PostgreSQL DateTime(timezone=True) values read with local session offsets (e.g., +05:30) MUST be converted via .astimezone(timezone.utc) before passing to intelligence/ or agents/."
+    }
+  },
+  "resource_identifiers": {
+    "department_code": ["ER", "MED", "ICU", "SURG", "PED"],
+    "bed_number_pattern": "{DEPT}-{ROOM}",
+    "employee_code_pattern": "{DOC|NRS|SUP}-{NUM}",
+    "asset_tag_prefix_to_equipment_type": {
+      "EQ-VENT-": "ventilator",
+      "EQ-MON-": "patient_monitor",
+      "EQ-INF-": "infusion_pump",
+      "EQ-WCH-": "wheelchair"
+    },
+    "inventory_sku_catalog": {
+      "SUP-GLV-001": {"unit": "boxes", "category": "ppe"},
+      "SUP-MSK-002": {"unit": "boxes", "category": "ppe"},
+      "SUP-SYR-003": {"unit": "units", "category": "consumables"},
+      "SUP-IVF-004": {"unit": "bags", "category": "iv_fluids"},
+      "SUP-SUT-005": {"unit": "packs", "category": "surgical"},
+      "SUP-OXY-006": {"unit": "units", "category": "respiratory"},
+      "SUP-SAN-007": {"unit": "bottles", "category": "hygiene"},
+      "SUP-BCT-008": {"unit": "tubes", "category": "diagnostics"}
+    },
+    "external_request_refs": {
+      "patient_id_format": "Synthetic string reference (PAT-*, no real PHI, no operational patient table)",
+      "request_id_format": "Unique request identifier string (REQ-*)",
+      "plan_reference_format": "Unique approval proposal key (PLAN-*)"
+    }
+  },
+  "existing_confirmed_backend_endpoints": {
+    "health": ["GET /", "GET /health"],
+    "auth": [
+      "GET /api/v1/auth/me",
+      "GET /api/v1/admin/users (admin only)",
+      "PATCH /api/v1/admin/users/{supabase_user_id}/role (admin only)"
+    ],
+    "resources": [
+      "GET /api/v1/overview",
+      "GET /api/v1/beds",
+      "GET /api/v1/beds/{bed_id}",
+      "GET /api/v1/staff",
+      "GET /api/v1/staff/{staff_id}",
+      "GET /api/v1/inventory",
+      "GET /api/v1/inventory/{item_id}",
+      "GET /api/v1/equipment",
+      "GET /api/v1/equipment/{equipment_id}"
+    ],
+    "approvals_and_audit": [
+      "GET /api/v1/approvals",
+      "POST /api/v1/approvals",
+      "POST /api/v1/approvals/{approval_id}/decision (operations_manager | admin; server JWT actor; 409 Conflict on duplicate/stale)",
+      "GET /api/v1/audit-logs"
+    ],
+    "websockets": [
+      "WS /ws/operations (overview_snapshot, ack, ping/pong)"
+    ]
+  },
+  "member2_python_interfaces": {
+    "forecasting": {
+      "bed": {
+        "callable": "intelligence.forecasting.bed_forecast.predict_bed_demand",
+        "signature": "(department: str, hours: int, *, operational_state: dict, history_df: DataFrame, issue_timestamp: datetime | str, model_dir: Path | None = None) -> dict",
+        "supported_horizons_hours": [1, 6, 12, 24],
+        "min_history": ">= 169 consecutive UTC hourly rows",
+        "freshness_hours": 2.0,
+        "output_keys": ["department_code", "forecast_hours", "issue_timestamp", "target_timestamp", "current_occupancy", "total_capacity", "available_beds", "reserved_beds", "maintenance_beds", "predicted_occupied_beds", "predicted_unmet_bed_demand", "predicted_demand", "predicted_shortage", "predicted_additional_demand_proxy", "model_version", "synthetic_only", "is_clinically_validated"]
+      },
+      "admission": {
+        "callable": "intelligence.forecasting.admission_forecast.predict_admission_demand",
+        "hospital_callable": "intelligence.forecasting.admission_forecast.predict_hospital_admission_demand",
+        "signature": "(department: str, hours: int, *, issue_timestamp: datetime | str, history_df: DataFrame, operational_state: dict | None = None, model_dir: Path | None = None, max_staleness_hours: float = 2.0) -> dict",
+        "supported_horizons_hours": [1, 6, 12, 24],
+        "min_history": ">= 169 consecutive UTC hourly rows"
+      },
+      "staff": {
+        "callable": "intelligence.forecasting.staff_forecast.predict_staff_demand",
+        "signature": "(department: str, hours: int | None = 8, *, role: str = 'nurse', target_shift: str | None = None, issue_timestamp: datetime | str, shift_history_df: DataFrame, hourly_occupancy_df: DataFrame, operational_state: dict | None = None, staffing_policy: dict | None = None, model_dir: Path | None = None, max_staleness_hours: float = 8.0) -> dict",
+        "supported_horizons_hours": [8, 16, 24],
+        "supported_roles": ["doctor", "nurse", "support"],
+        "supported_shifts": ["day", "evening", "night"],
+        "note": "Returns staffing_policy_status='policy_not_configured' and null shortage if staffing_policy is omitted."
+      },
+      "inventory": {
+        "callables": [
+          "intelligence.forecasting.inventory_forecast.predict_inventory_demand",
+          "intelligence.forecasting.inventory_forecast.predict_hospital_inventory_demand",
+          "intelligence.forecasting.inventory_forecast.assess_inventory_stock"
+        ],
+        "supported_horizons_days": [1, 3, 7],
+        "min_history": ">= 31 consecutive UTC daily rows",
+        "freshness_days": 1.0
+      }
+    },
+    "optimization": {
+      "input_models": [
+        "intelligence.optimization.schemas.OperationalResourceSnapshot",
+        "intelligence.optimization.schemas.OptimizationPolicyConfig",
+        "intelligence.optimization.schemas.PatientAllocationRequest",
+        "intelligence.optimization.schemas.StaffShiftRequirement",
+        "intelligence.optimization.schemas.EquipmentRequest",
+        "intelligence.optimization.schemas.EmergencyResourceRequest"
+      ],
+      "callables": {
+        "bed": "intelligence.optimization.bed_optimizer.optimize_bed_allocation(snapshot, requests, policy, *, forecast_context=None, reference_time=None, solver_config=None) -> OptimizationResult",
+        "staff": "intelligence.optimization.staff_optimizer.optimize_staff_allocation(snapshot, shift_requirements, policy, *, forecast_context=None, reference_time=None, solver_config=None) -> OptimizationResult",
+        "equipment": "intelligence.optimization.equipment_optimizer.optimize_equipment_allocation(snapshot, requests, policy, *, forecast_context=None, reference_time=None, solver_config=None) -> OptimizationResult",
+        "emergency": "intelligence.optimization.emergency_optimizer.optimize_emergency_resources(snapshot, requests, policy, *, forecast_context=None, reference_time=None, solver_config=None) -> OptimizationResult",
+        "unified": "intelligence.optimization.resource_optimizer.optimize_hospital_resources(operation_type, snapshot, *, policy, bed_requests=None, staff_shifts=None, equipment_requests=None, emergency_requests=None, forecast_context=None, reference_time=None, solver_config=None) -> OptimizationResult",
+        "baseline": "intelligence.optimization.resource_optimizer.run_rule_based_baseline(operation_type, snapshot, *, policy, bed_requests=None, staff_shifts=None, equipment_requests=None, emergency_requests=None, reference_time=None) -> OptimizationResult",
+        "revalidate": "intelligence.optimization.validation.validate_optimization_result(result, snapshot, *, policy, bed_requests=None, staff_shifts=None, equipment_requests=None, emergency_requests=None, reference_time=None) -> list[ConstraintViolation]"
+      },
+      "output_model": "intelligence.optimization.schemas.OptimizationResult",
+      "fulfillment_modes": {
+        "strict": "All assignments satisfied or INFEASIBLE; required by Member 1 OptimizationResult & StaffOptimizationResult",
+        "partial": "Supported by Member 2 optimizers with explicit unallocated_requests tracking"
+      }
+    },
+    "simulation": {
+      "input_models": [
+        "intelligence.simulation.schemas.SimulationConfig",
+        "intelligence.simulation.schemas.ScenarioConfig"
+      ],
+      "callables": [
+        "intelligence.simulation.digital_twin.run_hospital_simulation",
+        "intelligence.simulation.scenarios.run_scenario",
+        "intelligence.simulation.scenarios.compare_allocation_strategies",
+        "intelligence.simulation.scenarios.run_what_if_analysis"
+      ],
+      "output_models": [
+        "intelligence.simulation.schemas.SimulationResult",
+        "intelligence.simulation.schemas.ScenarioComparisonResult"
+      ],
+      "execution_constraint": "2s-60s runtime; MUST run asynchronously (HTTP 202 + job_id + WebSocket / polling), never blocking REST handlers."
+    }
+  },
+  "member1_python_interfaces": {
+    "implemented_entrypoints": {
+      "bed_agent": {
+        "callable": "agents.bed_agent.BedAgent.run(event: HospitalEvent | dict) -> BedAgentResult",
+        "node_builder": "agents.integration.bed_node.build_bed_agent_node(agent: BedAgent)",
+        "provider_protocols": ["ResourceProvider", "ForecastProvider", "OptimizationProvider", "SimulationProvider"],
+        "field_mapping_notes": [
+          "BedForecastResult.predicted_additional_demand <- M2 predicted_additional_demand_proxy",
+          "BedForecastResult.assumed_departures == 0",
+          "OptimizationResult requires covered_shortage == requested_shortage when feasible (use M2 fulfillment_mode='strict')"
+        ]
+      },
+      "staff_agent": {
+        "callable": "agents.staff_agent.StaffAgent.run(agent_input: StaffAgentInput | dict) -> StaffAgentResult",
+        "node_builder": "agents.integration.staff_node.build_staff_agent_node(agent: StaffAgent, shift: StaffShift | str)",
+        "provider_protocols": ["StaffResourceProvider", "StaffForecastProvider", "StaffOptimizationProvider"],
+        "field_mapping_notes": [
+          "StaffForecastProvider aggregates per-role M2 predict_staff_demand calls over ['doctor', 'nurse', 'support']",
+          "StaffOptimizationResult forbids partial fulfillment (use M2 fulfillment_mode='strict')"
+        ]
+      },
+      "emergency_assessor": {
+        "callable": "agents.tools.emergency_capacity_assessor.EmergencyCapacityAssessor.assess(evidence: EmergencyEvidence) -> EmergencyCapacityAssessment",
+        "models_module": "agents.core.emergency_agent_models"
+      },
+      "approval_workflow": {
+        "callable": "agents.approval_workflow.build_approval_workflow(checkpointer)",
+        "schemas": ["agents.approval_schemas.ApprovalProposal", "agents.approval_schemas.ApprovalDecision"]
+      }
+    },
+    "empty_placeholders_in_member1_branch": [
+      "agents/orchestrator.py (0 bytes)",
+      "agents/emergency_agent.py (0 bytes)",
+      "agents/equipment_agent.py (0 bytes)",
+      "agents/inventory_agent.py (0 bytes)",
+      "agents/patient_flow_agent.py (0 bytes)",
+      "agents/rag/__init__.py (0 bytes)"
+    ]
+  },
+  "error_to_http_mapping": {
+    "422_Unprocessable_Entity": [
+      "InvalidDepartmentError",
+      "InvalidSKUError",
+      "InvalidInventoryUnitError",
+      "UnsupportedHorizonError",
+      "UnsupportedRoleError",
+      "InvalidCapacityError",
+      "InvalidOperationalInputError",
+      "InsufficientHistoryError",
+      "InvalidStaffingPolicyError",
+      "InvalidInventoryPolicyError",
+      "MissingOptimizationPolicyError",
+      "InvalidOptimizationInputError",
+      "pydantic.ValidationError"
+    ],
+    "404_Not_Found": ["UnknownScenarioError", "ResourceNotFound"],
+    "409_Conflict": [
+      "StaleOperationalInputError",
+      "StaleSnapshotError",
+      "DuplicateApprovalDecision",
+      "ApprovalRevalidationConflict"
+    ],
+    "503_Service_Unavailable": [
+      "MissingModelArtifactError",
+      "GroqProviderUnavailable"
+    ],
+    "504_Gateway_Timeout": ["SolverTimeoutUnknownStatus"]
+  },
+  "planned_stage4_to_8_api_payloads": {
+    "forecasts": [
+      "GET /api/v1/forecasts/beds?department_code=ER&hours=6",
+      "GET /api/v1/forecasts/admissions?department_code=ER&hours=6",
+      "GET /api/v1/forecasts/staff?department_code=ER&role=nurse&hours=8",
+      "GET /api/v1/forecasts/inventory?sku=SUP-GLV-001&days=7"
+    ],
+    "optimization": [
+      "POST /api/v1/optimization/run (returns OptimizationResult + persists pending ApprovalAction with executable=false)"
+    ],
+    "approvals_multi_resource_payload_types": {
+      "bed_reallocation_proposal": {"bed_number": "str", "target_status": "reserved|occupied"},
+      "bed_allocation_batch_proposal": {"assignments": [{"request_id": "str", "patient_id": "str", "bed_number": "str", "start_time": "UTC ISO", "end_time": "UTC ISO"}]},
+      "staff_allocation_proposal": {"assignments": [{"shift_id": "str", "employee_code": "str", "department_code": "str", "start_time": "UTC ISO", "end_time": "UTC ISO"}]},
+      "equipment_allocation_proposal": {"assignments": [{"request_id": "str", "asset_tag": "str", "department_code": "str", "start_time": "UTC ISO", "end_time": "UTC ISO"}]},
+      "emergency_bundle_proposal": {"atomic": true, "bed_number": "str | null", "employee_codes": ["str"], "asset_tags": ["str"], "department_code": "str", "start_time": "UTC ISO", "end_time": "UTC ISO"}
+    },
+    "agents": [
+      "GET /api/v1/agents/activity",
+      "POST /api/v1/agents/analyze"
+    ],
+    "simulations": [
+      "POST /api/v1/simulations/run (returns 202 Accepted + job_id)",
+      "GET /api/v1/simulations/{job_id}",
+      "GET /api/v1/simulations"
+    ]
+  },
+  "pending_policy_confirmations": {
+    "status": "awaiting_stage2_confirmation_or_benchmark_adoption",
+    "candidate_benchmark_values": {
+      "max_weekly_hours": 48.0,
+      "min_rest_hours_between_shifts": 12.0,
+      "bed_compatibility_rules": {
+        "ER": ["emergency", "general"],
+        "SURG": ["surgical", "general"],
+        "PED": ["pediatric"],
+        "ICU": ["icu"],
+        "MED": ["general"]
+      },
+      "allow_equipment_transfers": true,
+      "max_transfer_time_mins": 60,
+      "max_snapshot_staleness_mins": 60.0
+    }
+  }
+}
+

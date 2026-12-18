@@ -26,7 +26,7 @@ const CAPABILITIES = [
     description:
       "Track ward bed availability, clinician shift coverage, low-stock consumables, and medical equipment over REST and WebSockets.",
     icon: BedDouble,
-    tag: "PostgreSQL + WS",
+    tag: "Live Sync",
   },
   {
     title: "Gated Bed Requests & Approvals",
@@ -52,14 +52,14 @@ const CAPABILITIES = [
   {
     title: "Server-Enforced RBAC",
     description:
-      "Supabase Auth sessions verified by FastAPI JWT checks and PostgreSQL role policies on every endpoint and WebSocket.",
+      "Supabase Auth sessions verified by server-side JWT checks and role policies on every endpoint and WebSocket.",
     icon: Lock,
     tag: "JWT + Roles",
   },
   {
     title: "Immutable Audit Trail",
     description:
-      "Every bed booking request, conflict check, approval decision, and role change records the verified actor in PostgreSQL.",
+      "Every bed booking request, conflict check, approval decision, and role change records the verified actor in the audit trail.",
     icon: FileCheck2,
     tag: "Audit Logs",
   },
@@ -93,13 +93,13 @@ const ARCHITECTURE_STEPS = [
   { label: "FastAPI Security Layer", detail: "JWT Verification, RBAC & WS" },
   { label: "LangGraph + Groq", detail: "6 Specialized Agent Roles" },
   { label: "ML & OR-Tools", detail: "Forecasting & Optimization" },
-  { label: "PostgreSQL Truth", detail: "Live State & Immutable Audit" },
+  { label: "Operational Database", detail: "Live State & Immutable Audit" },
 ];
 
 const PLATFORM_HIGHLIGHTS = [
   { metric: "5 Units", label: "ER, ICU, General Med, Surgery & Pediatrics capacity tracked live" },
   { metric: "4 RBAC Roles", label: "Viewer, Coordinator, Operations Manager & Admin policies" },
-  { metric: "100% Gated", label: "Bed updates revalidate PostgreSQL availability before commit" },
+  { metric: "100% Gated", label: "Bed updates revalidate live availability before commit" },
   { metric: "Audit Logged", label: "Every request, conflict & decision attributed to verified identity" },
 ];
 
@@ -171,7 +171,7 @@ export function LandingPage() {
           <div className="space-y-6 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3 py-1 text-[11px] font-semibold text-indigo-700">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true" />
-              PostgreSQL Source of Truth · Human-Gated Control
+              Human-Gated Clinical Resource Control
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-[44px] lg:leading-[1.12]">
@@ -203,11 +203,11 @@ export function LandingPage() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1.5">
                 <Database className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
-                Live PostgreSQL &amp; WebSockets
+                Real-Time Operational State &amp; WebSockets
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                Zero autonomous DB writes
+                Zero autonomous mutations
               </span>
             </div>
           </div>
@@ -383,7 +383,7 @@ export function LandingPage() {
                       </p>
                     </div>
                     <p className="text-[11px] text-slate-500">
-                      Agents remain isolated from direct PostgreSQL mutations; human approval in
+                      Agents remain isolated from direct database mutations; human approval in
                       Approval Center is mandatory.
                     </p>
                   </div>
@@ -444,8 +444,8 @@ export function LandingPage() {
             Operational Visibility Without Autonomous Risk
           </h2>
           <p className="text-sm text-slate-600">
-            Clear boundaries between live PostgreSQL operational tables, human approval gates, and
-            simulated agent/planning previews.
+            Clear boundaries between live operational state, human approval gates, and conceptual
+            planning previews.
           </p>
         </div>
 
@@ -484,8 +484,8 @@ export function LandingPage() {
               Layered Backend, Auth &amp; Simulation Stack
             </h2>
             <p className="text-sm text-slate-300">
-              PostgreSQL remains the operational source of truth, protected by FastAPI JWT
-              verification and human-in-the-loop approval checks.
+              Hospital operational state stays protected behind JWT verification, server-side RBAC,
+              and human-in-the-loop approval checks.
             </p>
           </div>
 

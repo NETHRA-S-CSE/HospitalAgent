@@ -50,10 +50,10 @@ frontend/src/
 | `/emergency` | Emergency Response Center | Active — Mock Fixtures (Demo surge plans) |
 | `/inventory` | Inventory | Active — Read-Only (`GET /api/v1/inventory`) |
 | `/equipment` | Equipment | Active — Read-Only (`GET /api/v1/equipment`) |
-| `/agents` | Agent Activity Monitor | Active — Mock Fixtures (Milestone 6; no live LangGraph/Groq) |
-| `/digital-twin` | Digital Twin | Active — Mock Fixtures (Demo preview; SimPy pending Member 2) |
-| `/approvals` | Approval Center | Active — Provisional (`GET/POST /api/v1/approvals`, `GET /api/v1/audit-logs`) |
-| `/analytics` | Performance Analytics | Active — Mock Fixtures (Demo forecast/OR-Tools; ML pending Member 2) |
+| `/agents` | Agent Activity Monitor | Live Member 1 `BedAgent` & `StaffAgent` Integration + Conceptual Multi-Agent Flow |
+| `/digital-twin` | Digital Twin | Async SimPy Simulation Engine (`202` jobs + strategy comparison) + Scenario Curve |
+| `/approvals` | Approval Center | Role-Protected Single & Multi-Resource Review, Revalidation & Audit Trail |
+| `/analytics` | Performance Analytics | Forecasting & Optimization Analysis Workbench (Live ML Panels + Benchmark Preview) |
 | `*` | 404 Not Found | Active |
 
 ---

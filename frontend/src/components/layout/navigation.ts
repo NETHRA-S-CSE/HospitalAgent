@@ -52,7 +52,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Emergency Response Center",
     shortTitle: "Emergency",
     description: "Surge readiness plans and coordinated emergency resource allocation proposals.",
-    milestoneHint: "Active — Mock Fixtures",
+    milestoneHint: "Active — OR-Tools Live",
     icon: Siren,
   },
   {
@@ -76,8 +76,8 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Agent Activity Monitor",
     shortTitle: "Agents",
     description:
-      "Conceptual visibility into planned LangGraph orchestration and six specialized agents (mock fixtures).",
-    milestoneHint: "Active — Mock Fixtures",
+      "Live Bed & Staff LangGraph agent execution alongside conceptual multi-agent workflow overview.",
+    milestoneHint: "Active — Bed/Staff Live",
     icon: Bot,
   },
   {
@@ -85,7 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Digital Twin",
     shortTitle: "Digital Twin",
     description: "What-if hospital scenario inputs and SimPy discrete-event simulation results.",
-    milestoneHint: "Active — Mock Fixtures",
+    milestoneHint: "Active — SimPy Async",
     icon: Cpu,
   },
   {
@@ -94,7 +94,7 @@ export const NAV_ITEMS: NavItem[] = [
     shortTitle: "Approvals",
     description:
       "Authorized human review, rejection, approval, and audit persistence for critical actions.",
-    milestoneHint: "Active — Provisional",
+    milestoneHint: "Active — RBAC & Execution",
     icon: ClipboardCheck,
   },
   {
@@ -102,7 +102,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Performance Analytics",
     shortTitle: "Analytics",
     description: "Forecasting accuracy, OR-Tools optimization gains, and baseline comparisons.",
-    milestoneHint: "Active — Mock Fixtures",
+    milestoneHint: "Active — ML Forecasts Live",
     icon: BarChart3,
   },
 ];

@@ -12,7 +12,7 @@ from backend.database import connection as db_connection
 from backend.services.overview_service import get_hospital_overview
 from backend.services.ws_manager import ws_manager
 
-router = APIRouter(tags=["WebSockets (Provisional)"])
+router = APIRouter(tags=["WebSockets"])
 
 
 def _utc_iso() -> str:

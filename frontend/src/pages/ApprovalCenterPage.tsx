@@ -32,7 +32,6 @@ import {
   useUpdateAdminUserRole,
 } from "@/hooks/useApprovals";
 import { formatLabel } from "@/lib/resourceUtils";
-import { API_BASE_URL } from "@/services/api";
 import { useAuthStore } from "@/store/authStore";
 import type { UserRoleAssignmentRecord, UserRoleName } from "@/types/auth";
 import type {
@@ -75,6 +74,7 @@ export function ApprovalCenterPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [decisionError, setDecisionError] = useState<string | null>(null);
 
   const approvals = approvalsQuery.data ?? [];
   const auditLogs = auditLogsQuery.data ?? [];
@@ -130,6 +130,7 @@ export function ApprovalCenterPage() {
 
   const onSubmitDecision = async (values: ApprovalDecisionPayload) => {
     if (!activeApproval) return;
+    setDecisionError(null);
     try {
       const result = await decisionMutation.mutateAsync({
         approvalId: activeApproval.id,
@@ -152,6 +153,7 @@ export function ApprovalCenterPage() {
       );
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to submit decision";
+      setDecisionError(message);
       toast.error("Approval decision blocked", { description: message });
     }
   };
@@ -221,7 +223,10 @@ export function ApprovalCenterPage() {
           <Button
             size="sm"
             variant={isSelected ? "default" : "outline"}
-            onClick={() => setSelectedId(item.id)}
+            onClick={() => {
+              setSelectedId(item.id);
+              setDecisionError(null);
+            }}
           >
             {isSelected ? "Selected" : "Review"}
           </Button>
@@ -358,7 +363,7 @@ export function ApprovalCenterPage() {
         }
       >
         {canDecide
-          ? "Server-verified Operations Managers and Admins can approve or reject proposals. Every decision revalidates live PostgreSQL state before execution and logs the verified actor."
+          ? "Verified Operations Managers and Admins can approve or reject proposals. Every decision revalidates live operational availability before execution and logs the verified actor."
           : "Showing your submitted bed booking requests. Requests stay pending until an authorized Operations Manager or Admin reviews and approves them."}
       </NoticeBanner>
 
@@ -366,7 +371,7 @@ export function ApprovalCenterPage() {
         title={canDecide ? "Approval Center" : "My Bed Requests & Approvals"}
         description={
           canDecide
-            ? `Human-in-the-loop review queue, live constraint revalidation, and audit log (${API_BASE_URL}).`
+            ? "Human-in-the-loop review queue, live constraint revalidation, and immutable audit trail."
             : "Track pending, approved, and rejected bed requests submitted under your authenticated account."
         }
         icon={ClipboardCheck}
@@ -413,7 +418,7 @@ export function ApprovalCenterPage() {
       {!isLoading && error && (
         <ErrorState
           message={error.message}
-          hint={`Ensure FastAPI is running on ${API_BASE_URL}.`}
+          hint="Verify the backend API server is running and reachable."
           onRetry={() => void handleRefresh()}
         />
       )}
@@ -446,7 +451,7 @@ export function ApprovalCenterPage() {
               <KpiCard
                 title="Audit Log Entries"
                 value={metrics.auditCount}
-                subtitle="Immutable PostgreSQL trail"
+                subtitle="Immutable audit trail"
                 icon={FileCheck2}
                 tone="blue"
               />
@@ -518,13 +523,153 @@ export function ApprovalCenterPage() {
                       )}
                     </div>
 
-                    <div className="min-w-0 space-y-1 text-xs">
+                    <div className="min-w-0 space-y-2 text-xs">
                       <p className="font-semibold text-slate-700 uppercase">Proposed Payload</p>
-                      <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-slate-800">
-                        {JSON.stringify(activeApproval.proposed_payload, null, 2)}
-                      </pre>
+                      {Array.isArray(activeApproval.proposed_payload?.assignments) ? (
+                        <div className="space-y-2.5 rounded-lg border border-slate-200 bg-white p-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {typeof activeApproval.proposed_payload.policy_source === "string" && (
+                              <StatusBadge
+                                status={
+                                  activeApproval.proposed_payload.policy_source ===
+                                  "caller_approved_policy"
+                                    ? "healthy"
+                                    : "prototype"
+                                }
+                                label={`Policy: ${activeApproval.proposed_payload.policy_source}`}
+                              />
+                            )}
+                            {typeof activeApproval.proposed_payload.fulfillment_status ===
+                              "string" && (
+                              <StatusBadge
+                                status={
+                                  activeApproval.proposed_payload.fulfillment_status === "fulfilled"
+                                    ? "healthy"
+                                    : "warning"
+                                }
+                                label={formatLabel(
+                                  activeApproval.proposed_payload.fulfillment_status
+                                )}
+                              />
+                            )}
+                            <StatusBadge
+                              status="warning"
+                              label={
+                                activeApproval.status === "approved"
+                                  ? "Executed via Revalidation"
+                                  : "Not Executed (Awaiting Approval)"
+                              }
+                            />
+                          </div>
+
+                          {typeof activeApproval.proposed_payload.snapshot_timestamp === "string" && (
+                            <p className="text-[11px] text-slate-500">
+                              Snapshot UTC:{" "}
+                              <span className="font-mono text-slate-700">
+                                {activeApproval.proposed_payload.snapshot_timestamp}
+                              </span>
+                            </p>
+                          )}
+
+                          <div className="space-y-1.5">
+                            <p className="font-semibold text-slate-700">
+                              Proposed Assignments (
+                              {activeApproval.proposed_payload.assignments.length})
+                            </p>
+                            <ul className="space-y-1.5">
+                              {activeApproval.proposed_payload.assignments.map(
+                                (rawAssignment, index) => {
+                                  const assignment = rawAssignment as Record<string, unknown>;
+                                  const category = String(
+                                    assignment.resource_category ?? "resource"
+                                  );
+                                  const resourceId = String(assignment.resource_id ?? "—");
+                                  const targetDept = String(
+                                    assignment.target_department_code ?? "—"
+                                  );
+                                  const startTime =
+                                    typeof assignment.start_time === "string"
+                                      ? assignment.start_time
+                                      : null;
+                                  const endTime =
+                                    typeof assignment.end_time === "string"
+                                      ? assignment.end_time
+                                      : null;
+                                  return (
+                                    <li
+                                      key={String(assignment.assignment_id ?? index)}
+                                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2"
+                                    >
+                                      <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="font-semibold text-slate-900">
+                                          {formatLabel(category)} ·{" "}
+                                          <span className="font-mono">{resourceId}</span>
+                                        </span>
+                                        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-blue-800">
+                                          → {targetDept}
+                                        </span>
+                                      </div>
+                                      {(startTime || endTime) && (
+                                        <p className="mt-1 font-mono text-[11px] text-slate-500">
+                                          {startTime ?? "?"} → {endTime ?? "?"}
+                                        </p>
+                                      )}
+                                    </li>
+                                  );
+                                }
+                              )}
+                            </ul>
+                          </div>
+
+                          {Array.isArray(activeApproval.proposed_payload.unallocated_requests) &&
+                            activeApproval.proposed_payload.unallocated_requests.length > 0 && (
+                              <div className="rounded-md border border-amber-200 bg-amber-50/70 p-2 text-[11px] text-amber-950">
+                                <p className="font-semibold">
+                                  Unallocated Requests (
+                                  {activeApproval.proposed_payload.unallocated_requests.length})
+                                </p>
+                                <ul className="mt-1 list-disc pl-4">
+                                  {activeApproval.proposed_payload.unallocated_requests.map(
+                                    (rawUnalloc, idx) => {
+                                      const unalloc = rawUnalloc as Record<string, unknown>;
+                                      return (
+                                        <li key={String(unalloc.request_id ?? idx)}>
+                                          {String(unalloc.request_id ?? "request")}:{" "}
+                                          {String(unalloc.explanation ?? "Unallocated")}
+                                        </li>
+                                      );
+                                    }
+                                  )}
+                                </ul>
+                              </div>
+                            )}
+
+                          <details className="text-[11px] text-slate-500">
+                            <summary className="cursor-pointer font-medium hover:text-slate-800">
+                              Raw JSON Payload
+                            </summary>
+                            <pre className="mt-1.5 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-slate-800">
+                              {JSON.stringify(activeApproval.proposed_payload, null, 2)}
+                            </pre>
+                          </details>
+                        </div>
+                      ) : (
+                        <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-slate-800">
+                          {JSON.stringify(activeApproval.proposed_payload, null, 2)}
+                        </pre>
+                      )}
                     </div>
                   </div>
+
+                  {decisionError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-900"
+                    >
+                      <p className="font-semibold">Revalidation or Approval Conflict</p>
+                      <p className="mt-0.5">{decisionError}</p>
+                    </div>
+                  )}
 
                   {activeApproval.status === "pending" && canDecide ? (
                     <form onSubmit={handleSubmit(onSubmitDecision)} className="space-y-4">

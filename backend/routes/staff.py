@@ -8,7 +8,7 @@ from backend.database.connection import get_db
 from backend.schemas.staff import StaffAvailabilityStatus, StaffRead, StaffShift
 from backend.services.staff_service import get_staff_by_id, list_staff
 
-router = APIRouter(prefix="/api/v1/staff", tags=["Staff (Provisional)"])
+router = APIRouter(prefix="/api/v1/staff", tags=["Staff"])
 
 
 @router.get("", response_model=list[StaffRead])

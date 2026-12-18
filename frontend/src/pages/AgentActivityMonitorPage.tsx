@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Activity, Bot, ClipboardCheck, RefreshCw, ShieldCheck } from "lucide-react";
 import { AgentFlowGraph } from "@/components/agents/AgentFlowGraph";
+import { LiveAgentAnalysisPanel } from "@/components/agents/LiveAgentAnalysisPanel";
 import { TraceDetailPanel } from "@/components/agents/TraceDetailPanel";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -215,19 +216,19 @@ export function AgentActivityMonitorPage() {
 
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — NOT REAL AGENT EXECUTION.">
-        Simulated conceptual data only; Member 1 LangGraph orchestrator and Groq LLM calls are not
-        connected.
+      <NoticeBanner lead="SYNTHETIC OPERATIONAL DATA — HUMAN APPROVAL REQUIRED.">
+        BedAgent &amp; StaffAgent execute live via LangGraph + forecasting &amp; optimization below;
+        4 planned agent roles remain conceptual previews.
       </NoticeBanner>
 
       <PageHeader
         title="Agent Activity Monitor"
-        description="Conceptual multi-agent orchestration and simulated trace viewer using isolated mock fixtures."
+        description="Live Bed & Staff LangGraph execution and persisted trace viewer, plus conceptual 6-agent architecture."
         icon={Bot}
         badges={
           <>
-            <StatusBadge status="warning" label="DEMO DATA" />
-            <StatusBadge status="prototype" label="Mock Fixtures" />
+            <StatusBadge status="healthy" label="Bed & Staff Agents Live" />
+            <StatusBadge status="prototype" label="4 Conceptual Deferred" />
           </>
         }
         actions={
@@ -236,10 +237,12 @@ export function AgentActivityMonitorPage() {
               className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
-            Refresh Demo Data
+            Refresh View
           </Button>
         }
       />
+
+      <LiveAgentAnalysisPanel />
 
       {isLoading && <LoadingState label="Loading mock agent activity" count={4} />}
 
@@ -259,7 +262,25 @@ export function AgentActivityMonitorPage() {
       )}
 
       {!isLoading && !error && (agents.length > 0 || traces.length > 0) && (
-        <>
+        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Section 2 · Conceptual 6-Agent Multi-Agent Reference &amp; Mock Traces
+              </h2>
+              <p className="text-xs text-slate-500">
+                Visualizes the planned 6-agent architecture (including 4 deferred conceptual
+                roles). All live execution runs in the panel above.
+              </p>
+            </div>
+            <StatusBadge status="coming_soon" label="Secondary · Offline Conceptual View" />
+          </div>
+
+          <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — NOT REAL AGENT EXECUTION.">
+            Conceptual 6-agent overview and simulated trace fixtures below (the 4 deferred roles
+            are represented as conceptual demo nodes only).
+          </NoticeBanner>
+
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
               title="Conceptual Agents"
@@ -412,7 +433,7 @@ export function AgentActivityMonitorPage() {
 
             <TraceDetailPanel trace={activeTrace} />
           </section>
-        </>
+        </div>
       )}
     </div>
   );

@@ -204,10 +204,11 @@ describe("HospitalAgent Milestone 5 Frontend", () => {
     expect(screen.getByRole("heading", { name: "HospitalAgent Command Center" })).toBeInTheDocument();
     expect(screen.getByText("API: healthy")).toBeInTheDocument();
     expect(screen.getByText("WS: connecting")).toBeInTheDocument();
-    expect(screen.getByText("Agents: simulated")).toBeInTheDocument();
+    expect(screen.getByText("Agents: Bed/Staff live · 4 conceptual")).toBeInTheDocument();
     expect(screen.getByText("7 / 12")).toBeInTheDocument();
     expect(screen.getByText("5 / 10")).toBeInTheDocument();
     expect(screen.getByText(/3 item\(s\) at or below reorder threshold/i)).toBeInTheDocument();
+    expect(screen.getByTestId("guided-workflow-card")).toBeInTheDocument();
     expect(screen.getByTestId("resource-overview-charts")).toBeInTheDocument();
     expect(screen.getByText("Bed Status Distribution")).toBeInTheDocument();
     expect(screen.getByText("Resource Availability Overview")).toBeInTheDocument();

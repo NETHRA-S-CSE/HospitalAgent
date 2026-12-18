@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { BedDouble, CalendarPlus, CheckCircle2, ShieldAlert, Wrench, X } from "lucide-react";
 import { toast } from "sonner";
+import { LiveForecastPanel } from "@/components/forecasts/LiveForecastPanel";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { KpiCard } from "@/components/common/KpiCard";
 import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
@@ -169,7 +170,7 @@ export function BedManagementPage() {
   return (
     <ResourcePageShell
       title="Bed Management"
-      description="Live hospital bed capacity, ward occupancy, and human-gated booking requests from PostgreSQL."
+      description="Live hospital bed capacity, ward occupancy, and human-gated booking requests."
       icon={BedDouble}
       isLoading={isLoading}
       isFetching={isFetching}
@@ -245,6 +246,8 @@ export function BedManagementPage() {
         emptyDescription="Adjust your search or filters, or verify that synthetic bed data has been seeded."
       />
 
+      <LiveForecastPanel domain="beds" />
+
       {requestedBed && (
         <Card data-testid="bed-booking-panel" className="border-blue-200/90">
           <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -253,8 +256,8 @@ export function BedManagementPage() {
                 Submit Bed Booking Request — {requestedBed.bed_number}
               </CardTitle>
               <p className="text-xs text-slate-500">
-                Creates a pending proposal in PostgreSQL requiring Admin / Operations Manager
-                approval before reserving the bed.
+                Creates a pending approval request requiring Admin / Operations Manager approval
+                before reserving the bed.
               </p>
             </div>
             <Button

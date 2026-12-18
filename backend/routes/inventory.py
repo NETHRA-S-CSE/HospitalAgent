@@ -8,7 +8,7 @@ from backend.database.connection import get_db
 from backend.schemas.inventory import InventoryRead
 from backend.services.inventory_service import get_inventory_item_by_id, list_inventory
 
-router = APIRouter(prefix="/api/v1/inventory", tags=["Inventory (Provisional)"])
+router = APIRouter(prefix="/api/v1/inventory", tags=["Inventory"])
 
 
 @router.get("", response_model=list[InventoryRead])

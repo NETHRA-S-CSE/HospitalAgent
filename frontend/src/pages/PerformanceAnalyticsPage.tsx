@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { LiveForecastPanel } from "@/components/forecasts/LiveForecastPanel";
 import { ErrorState } from "@/components/common/ErrorState";
 import { KpiCard } from "@/components/common/KpiCard";
 import { LoadingState } from "@/components/common/LoadingState";
@@ -32,21 +33,27 @@ export function PerformanceAnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — XGBOOST & OR-TOOLS PENDING MEMBER 2.">
-        Charts below use synthetic fixture data until Member 2 evaluation pipelines are integrated.
+      <NoticeBanner lead="SYNTHETIC OPERATIONAL DATA — NOT CLINICALLY VALIDATED.">
+        Live XGBoost bed &amp; admission forecasts below run against operational demand history;
+        historical comparison charts use static synthetic benchmarks.
       </NoticeBanner>
 
       <PageHeader
         title="Performance Analytics"
-        description="Forecasting accuracy previews and optimization vs. baseline comparisons using isolated mock fixtures."
+        description="Live XGBoost demand forecasting workbench over historical telemetry plus baseline evaluation charts."
         icon={BarChart3}
         badges={
           <>
-            <StatusBadge status="warning" label="DEMO DATA" />
-            <StatusBadge status="prototype" label="ML Evaluation Pending Member 2" />
+            <StatusBadge status="healthy" label="XGBoost Live Connected" />
+            <StatusBadge status="warning" label="Synthetic Data" />
           </>
         }
       />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <LiveForecastPanel domain="beds" />
+        <LiveForecastPanel domain="admissions" />
+      </div>
 
       {isLoading && <LoadingState label="Loading analytics fixtures" count={4} />}
       {!isLoading && error && (
@@ -54,7 +61,19 @@ export function PerformanceAnalyticsPage() {
       )}
 
       {!isLoading && !error && data && (
-        <>
+        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Section 2 · Static Historical Evaluation Benchmarks (Reference)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Baseline reference charts alongside the live XGBoost forecasting panels above.
+              </p>
+            </div>
+            <StatusBadge status="coming_soon" label="Secondary · Static Benchmarks" />
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
               title="Forecast Fit (Demo)"
@@ -93,7 +112,7 @@ export function PerformanceAnalyticsPage() {
                   7-Day Bed Demand Forecast vs. Synthetic Actuals (DEMO DATA)
                 </CardTitle>
                 <p className="text-xs text-slate-500">
-                  Illustrative fixture comparing daily occupied beds and forecast curve.
+                  Static historical evaluation fixture only (supported live ML bed horizons are 1h, 6h, 12h, and 24h).
                 </p>
               </CardHeader>
               <CardContent>
@@ -152,7 +171,7 @@ export function PerformanceAnalyticsPage() {
               </CardContent>
             </Card>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

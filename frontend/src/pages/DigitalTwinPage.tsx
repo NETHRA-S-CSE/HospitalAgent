@@ -16,6 +16,7 @@ import { KpiCard } from "@/components/common/KpiCard";
 import { NoticeBanner } from "@/components/common/NoticeBanner";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusBadge } from "@/components/common/StatusBadge";
+import { LiveSimulationPanel } from "@/components/simulation/LiveSimulationPanel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buildMockSimulationCurve } from "@/services/mockOperationsInsights";
@@ -62,28 +63,44 @@ export function DigitalTwinPage() {
   const onRunPreview = (values: SimulationFormValues) => {
     setParams(values);
     toast.info("Updated Digital Twin demo preview", {
-      description: `Simulated +${values.arrivalSurgePct}% arrival surge (UI mock preview — SimPy backend pending Member 2).`,
+      description: `Simulated +${values.arrivalSurgePct}% arrival surge (offline quick preview curve).`,
     });
   };
 
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — SIMPY SIMULATION PENDING MEMBER 2.">
-        Curves below are frontend scenario previews only, not live SimPy discrete-event simulation
-        results.
+      <NoticeBanner lead="SYNTHETIC DIGITAL TWIN — NON-EXECUTABLE — NOT CLINICALLY VALIDATED.">
+        SimPy jobs simulate synthetic operational trajectories asynchronously without modifying live
+        hospital resources. The interactive curve below provides quick offline parameter previews.
       </NoticeBanner>
 
       <PageHeader
         title="Digital Twin"
-        description="What-if hospital surge scenario inputs and projected occupancy curves (mock preview pending Member 2 SimPy engine)."
+        description="Asynchronous SimPy discrete-event simulation engine plus quick offline what-if occupancy previews."
         icon={Cpu}
         badges={
           <>
-            <StatusBadge status="warning" label="DEMO DATA" />
-            <StatusBadge status="prototype" label="SimPy Pending Member 2" />
+            <StatusBadge status="warning" label="SYNTHETIC DIGITAL TWIN" />
+            <StatusBadge status="prototype" label="SimPy Async Engine Connected" />
           </>
         }
       />
+
+      <LiveSimulationPanel />
+
+      <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              Section 2 · Offline Client-Side Curve Preview (Quick Sketch)
+            </h2>
+            <p className="text-xs text-slate-500">
+              Instant offline formula preview without waiting on SimPy. Use the Async SimPy Engine
+              above for real discrete-event simulation runs.
+            </p>
+          </div>
+          <StatusBadge status="coming_soon" label="Secondary · Offline Preview" />
+        </div>
 
       <Card>
         <CardHeader>
@@ -229,6 +246,7 @@ export function DigitalTwinPage() {
           </div>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

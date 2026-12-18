@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BedDouble, ClipboardCheck, ShieldAlert, Siren, Users } from "lucide-react";
+import { OptimizationProposalPanel } from "@/components/optimization/OptimizationProposalPanel";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { ErrorState } from "@/components/common/ErrorState";
 import { KpiCard } from "@/components/common/KpiCard";
@@ -88,22 +89,24 @@ export function EmergencyResponsePage() {
 
   return (
     <div className="space-y-6">
-      <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — NOT LIVE EMERGENCY DISPATCH.">
-        Clinical triage, discharge, and emergency reallocations always require authorized human
-        decisions.
+      <NoticeBanner lead="SYNTHETIC OPERATIONAL DATA — HUMAN APPROVAL REQUIRED.">
+        OR-Tools optimization queries live operational state and stages proposals for review in
+        Approval Center; offline reference drills appear below.
       </NoticeBanner>
 
       <PageHeader
         title="Emergency Response Center"
-        description="Surge preparedness plans and emergency resource coordination previews using isolated mock fixtures."
+        description="Coordinated OR-Tools emergency & multi-resource optimization over live hospital capacity plus surge presets."
         icon={Siren}
         badges={
           <>
-            <StatusBadge status="warning" label="DEMO DATA" />
-            <StatusBadge status="prototype" label="Mock Fixtures" />
+            <StatusBadge status="healthy" label="OR-Tools Live Connected" />
+            <StatusBadge status="warning" label="Human Approval Required" />
           </>
         }
       />
+
+      <OptimizationProposalPanel />
 
       {isLoading && <LoadingState label="Loading emergency demo scenarios" count={4} />}
       {!isLoading && error && (
@@ -111,7 +114,24 @@ export function EmergencyResponsePage() {
       )}
 
       {!isLoading && !error && activeScenario && (
-        <>
+        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Section 2 · Offline Surge Scenario Reference Presets
+              </h2>
+              <p className="text-xs text-slate-500">
+                Static tabletop drills for surge training only. Use the OR-Tools runner above for
+                live optimization against hospital capacity.
+              </p>
+            </div>
+            <StatusBadge status="coming_soon" label="Secondary · Offline Reference" />
+          </div>
+
+          <NoticeBanner lead="DEMO MODE — MOCK FIXTURES — NOT LIVE EMERGENCY DISPATCH.">
+            Offline scenario readiness presets below are isolated mock fixtures for reference.
+          </NoticeBanner>
+
           <Card>
             <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -193,7 +213,7 @@ export function EmergencyResponsePage() {
             emptyTitle="No emergency plan items"
             emptyDescription="Select a demo scenario above to inspect mock emergency plans."
           />
-        </>
+        </div>
       )}
     </div>
   );

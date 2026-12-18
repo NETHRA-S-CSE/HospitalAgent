@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0-stage1",
+  "contract_status": "mapped_provisional_pending_stage2_migration",
+  "database_engine": "PostgreSQL (SQLAlchemy 2.1.9 + Alembic 1.20.1)",
+  "current_alembic_head": "82579e498792",
+  "timezone_standard": "UTC (DateTime(timezone=True)); application layer normalizes DB session TZ offsets to timezone.utc",
+  "provenance_rules": {
+    "synthetic_only": true,
+    "distinguish_synthetic_history": true,
+    "no_real_patient_data": true
+  },
+  "operational_tables_current": {
+    "departments": {
+      "columns": ["id", "code", "name", "floor", "created_at"],
+      "stage2_additive_candidates": ["ward_type (String 64, nullable=false, default='general')"],
+      "derived_fields": ["bed_capacity = COUNT(beds WHERE department_id = departments.id)"]
+    },
+    "beds": {
+      "columns": ["id", "bed_number", "department_id", "ward_type", "status", "is_critical", "updated_at"],
+      "status_enum": ["available", "occupied", "reserved", "maintenance"],
+      "stage2_additive_candidates": ["reserved_for_request_id", "locked_for_request_id", "confirmed_available_from"]
+    },
+    "staff_members": {
+      "columns": ["id", "employee_code", "full_name", "role", "department_id", "shift", "availability_status", "workload_score", "updated_at"],
+      "role_enum": ["doctor", "nurse", "support"],
+      "shift_enum": ["day", "evening", "night"],
+      "availability_enum": ["available", "on_duty", "busy", "off_duty", "on_leave"],
+      "stage2_additive_candidates": [
+        "qualifications (JSON list[str])",
+        "confirmed_available (Boolean)",
+        "hours_worked_week_to_date (Float)",
+        "committed_hours_outside_horizon (Float)",
+        "max_weekly_hours (Float, nullable=true)",
+        "last_shift_end_utc (DateTime TZ, nullable=true)",
+        "allowed_departments (JSON list[str])"
+      ]
+    },
+    "equipment_items": {
+      "columns": ["id", "asset_tag", "name", "department_id", "status", "utilization_pct", "updated_at"],
+      "status_enum": ["available", "in_use", "maintenance", "reserved"],
+      "stage2_additive_candidates": [
+        "equipment_type (String 64)",
+        "is_portable (Boolean)",
+        "supporting_patient_id (String 64, nullable=true)",
+        "reserved_for_request_id (String 64, nullable=true)",
+        "locked_for_request_id (String 64, nullable=true)",
+        "transfer_setup_mins (Integer)",
+        "allowed_transfer_departments (JSON list[str])"
+      ]
+    },
+    "inventory_items": {
+      "ownership": "centralized_hospital_pool",
+      "columns": ["id", "sku", "name", "category", "quantity", "reorder_threshold", "unit", "updated_at"]
+    },
+    "approval_actions": {
+      "columns": ["id", "plan_reference", "requested_by_agent", "action_type", "summary", "reasoning", "proposed_payload", "status", "reviewed_by", "review_note", "created_at", "reviewed_at"]
+    },
+    "audit_logs": {
+      "columns": ["id", "actor", "action_type", "entity_type", "entity_id", "details", "created_at"]
+    },
+    "user_roles": {
+      "columns": ["id", "supabase_user_id", "email", "full_name", "role", "is_active", "created_at", "updated_at"],
+      "roles": ["viewer", "coordinator", "operations_manager", "admin"]
+    }
+  },
+  "stage2_new_commitment_and_execution_tables": {
+    "resource_commitments": {
+      "purpose": "TimeInterval bookings & maintenance windows for beds, staff, and equipment without overwriting live status prematurely",
+      "columns": ["id", "resource_type (bed|staff|equipment)", "resource_code", "request_id", "commitment_kind (booking|shift|maintenance)", "start_time (DateTime UTC)", "end_time (DateTime UTC)", "department_code", "approval_action_id (FK)", "created_at"]
+    },
+    "simulation_jobs": {
+      "purpose": "Async SimPy execution job status & JSON summary persistence",
+      "columns": ["id", "job_id", "scenario_name", "allocation_strategy", "status (queued|running|completed|failed)", "requested_by", "config_payload", "result_payload", "error_message", "synthetic_only", "is_clinically_validated", "created_at", "completed_at"]
+    },
+    "agent_runs": {
+      "purpose": "Persist executed Member 1 agent runs, structured traces, findings, and links to ApprovalAction",
+      "columns": ["id", "run_id", "department_code", "event_type", "outcome", "traces_payload", "findings_payload", "approval_action_id", "requested_by", "is_synthetic", "created_at"]
+    }
+  },
+  "stage2_historical_tables_required_by_member2_forecasting": {
+    "bed_occupancy_history": {
+      "required_depth": ">= 169 consecutive UTC hourly rows per department",
+      "columns": ["id", "timestamp (DateTime UTC)", "department_code", "total_capacity", "occupied_beds", "available_beds", "reserved_beds", "maintenance_beds", "occupancy_rate_pct", "admissions_count", "discharges_count", "unmet_bed_demand", "emergency_arrivals_count", "data_source", "is_synthetic"]
+    },
+    "staff_shift_history": {
+      "required_depth": "Completed 8h shifts overlapping >= 168h hourly context",
+      "columns": ["id", "shift_date (Date)", "department_code", "employee_code", "role", "shift", "shift_start_utc (DateTime UTC)", "shift_end_utc (DateTime UTC)", "availability_status", "is_absent", "workload_score", "patients_assigned", "data_source", "is_synthetic"]
+    },
+    "inventory_consumption_history": {
+      "required_depth": ">= 31 consecutive UTC daily rows per (sku, department_code)",
+      "columns": ["id", "date (Date)", "sku", "department_code", "opening_stock", "quantity_consumed", "restocked_quantity", "closing_stock", "stockout_flag", "data_source", "is_synthetic"]
+    }
+  }
+}
+

@@ -3,6 +3,8 @@ import { useForm } from "react-hook-form";
 import {
   ArrowLeft,
   CheckCircle2,
+  Eye,
+  EyeOff,
   HeartPulse,
   KeyRound,
   Lock,
@@ -37,6 +39,8 @@ export function LoginPage() {
   const [searchParams] = useSearchParams();
   const initialMode = searchParams.get("mode") === "signup" ? "signup" : "signin";
   const [mode, setMode] = useState<"signin" | "signup">(initialMode);
+  const [showSignInPassword, setShowSignInPassword] = useState(false);
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
 
   useEffect(() => {
     const requested = searchParams.get("mode") === "signup" ? "signup" : "signin";
@@ -50,6 +54,7 @@ export function LoginPage() {
   const signUpSuccessMessage = useAuthStore((state) => state.signUpSuccessMessage);
   const signIn = useAuthStore((state) => state.signIn);
   const signUp = useAuthStore((state) => state.signUp);
+  const resetPassword = useAuthStore((state) => state.resetPassword);
   const clearMessages = useAuthStore((state) => state.clearMessages);
 
   const signInForm = useForm<SignInValues>({
@@ -132,7 +137,7 @@ export function LoginPage() {
           </li>
           <li className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            Immutable PostgreSQL audit logs on all decisions
+            Immutable audit logs recorded on all decisions
           </li>
         </ul>
       </aside>
@@ -258,22 +263,44 @@ export function LoginPage() {
                 </label>
 
                 <label className="block space-y-1.5 text-xs font-medium text-slate-700">
-                  <span>Password</span>
+                  <span className="flex items-center justify-between">
+                    <span>Password</span>
+                    <button
+                      type="button"
+                      onClick={() => void resetPassword(signInForm.getValues("email"))}
+                      disabled={isSubmitting || !isSupabaseConfigured}
+                      className="text-[11px] font-medium text-blue-700 hover:underline disabled:opacity-50"
+                    >
+                      Forgot password?
+                    </button>
+                  </span>
                   <div className="relative">
                     <Lock
                       className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400"
                       aria-hidden="true"
                     />
                     <input
-                      type="password"
+                      type={showSignInPassword ? "text" : "password"}
                       autoComplete="current-password"
                       placeholder="Enter your password"
                       {...signInForm.register("password", {
                         required: "Password is required",
                         minLength: { value: 6, message: "Minimum 6 characters" },
                       })}
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-10 pl-9 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignInPassword((prev) => !prev)}
+                      aria-label={showSignInPassword ? "Hide password" : "Show password"}
+                      className="absolute top-2.5 right-2.5 rounded p-1 text-slate-400 hover:text-slate-700"
+                    >
+                      {showSignInPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
                   {signInForm.formState.errors.password && (
                     <span className="block text-xs text-rose-600">
@@ -336,16 +363,30 @@ export function LoginPage() {
 
                 <label className="block space-y-1.5 text-xs font-medium text-slate-700">
                   <span>Password</span>
-                  <input
-                    type="password"
-                    autoComplete="new-password"
-                    placeholder="At least 6 characters"
-                    {...signUpForm.register("password", {
-                      required: "Password is required",
-                      minLength: { value: 6, message: "Minimum 6 characters" },
-                    })}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
-                  />
+                  <div className="relative">
+                    <input
+                      type={showSignUpPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      placeholder="At least 6 characters"
+                      {...signUpForm.register("password", {
+                        required: "Password is required",
+                        minLength: { value: 6, message: "Minimum 6 characters" },
+                      })}
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3 text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignUpPassword((prev) => !prev)}
+                      aria-label={showSignUpPassword ? "Hide password" : "Show password"}
+                      className="absolute top-2.5 right-2.5 rounded p-1 text-slate-400 hover:text-slate-700"
+                    >
+                      {showSignUpPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                   {signUpForm.formState.errors.password && (
                     <span className="block text-xs text-rose-600">
                       {signUpForm.formState.errors.password.message}

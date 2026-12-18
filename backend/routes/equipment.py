@@ -8,7 +8,7 @@ from backend.database.connection import get_db
 from backend.schemas.equipment import EquipmentRead, EquipmentStatus
 from backend.services.equipment_service import get_equipment_by_id, list_equipment
 
-router = APIRouter(prefix="/api/v1/equipment", tags=["Equipment (Provisional)"])
+router = APIRouter(prefix="/api/v1/equipment", tags=["Equipment"])
 
 
 @router.get("", response_model=list[EquipmentRead])

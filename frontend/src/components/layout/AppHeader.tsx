@@ -115,11 +115,11 @@ export function AppHeader() {
           </span>
 
           <span
-            title="AI agent execution is isolated in mock fixtures; LangGraph and Groq are not connected"
+            title="Live BedAgent & StaffAgent run via LangGraph + Groq; 4 planned agents remain conceptual"
             className="inline-flex items-center gap-1.5 px-2.5 py-1 text-slate-600"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-            <span>Agents: simulated</span>
+            <span>Agents: Bed/Staff live · 4 conceptual</span>
           </span>
         </div>
 

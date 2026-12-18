@@ -8,7 +8,7 @@ from backend.database.connection import get_db
 from backend.schemas.bed import BedRead, BedStatus
 from backend.services.bed_service import get_bed_by_id, list_beds
 
-router = APIRouter(prefix="/api/v1/beds", tags=["Beds (Provisional)"])
+router = APIRouter(prefix="/api/v1/beds", tags=["Beds"])
 
 
 @router.get("", response_model=list[BedRead])

@@ -60,9 +60,19 @@ uvicorn backend.main:app --reload
 | `GET` | `/api/v1/equipment` | List hospital equipment | `department_code`, `status` |
 | `GET` | `/api/v1/equipment/{equipment_id}` | Equipment details (`404` if missing) | — |
 | `GET` | `/api/v1/approvals` | List approval actions | `status` (`pending`, `approved`, `rejected`) |
-| `POST` | `/api/v1/approvals/{approval_id}/decision` | Approve/reject with live constraint revalidation & audit log | — |
+| `POST` | `/api/v1/approvals/{approval_id}/decision` | Approve/reject with live constraint revalidation & atomic execution | `operations_manager` \| `admin` |
 | `GET` | `/api/v1/audit-logs` | List immutable audit log entries | `limit` |
-| `WS` | `/ws/operations` | Provisional real-time overview snapshots (`overview_snapshot`, `ping`/`pong`, `refresh`) | — |
+| `GET` | `/api/v1/forecasts/beds` | Member 2 XGBoost hourly bed demand forecast (`1h`, `6h`, `12h`, `24h`) | `department_code`, `hours` |
+| `GET` | `/api/v1/forecasts/admissions` | Member 2 cumulative admission forecast (`1h`, `6h`, `12h`, `24h`) | `department_code`, `hours` |
+| `GET` | `/api/v1/forecasts/staff` | Member 2 8h-shift staff workload/demand forecast (`8h`, `16h`, `24h`) | `department_code`, `role`, `hours` |
+| `GET` | `/api/v1/forecasts/inventory` | Member 2 hospital-pool SKU consumption forecast (`1d`, `3d`, `7d`) | `sku`, `days` |
+| `POST` | `/api/v1/optimization/run` | Run Member 2 OR-Tools CP-SAT solver & stage non-executable proposal | `coordinator` \| `operations_manager` \| `admin` |
+| `GET` | `/api/v1/agents/activity` | Member 1 module readiness registry + recent `agent_runs` | `limit` |
+| `POST` | `/api/v1/agents/analyze` | Execute ready Member 1 LangGraph `BedAgent`/`StaffAgent` nodes | `coordinator` \| `operations_manager` \| `admin` |
+| `GET` | `/api/v1/simulations` | List Member 2 SimPy scenarios & recent async jobs | `limit` |
+| `POST` | `/api/v1/simulations/run` | Queue asynchronous SimPy simulation (`202 Accepted` + `job_id`) | `coordinator` \| `operations_manager` \| `admin` |
+| `GET` | `/api/v1/simulations/{job_id}` | Retrieve SimPy job status and non-executable KPI results | — |
+| `WS` | `/ws/operations` | Real-time operational snapshots & workflow/simulation event broadcasts | Bearer token query/header |
 
 ## 7. Run Backend Tests
 

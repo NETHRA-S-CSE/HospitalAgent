@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Boxes, CheckCircle2, Package } from "lucide-react";
+import { LiveForecastPanel } from "@/components/forecasts/LiveForecastPanel";
 import { DataTable, type TableColumn } from "@/components/common/DataTable";
 import { KpiCard } from "@/components/common/KpiCard";
 import { ResourceFilterBar } from "@/components/common/ResourceFilterBar";
@@ -119,7 +120,7 @@ export function InventoryPage() {
         <KpiCard
           title="Total Supply Items"
           value={metrics.totalItems}
-          subtitle="Tracked SKUs in PostgreSQL"
+          subtitle="Tracked supply SKUs"
           icon={Package}
           tone="blue"
         />
@@ -182,6 +183,11 @@ export function InventoryPage() {
         getRowClassName={(item) => (item.is_low_stock ? "bg-rose-50/40" : "")}
         emptyTitle="No matching inventory items found"
         emptyDescription="Adjust your search or filters, or verify that synthetic inventory data has been seeded."
+      />
+
+      <LiveForecastPanel
+        domain="inventory"
+        skus={items.length > 0 ? items.map((item) => item.sku) : undefined}
       />
     </ResourcePageShell>
   );

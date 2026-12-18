@@ -2,12 +2,15 @@ import { useState, type ComponentType } from "react";
 import {
   ArrowRight,
   BedDouble,
+  Bot,
   Building2,
   ClipboardCheck,
   LayoutDashboard,
   Package,
   RefreshCw,
+  Siren,
   Stethoscope,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -24,7 +27,6 @@ import { ResourceOverviewChart } from "@/components/dashboard/ResourceOverviewCh
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useHospitalOverview } from "@/hooks/useHospitalOverview";
-import { API_BASE_URL } from "@/services/api";
 import { sendOperationsWsRefresh } from "@/services/ws";
 import { useUiStore } from "@/store/uiStore";
 import type { HospitalOverview, OperationalTone } from "@/types/hospital";
@@ -119,22 +121,15 @@ export function OverviewDashboard() {
   return (
     <div className="space-y-6">
       <NoticeBanner lead="Synthetic Prototype Notice:">
-        This dashboard displays synthetic hospital operational data from PostgreSQL via provisional
-        APIs. It is not clinically validated and does not trigger autonomous hospital actions.
+        Displays synthetic hospital operational telemetry. Not clinically validated; critical
+        resource changes require authorized human approval.
       </NoticeBanner>
 
       <PageHeader
         title="HospitalAgent Command Center"
-        description={`Live hospital operational overview served by FastAPI (${API_BASE_URL}).`}
+        description="Live operational overview across beds, clinicians, medical consumables, equipment, and human-gated approvals."
         icon={LayoutDashboard}
-        badges={
-          overviewQuery.data ? (
-            <StatusBadge
-              status="coming_soon"
-              label={`Contract: ${overviewQuery.data.contract_status}`}
-            />
-          ) : undefined
-        }
+        badges={<StatusBadge status="prototype" label="Synthetic Operational Data" />}
         actions={
           <>
             <Link
@@ -160,7 +155,7 @@ export function OverviewDashboard() {
       {!isLoading && error && (
         <ErrorState
           message={error.message}
-          hint={`Ensure FastAPI is running on ${API_BASE_URL} (uvicorn backend.main:app --reload).`}
+          hint="Verify the backend API server is running and reachable."
           onRetry={() => void refetchAll()}
         />
       )}
@@ -179,6 +174,72 @@ export function OverviewDashboard() {
               />
             ))}
           </div>
+
+          <Card data-testid="guided-workflow-card" className="border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-slate-50/80">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base font-semibold text-slate-900">
+                How to Operate HospitalAgent (4-Step Safety Workflow)
+              </CardTitle>
+              <p className="text-xs text-slate-600">
+                Follow these steps in order—forecasts and AI agents propose plans only; all resource
+                changes wait for authorized human approval.
+              </p>
+            </CardHeader>
+            <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
+                to="/analytics"
+                className="group rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 hover:shadow-xs"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-blue-800">
+                  <span>1 · Forecast Demand</span>
+                  <TrendingUp className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p className="mt-1.5 text-xs text-slate-600">
+                  Inspect live XGBoost bed, staff, admission &amp; inventory demand predictions.
+                </p>
+              </Link>
+
+              <Link
+                to="/agents"
+                className="group rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 hover:shadow-xs"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-blue-800">
+                  <span>2 · Run AI Agents</span>
+                  <Bot className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p className="mt-1.5 text-xs text-slate-600">
+                  Analyze ER/ICU surges with BedAgent &amp; StaffAgent (LangGraph + Groq).
+                </p>
+              </Link>
+
+              <Link
+                to="/emergency"
+                className="group rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 hover:shadow-xs"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-blue-800">
+                  <span>3 · Optimize &amp; Simulate</span>
+                  <Siren className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p className="mt-1.5 text-xs text-slate-600">
+                  Generate OR-Tools allocation proposals or test surges in SimPy Digital Twin.
+                </p>
+              </Link>
+
+              <Link
+                to="/approvals"
+                className="group rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 transition hover:border-amber-400 hover:shadow-xs"
+              >
+                <div className="flex items-center justify-between text-xs font-semibold text-amber-900">
+                  <span>4 · Approve &amp; Execute</span>
+                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p className="mt-1.5 text-xs text-amber-950/90">
+                  {overviewQuery.data.pending_approvals} pending proposal(s) waiting for Admin
+                  revalidation &amp; audit.
+                </p>
+              </Link>
+            </CardContent>
+          </Card>
 
           <Card>
             <CardHeader className="pb-3">
