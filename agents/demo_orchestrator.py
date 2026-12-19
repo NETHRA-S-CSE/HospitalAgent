@@ -26,7 +26,7 @@ EVENTS = {
     "infeasible": EventType.STAFF_SHORTAGE,
     "groq_failure": EventType.BED_SHORTAGE,
     "inventory_alert": EventType.INVENTORY_ALERT,
-    "unsupported": EventType.EQUIPMENT_ALERT,
+    "unsupported": EventType.PATIENT_FLOW_ALERT,
 }
 EMERGENCIES = {
     "emergency_included": "included",

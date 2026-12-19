@@ -12,6 +12,8 @@ from agents.core.bed_agent_models import BedAgentResult
 from agents.core.emergency_agent_models import EmergencyAgentResult
 from agents.core.emergency_models import EmergencyContext
 from agents.core.enums import AgentName, ApprovalStatus, EventType, StaffShift, WorkflowStatus
+from agents.core.equipment_agent_models import EquipmentAgentInput, EquipmentContext
+from agents.core.equipment_result import EquipmentAgentResult, eligible as equipment_eligible
 from agents.core.inventory_agent_models import InventoryAgentResult, reasoning_eligible
 from agents.core.inventory_assessment import InventorySummary
 from agents.core.inventory_models import InventoryContext
@@ -29,7 +31,7 @@ ROUTES = MappingProxyType({
     EventType.STAFF_SHORTAGE: (AgentName.STAFF,),
     EventType.EMERGENCY_SURGE: (AgentName.EMERGENCY,),
     EventType.INVENTORY_ALERT: (AgentName.INVENTORY,),
-    EventType.EQUIPMENT_ALERT: (),
+    EventType.EQUIPMENT_ALERT: (AgentName.EQUIPMENT,),
     EventType.PATIENT_FLOW_ALERT: (),
 })
 
@@ -61,6 +63,7 @@ class OrchestratorRequest(InternalModel):
     shift: StaffShift | None = None
     emergency_context: EmergencyContext | None = None
     inventory_context: InventoryContext | None = None
+    equipment_context: EquipmentContext | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -76,6 +79,10 @@ class OrchestratorRequest(InternalModel):
     @model_validator(mode="after")
     def validate_route(self):
         route = ROUTES[self.event.event_type]
+        if AgentName.EQUIPMENT in route:
+            EquipmentAgentInput(event=self.event, context=self.equipment_context)
+        elif self.equipment_context is not None:
+            raise ValueError("Equipment context only applies to equipment alerts.")
         if (AgentName.INVENTORY in route) != (self.inventory_context is not None):
             raise ValueError("Inventory context is required only for inventory alerts.")
         if (AgentName.STAFF in route or AgentName.EMERGENCY in route) and self.shift is None:
@@ -97,7 +104,7 @@ class Shortages(InternalModel):
 
 
 AgentResult = Annotated[
-    BedAgentResult | StaffAgentResult | EmergencyAgentResult | InventoryAgentResult,
+    BedAgentResult | StaffAgentResult | EmergencyAgentResult | InventoryAgentResult | EquipmentAgentResult,
     Field(discriminator="agent_name"),
 ]
 
@@ -142,6 +149,8 @@ def _check_reasoning_source(result: AgentResult) -> None:
             result.assessment is not None and result.evidence is not None
             and EmergencyAgent.is_reasoning_eligible(result.evidence, result.assessment)
         )
+    elif isinstance(result, EquipmentAgentResult):
+        eligible = equipment_eligible(result, result.observation, result.reasoning)
     elif isinstance(result, InventoryAgentResult):
         eligible = reasoning_eligible(result.event, result.snapshot, result.forecasts)
     elif isinstance(result, BedAgentResult):
@@ -156,17 +165,20 @@ def _check_reasoning_source(result: AgentResult) -> None:
         raise ValueError("External reasoning provenance mismatch.")
 
 
-def _usable_forecast(result: AgentResult) -> bool:
+def _usable_evidence(result: AgentResult) -> bool:
     """Check provenance, leaving live freshness and calculations to the agents."""
     if isinstance(result, EmergencyAgentResult):
         if result.assessment is None:
             return False
-        return all(_usable_forecast(child) for child in (
+        return all(_usable_evidence(child) for child in (
             result.evidence.bed_result, result.evidence.staff_result
         ))
     if isinstance(result, InventoryAgentResult):
         # The inventory result already checked each SKU, unit, timestamp and source.
         return result.summary.complete
+    if isinstance(result, EquipmentAgentResult):
+        # Explicit requirements replace forecasts for this specialist.
+        return result.assessment is not None
     if result.snapshot is None or result.assessment is None:
         return False
     generated = result.assessment.forecast_generated_at
@@ -218,6 +230,8 @@ class WorkflowRecords(OrchestratorRequest):
                     raise ValueError("Result shift mismatch.")
             if isinstance(result, InventoryAgentResult) and result.context != self.inventory_context:
                 raise ValueError("Inventory context mismatch.")
+            if isinstance(result, EquipmentAgentResult) and result.context != self.equipment_context:
+                raise ValueError("Equipment context mismatch.")
             runs = [result]
             if isinstance(result, EmergencyAgentResult):
                 if result.agent_input.context != self.emergency_context:
@@ -265,7 +279,7 @@ class WorkflowRecords(OrchestratorRequest):
         ):
             return AnalysisDisposition.ANALYSIS_FAILED
         if outcomes.intersection({"failed", "insufficient_data"}) or any(
-            not _usable_forecast(result) for result in self.agent_results
+            not _usable_evidence(result) for result in self.agent_results
         ):
             return AnalysisDisposition.INSUFFICIENT_EVIDENCE
         if "optimization_infeasible" in outcomes:
@@ -277,7 +291,7 @@ class WorkflowRecords(OrchestratorRequest):
     def shortages_by_resource(self) -> Shortages:
         counts = Shortages()
         for result in self.agent_results:
-            if not _usable_forecast(result):
+            if not _usable_evidence(result):
                 continue
             reasoning = result.reasoning
             if isinstance(result, EmergencyAgentResult):
@@ -290,6 +304,8 @@ class WorkflowRecords(OrchestratorRequest):
                 counts.beds = reasoning.projected_shortage
             elif isinstance(result, StaffAgentResult):
                 counts.staff = reasoning.projected_shortage
+            elif isinstance(result, EquipmentAgentResult):
+                counts.equipment = reasoning.projected_equipment_shortage
         return counts
 
     def inventory_counts(self) -> InventorySummary | None:

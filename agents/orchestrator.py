@@ -16,6 +16,7 @@ from agents.core.orchestrator_models import (
 from agents.emergency_agent import EmergencyAgent
 from agents.integration.bed_node import build_bed_agent_node
 from agents.integration.emergency_node import build_emergency_agent_node
+from agents.integration.equipment_node import EquipmentRunner, build_equipment_agent_node
 from agents.integration.inventory_node import InventoryRunner, build_inventory_agent_node
 from agents.integration.staff_node import build_staff_agent_node
 from agents.staff_agent import StaffAgent
@@ -39,6 +40,7 @@ def aggregate_results(
         "shift": request.shift,
         "emergency_context": request.emergency_context,
         "inventory_context": request.inventory_context,
+        "equipment_context": request.equipment_context,
     })
     if records.event != request.event:
         raise ValueError("Workflow event differs from the original request.")
@@ -51,17 +53,23 @@ class HospitalOrchestrator:
     def __init__(
         self, *, bed_agent: BedAgent, staff_agent: StaffAgent, emergency_agent: EmergencyAgent,
         inventory_agent: InventoryRunner | None = None,
+        equipment_agent: EquipmentRunner | None = None,
     ):
         self._bed = bed_agent
         self._staff = staff_agent
         self._emergency = emergency_agent
         self._inventory = inventory_agent
+        self._equipment = equipment_agent
 
     def _node(self, name: AgentName, request: OrchestratorRequest):
         if name == AgentName.BED:
             return build_bed_agent_node(self._bed)
         if name == AgentName.STAFF:
             return build_staff_agent_node(self._staff, request.shift)
+        if name == AgentName.EQUIPMENT:
+            if self._equipment is None:
+                raise ProviderUnavailableError("Equipment Agent is not configured.")
+            return build_equipment_agent_node(self._equipment, request.equipment_context)
         if name == AgentName.INVENTORY:
             if self._inventory is None:
                 raise ProviderUnavailableError("Inventory Agent is not configured.")

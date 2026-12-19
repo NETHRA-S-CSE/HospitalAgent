@@ -51,32 +51,33 @@ class EquipmentResourceAdapter:
             department_code
         )
 
+    def _read(self, department: str):
+        return self.provider.data_source, self.provider.list_equipment(department)
+
     def _fetch_equipment(
         self,
         department_code: str,
+        *,
+        standalone: bool = False,
     ) -> tuple[list[EquipmentResource], DataSource]:
 
         department = self.normalize_department(
             department_code
         )
 
-        try:
-
-            source = self.provider.data_source
-
-            raw_resources = self.provider.list_equipment(
-                department
-            )
-
-        except AgentError:
-
-            raise
-
-        except Exception as exc:
-
-            raise ProviderUnavailableError(
-                "Equipment resource provider unavailable."
-            ) from exc
+        if standalone:
+            # The standalone workflow translates only expected provider failures.
+            source, raw_resources = self._read(department)
+        else:
+            # Preserve the existing Emergency and resource-only failure boundary.
+            try:
+                source, raw_resources = self._read(department)
+            except AgentError:
+                raise
+            except Exception as exc:
+                raise ProviderUnavailableError(
+                    "Equipment resource provider unavailable."
+                ) from exc
 
         try:
 
@@ -238,20 +239,34 @@ class EquipmentResourceAdapter:
         self,
         department_code: str,
     ) -> EquipmentCapacitySnapshot:
+        snapshot, _ = self._observe(department_code, standalone=False)
+        return snapshot
+
+    def observe_equipment(
+        self, department_code: str,
+    ) -> tuple[EquipmentCapacitySnapshot, tuple[EquipmentResource, ...]]:
+        """Retain matching asset evidence without a second provider read."""
+        try:
+            return self._observe(department_code, standalone=True)
+        except (TimeoutError, ConnectionError):
+            raise ProviderUnavailableError("Equipment unavailable.") from None
+        except ValidationError:
+            raise InvalidResourceDataError("Malformed equipment record.") from None
+
+    def _observe(self, department_code: str, *, standalone: bool):
+
 
         department = self.normalize_department(
             department_code
         )
 
-        resources, source = self._fetch_equipment(
-            department
-        )
+        resources, source = self._fetch_equipment(department, standalone=standalone)
 
         summaries = self._summarize_categories(
             resources
         )
 
-        return EquipmentCapacitySnapshot(
+        snapshot = EquipmentCapacitySnapshot(
 
             department_code=department,
 
@@ -264,3 +279,4 @@ class EquipmentResourceAdapter:
             captured_at=utc_now(),
 
         )
+        return snapshot, tuple(resources)
