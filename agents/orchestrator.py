@@ -1,0 +1,125 @@
+"""One bounded, analysis-only HospitalState graph per request."""
+
+from langgraph.graph import END, START, StateGraph
+
+from agents.bed_agent import BedAgent
+from agents.core.enums import AgentName, WorkflowStatus
+from agents.core.exceptions import AgentError, ProviderUnavailableError
+from agents.core.hospital_state import HospitalState, create_initial_state
+from agents.core.orchestrator_models import (
+    ROUTES,
+    STATUS_BY_DISPOSITION,
+    OrchestratorRequest,
+    OrchestratorResult,
+    WorkflowRecords,
+)
+from agents.emergency_agent import EmergencyAgent
+from agents.integration.bed_node import build_bed_agent_node
+from agents.integration.emergency_node import build_emergency_agent_node
+from agents.integration.staff_node import build_staff_agent_node
+from agents.staff_agent import StaffAgent
+
+
+RECURSION_LIMIT = 8
+
+
+def aggregate_results(
+    request: OrchestratorRequest, state: HospitalState
+) -> WorkflowRecords:
+    """Check the joined state against the original, independent request."""
+    data = dict(state)
+    if data.pop("status", None) not in (
+        WorkflowStatus.INITIALIZED, WorkflowStatus.ANALYZING,
+        WorkflowStatus.NO_ACTION_REQUIRED, WorkflowStatus.FAILED,
+    ):
+        raise ValueError("Invalid workflow phase for analysis.")
+    records = WorkflowRecords.model_validate({
+        **data,
+        "shift": request.shift,
+        "emergency_context": request.emergency_context,
+    })
+    if records.event != request.event:
+        raise ValueError("Workflow event differs from the original request.")
+    return records
+
+
+class HospitalOrchestrator:
+    """Coordinate existing agent nodes without owning any resource calculations."""
+
+    def __init__(
+        self, *, bed_agent: BedAgent, staff_agent: StaffAgent, emergency_agent: EmergencyAgent
+    ):
+        self._bed = bed_agent
+        self._staff = staff_agent
+        self._emergency = emergency_agent
+
+    def _node(self, name: AgentName, request: OrchestratorRequest):
+        if name == AgentName.BED:
+            return build_bed_agent_node(self._bed)
+        if name == AgentName.STAFF:
+            return build_staff_agent_node(self._staff, request.shift)
+        if name == AgentName.EMERGENCY:
+            # Emergency collects both children and equipment within its own graph.
+            return build_emergency_agent_node(
+                self._emergency, request.shift, request.emergency_context
+            )
+        raise ValueError("No integration node for this agent.")
+
+    def build_graph(self, request: OrchestratorRequest):
+        """Bind only selected nodes. A list edge is an explicit all-branches join."""
+        bound = OrchestratorRequest.model_validate(request)
+        route = ROUTES[bound.event.event_type]
+        names = [agent.value for agent in route]
+
+        def select_agents(state: HospitalState) -> dict:
+            if state["event"] != bound.event.model_dump(mode="json"):
+                raise ValueError("Workflow event mismatch.")
+            return {
+                "selected_agents": list(names),
+                "status": (
+                    WorkflowStatus.ANALYZING.value if names else WorkflowStatus.INITIALIZED.value
+                ),
+            }
+
+        def aggregate_and_evaluate(state: HospitalState) -> dict:
+            records = aggregate_results(bound, state)
+            return {"status": STATUS_BY_DISPOSITION[records.classify()].value}
+
+        graph = StateGraph(HospitalState)
+        graph.add_node("select_agents", select_agents)
+        graph.add_node("aggregate_results", aggregate_and_evaluate)
+        graph.add_edge(START, "select_agents")
+        for agent in route:
+            graph.add_node(agent.value, self._node(agent, bound))
+            graph.add_edge("select_agents", agent.value)
+        if names:
+            graph.add_edge(names, "aggregate_results")
+        else:
+            graph.add_edge("select_agents", "aggregate_results")
+        graph.add_edge("aggregate_results", END)
+        return graph.compile()
+
+    def run(self, request: OrchestratorRequest | dict) -> OrchestratorResult:
+        """Return fresh records. Never retry or manufacture a missing agent result."""
+        validated = OrchestratorRequest.model_validate(request)
+        initial = create_initial_state(validated.event)
+        graph = self.build_graph(validated)
+        try:
+            final = graph.invoke(initial, config={"recursion_limit": RECURSION_LIMIT})
+        except ProviderUnavailableError:
+            # Normal outages are returned by agents as structured results.
+            # An escaping exception has no validated result to aggregate.
+            raise ProviderUnavailableError("A workflow provider is unavailable.") from None
+        except AgentError:
+            raise AgentError("A selected agent could not return a result.") from None
+
+        if final["workflow_id"] != initial["workflow_id"]:
+            raise ValueError("Workflow identifier mismatch.")
+        records = aggregate_results(validated, final)
+        return OrchestratorResult(
+            **dict(records),
+            disposition=records.classify(),
+            status=final["status"],
+            shortages=records.shortages_by_resource(),
+            optional_reasoning_failed=records.reasoning_failed(),
+        )
