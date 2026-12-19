@@ -12,8 +12,13 @@ from agents.tools.bed_reasoning_provider import (
 
 
 
+from agents.tools.reasoning_policy import (
+    SYNTHETIC_DEPARTMENTS,
+    collecting_emergency_evidence,
+)
 from agents.core.enums import (
     AgentName,
+    DataSource,
     EventType,
     FindingSeverity,
 )
@@ -424,7 +429,34 @@ class BedAgent:
         return references
 
     @staticmethod
+    def is_reasoning_eligible(state: BedAgentState) -> bool:
+        """Restrict optional reasoning to standalone mock assessments."""
+        event = state.get("event") or {}
+        snapshot = state.get("snapshot") or {}
+        assessment = state.get("assessment") or {}
+        if (
+            collecting_emergency_evidence.get()
+            or event.get("synthetic_only") is not True
+            or event.get("department_code") not in SYNTHETIC_DEPARTMENTS
+            or state.get("outcome") not in (
+                "no_shortage", "shortage_detected",
+                "optimization_infeasible", "synthetic_plan_review",
+            )
+            or snapshot.get("data_source") != DataSource.SYNTHETIC_MOCK
+            or assessment.get("resource_data_source") != DataSource.SYNTHETIC_MOCK
+            or assessment.get("forecast_data_source") != DataSource.SYNTHETIC_MOCK
+        ):
+            return False
+        for key in ("optimization", "simulation"):
+            item = state.get(key)
+            if item is not None and item.get("data_source") != DataSource.SYNTHETIC_MOCK:
+                return False
+        return True
+
+    @staticmethod
     def build_reasoning_evidence(state):
+        if not BedAgent.is_reasoning_eligible(state):
+            raise ValueError("Bed evidence is ineligible for external reasoning.")
 
         snapshot = state.get("snapshot")
         assessment = state.get("assessment")
@@ -450,9 +482,10 @@ class BedAgent:
                 else None
             ),
 
-            "evidence_refs": (
-                BedAgent.collect_evidence(state)
-            ),
+            "evidence_refs": [
+                f"EVIDENCE-{index:03d}"
+                for index, _ in enumerate(BedAgent.collect_evidence(state), start=1)
+            ],
 
             "snapshot": (
                 {
@@ -596,11 +629,7 @@ class BedAgent:
                 ),
             }
 
-        # Do not consume LLM tokens when required
-        # computational evidence is unavailable.
-
-        if outcome in ("failed", "insufficient_data"):
-
+        if not self.is_reasoning_eligible(state):
             return {
                 "reasoning": fallback.model_dump(mode="json"),
 
@@ -609,11 +638,14 @@ class BedAgent:
                 "traces": self.trace(
                     state,
                     "reasoning_generated",
-                    "Deterministic reasoning used for incomplete evidence.",
+                    "Bed evidence is ineligible for external reasoning.",
                 ),
             }
 
         evidence = self.build_reasoning_evidence(state)
+        expected = fallback.model_copy(
+            update={"evidence_refs": list(evidence["evidence_refs"])}
+        )
 
         try:
 
@@ -643,10 +675,7 @@ class BedAgent:
 
         try:
 
-            validated = self.validate_reasoning_response(
-                response,
-                fallback,
-            )
+            self.validate_reasoning_response(response, expected)
 
         except (ValueError, TypeError):
 
@@ -669,7 +698,7 @@ class BedAgent:
             }
 
         return {
-            "reasoning": validated.model_dump(mode="json"),
+            "reasoning": fallback.model_dump(mode="json"),
 
             "reasoning_source": "groq",
 

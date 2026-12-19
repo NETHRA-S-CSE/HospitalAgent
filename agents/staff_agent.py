@@ -6,6 +6,10 @@ from langgraph.graph import (
     StateGraph,
 )
 
+from agents.tools.reasoning_policy import (
+    SYNTHETIC_DEPARTMENTS,
+    collecting_emergency_evidence,
+)
 from agents.core.enums import (
     AgentName,
     FindingSeverity,
@@ -515,6 +519,9 @@ class StaffAgent:
         assessment = state.get("assessment")
         optimization = state.get("optimization")
 
+        if collecting_emergency_evidence.get():
+            return False
+
         if event.get("synthetic_only") is not True:
             return False
 
@@ -544,9 +551,7 @@ class StaffAgent:
         # Restrict external requests to known synthetic
         # departments and role labels.
 
-        if event.get("department_code") not in {
-            "ER", "MED", "ICU", "SURG", "PED"
-        }:
+        if event.get("department_code") not in SYNTHETIC_DEPARTMENTS:
             return False
 
         allowed_roles = {"doctor", "nurse", "support"}

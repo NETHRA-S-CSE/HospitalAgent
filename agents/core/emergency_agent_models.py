@@ -391,16 +391,21 @@ class EmergencyAgentResult(InternalModel):
                 "Capacity assessment requires emergency evidence."
             )
 
-        evidence = self.evidence
-        assessment = self.assessment
+        self.validate_capacity_evidence(self.evidence, self.assessment)
 
+    @staticmethod
+    def validate_capacity_evidence(
+        evidence: EmergencyEvidence,
+        assessment: EmergencyCapacityAssessment,
+    ) -> None:
+        """Check the same numerical evidence before reasoning and finalization."""
         if assessment.evidence_id != evidence.evidence_id:
 
             raise ValueError(
                 "Assessment evidence identifier mismatch."
             )
 
-        requirements = self.agent_input.context.resource_requirements
+        requirements = evidence.agent_input.context.resource_requirements
 
         if requirements is None or not requirements.is_complete:
 
@@ -593,6 +598,51 @@ class EmergencyAgentResult(InternalModel):
                     raise ValueError(
                         f"Equipment {category} {field} mismatch."
                     )
+
+        baseline_bed_demand = (
+            bed.assessment.predicted_additional_demand
+        )
+
+        baseline_staff_requirements = {
+            item.role.strip().casefold(): item.required_staff
+            for item in staff.assessment.role_assessments
+        }
+
+        included = (
+            evidence.agent_input.context.demand_scope == "included_in_forecast"
+        )
+
+        if (
+            included
+            and requirements.required_beds > baseline_bed_demand
+        ):
+            raise ValueError(
+                "Included emergency bed requirement exceeds "
+                "baseline forecast demand."
+            )
+
+        for requirement in requirements.staff_requirements:
+
+            role = requirement.role.strip().casefold()
+            required = requirement.required_staff
+
+            if required == 0:
+                continue
+
+            if role not in baseline_staff_requirements:
+                raise ValueError(
+                    "Positive emergency staff requirement "
+                    f"has no baseline forecast role: {role}."
+                )
+
+            if (
+                included
+                and required > baseline_staff_requirements[role]
+            ):
+                raise ValueError(
+                    "Included emergency staff requirement "
+                    f"exceeds baseline forecast for role: {role}."
+                )
 
     def collect_evidence_refs(self) -> list[str]:
 
@@ -788,94 +838,6 @@ class EmergencyAgentResult(InternalModel):
         return type(self).model_validate(
             self.model_dump(mode="python")
         )
-
-
-    @model_validator(mode="after")
-    def _validate_explicit_demand_consistency(self):
-        """Reject inconsistent explicit emergency requirements.
-
-        This is a structural consistency check, not a new
-        time-sensitive readiness evaluation.
-        """
-
-        if self.assessment is None:
-            return self
-
-        if self.evidence is None:
-            raise ValueError(
-                "Capacity assessment requires resource evidence."
-            )
-
-        context = self.agent_input.context
-        requirements = context.resource_requirements
-
-        if requirements is None or not requirements.is_complete:
-            raise ValueError(
-                "Capacity assessment requires complete "
-                "emergency resource requirements."
-            )
-
-        bed_result = self.evidence.bed_result
-        staff_result = self.evidence.staff_result
-
-        if (
-            bed_result is None
-            or bed_result.assessment is None
-            or staff_result is None
-            or staff_result.assessment is None
-        ):
-            raise ValueError(
-                "Complete baseline bed and staff assessments "
-                "are required."
-            )
-
-        baseline_bed_demand = (
-            bed_result.assessment.predicted_additional_demand
-        )
-
-        baseline_staff_requirements = {
-            item.role.strip().casefold(): item.required_staff
-            for item in staff_result.assessment.role_assessments
-        }
-
-        included = (
-            context.demand_scope == "included_in_forecast"
-        )
-
-        if (
-            included
-            and requirements.required_beds > baseline_bed_demand
-        ):
-            raise ValueError(
-                "Included emergency bed requirement exceeds "
-                "baseline forecast demand."
-            )
-
-        for requirement in requirements.staff_requirements:
-
-            role = requirement.role.strip().casefold()
-            required = requirement.required_staff
-
-            if required == 0:
-                continue
-
-            if role not in baseline_staff_requirements:
-                raise ValueError(
-                    "Positive emergency staff requirement "
-                    f"has no baseline forecast role: {role}."
-                )
-
-            if (
-                included
-                and required > baseline_staff_requirements[role]
-            ):
-                raise ValueError(
-                    "Included emergency staff requirement "
-                    f"exceeds baseline forecast for role: {role}."
-                )
-
-        return self
-
 
 
 class EmergencyAgentState(TypedDict, total=False):
