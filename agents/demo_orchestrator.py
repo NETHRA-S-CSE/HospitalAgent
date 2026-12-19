@@ -10,6 +10,7 @@ from agents.core.orchestrator_models import OrchestratorRequest, OrchestratorRes
 from agents.demo_emergency_node import (
     ExtraCoverage, MissingBeds, UnavailableReasoning, build_demo_agent, build_demo_inputs,
 )
+from agents.demo_inventory_node import build_demo_inventory_agent
 from agents.demo_staff_node import build_demo_bed_agent, build_demo_staff_agent
 from agents.orchestrator import HospitalOrchestrator
 from agents.tools.mock_provider import MockResourceProvider
@@ -24,7 +25,8 @@ EVENTS = {
     "provider_failure": EventType.RESOURCE_CHECK,
     "infeasible": EventType.STAFF_SHORTAGE,
     "groq_failure": EventType.BED_SHORTAGE,
-    "unsupported": EventType.INVENTORY_ALERT,
+    "inventory_alert": EventType.INVENTORY_ALERT,
+    "unsupported": EventType.EQUIPMENT_ALERT,
 }
 EMERGENCIES = {
     "emergency_included": "included",
@@ -60,6 +62,7 @@ def build_scenario(scenario: str) -> tuple[HospitalOrchestrator, OrchestratorReq
                 description="Synthetic central workflow exercise.",
                 forecast_hours=6,
             ),
+            inventory_context={"forecast_days": 3} if scenario == "inventory_alert" else None,
             shift=StaffShift.DAY if event_type in (
                 EventType.RESOURCE_CHECK, EventType.STAFF_SHORTAGE
             ) else None,
@@ -74,7 +77,8 @@ def build_scenario(scenario: str) -> tuple[HospitalOrchestrator, OrchestratorReq
             bed.reasoning_provider = UnavailableReasoning()
 
     return HospitalOrchestrator(
-        bed_agent=bed, staff_agent=staff, emergency_agent=emergency
+        bed_agent=bed, staff_agent=staff, emergency_agent=emergency,
+        inventory_agent=build_demo_inventory_agent() if scenario == "inventory_alert" else None,
     ), request
 
 
@@ -85,7 +89,10 @@ def summary(scenario: str, result: OrchestratorResult) -> dict:
         "event_id": result.event.event_id,
         "event_type": result.event.event_type,
         "department_code": result.event.department_code,
-        "forecast_hours": result.event.forecast_hours,
+        **({
+            "forecast_days": result.inventory_context.forecast_days,
+            "inventory_summary": result.inventory_summary.model_dump(mode="json"),
+        } if result.inventory_summary else {"forecast_hours": result.event.forecast_hours}),
         "shift": result.shift,
         "selected_agents": result.selected_agents,
         "completed_agents": result.completed_agents,

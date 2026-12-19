@@ -16,6 +16,7 @@ from agents.core.orchestrator_models import (
 from agents.emergency_agent import EmergencyAgent
 from agents.integration.bed_node import build_bed_agent_node
 from agents.integration.emergency_node import build_emergency_agent_node
+from agents.integration.inventory_node import InventoryRunner, build_inventory_agent_node
 from agents.integration.staff_node import build_staff_agent_node
 from agents.staff_agent import StaffAgent
 
@@ -37,6 +38,7 @@ def aggregate_results(
         **data,
         "shift": request.shift,
         "emergency_context": request.emergency_context,
+        "inventory_context": request.inventory_context,
     })
     if records.event != request.event:
         raise ValueError("Workflow event differs from the original request.")
@@ -47,17 +49,23 @@ class HospitalOrchestrator:
     """Coordinate existing agent nodes without owning any resource calculations."""
 
     def __init__(
-        self, *, bed_agent: BedAgent, staff_agent: StaffAgent, emergency_agent: EmergencyAgent
+        self, *, bed_agent: BedAgent, staff_agent: StaffAgent, emergency_agent: EmergencyAgent,
+        inventory_agent: InventoryRunner | None = None,
     ):
         self._bed = bed_agent
         self._staff = staff_agent
         self._emergency = emergency_agent
+        self._inventory = inventory_agent
 
     def _node(self, name: AgentName, request: OrchestratorRequest):
         if name == AgentName.BED:
             return build_bed_agent_node(self._bed)
         if name == AgentName.STAFF:
             return build_staff_agent_node(self._staff, request.shift)
+        if name == AgentName.INVENTORY:
+            if self._inventory is None:
+                raise ProviderUnavailableError("Inventory Agent is not configured.")
+            return build_inventory_agent_node(self._inventory, request.inventory_context)
         if name == AgentName.EMERGENCY:
             # Emergency collects both children and equipment within its own graph.
             return build_emergency_agent_node(
@@ -121,5 +129,6 @@ class HospitalOrchestrator:
             disposition=records.classify(),
             status=final["status"],
             shortages=records.shortages_by_resource(),
+            inventory_summary=records.inventory_counts(),
             optional_reasoning_failed=records.reasoning_failed(),
         )

@@ -6,16 +6,20 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import ConfigDict, Field, field_validator, model_validator
 
 from agents.core.bed_agent_models import BedAgentResult
 from agents.core.emergency_agent_models import EmergencyAgentResult
 from agents.core.emergency_models import EmergencyContext
 from agents.core.enums import AgentName, ApprovalStatus, EventType, StaffShift, WorkflowStatus
+from agents.core.inventory_agent_models import InventoryAgentResult, reasoning_eligible
+from agents.core.inventory_assessment import InventorySummary
+from agents.core.inventory_models import InventoryContext
 from agents.core.models import (
     AgentFinding, AgentTrace, BedCapacitySnapshot, HospitalEvent, InternalModel, WorkflowError,
 )
 from agents.core.staff_agent_models import StaffAgentResult
+from agents.core.validation import detached
 
 
 # Provisional scheduling policy. Empty routes explicitly identify unsupported events.
@@ -24,7 +28,7 @@ ROUTES = MappingProxyType({
     EventType.BED_SHORTAGE: (AgentName.BED,),
     EventType.STAFF_SHORTAGE: (AgentName.STAFF,),
     EventType.EMERGENCY_SURGE: (AgentName.EMERGENCY,),
-    EventType.INVENTORY_ALERT: (),
+    EventType.INVENTORY_ALERT: (AgentName.INVENTORY,),
     EventType.EQUIPMENT_ALERT: (),
     EventType.PATIENT_FLOW_ALERT: (),
 })
@@ -49,23 +53,6 @@ STATUS_BY_DISPOSITION = MappingProxyType({
 })
 
 
-def detached(value):
-    """Rebuild nested model inputs without trusting prior validation or serialization."""
-    if isinstance(value, BaseModel):
-        value = dict(value)
-    if isinstance(value, dict):
-        # Pydantic boolean Literals otherwise accept integer substitutes.
-        for key in ("synthetic_only", "execution_performed", "executable",
-                    "resource_change_requires_approval", "backend_revalidation_required",
-                    "optimization_performed", "hypothetical"):
-            if key in value and type(value[key]) is not bool:
-                raise ValueError("Safety flags must be booleans.")
-        return {key: detached(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [detached(item) for item in value]
-    return value
-
-
 class OrchestratorRequest(InternalModel):
     """One event. Only emergency workflows accept emergency_context."""
 
@@ -73,6 +60,7 @@ class OrchestratorRequest(InternalModel):
     event: HospitalEvent
     shift: StaffShift | None = None
     emergency_context: EmergencyContext | None = None
+    inventory_context: InventoryContext | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -88,6 +76,8 @@ class OrchestratorRequest(InternalModel):
     @model_validator(mode="after")
     def validate_route(self):
         route = ROUTES[self.event.event_type]
+        if (AgentName.INVENTORY in route) != (self.inventory_context is not None):
+            raise ValueError("Inventory context is required only for inventory alerts.")
         if (AgentName.STAFF in route or AgentName.EMERGENCY in route) and self.shift is None:
             raise ValueError("An explicit staff shift is required.")
         if (AgentName.EMERGENCY in route) != (self.emergency_context is not None):
@@ -107,7 +97,7 @@ class Shortages(InternalModel):
 
 
 AgentResult = Annotated[
-    BedAgentResult | StaffAgentResult | EmergencyAgentResult,
+    BedAgentResult | StaffAgentResult | EmergencyAgentResult | InventoryAgentResult,
     Field(discriminator="agent_name"),
 ]
 
@@ -152,6 +142,8 @@ def _check_reasoning_source(result: AgentResult) -> None:
             result.assessment is not None and result.evidence is not None
             and EmergencyAgent.is_reasoning_eligible(result.evidence, result.assessment)
         )
+    elif isinstance(result, InventoryAgentResult):
+        eligible = reasoning_eligible(result.event, result.snapshot, result.forecasts)
     elif isinstance(result, BedAgentResult):
         from agents.bed_agent import BedAgent
 
@@ -172,6 +164,9 @@ def _usable_forecast(result: AgentResult) -> bool:
         return all(_usable_forecast(child) for child in (
             result.evidence.bed_result, result.evidence.staff_result
         ))
+    if isinstance(result, InventoryAgentResult):
+        # The inventory result already checked each SKU, unit, timestamp and source.
+        return result.summary.complete
     if result.snapshot is None or result.assessment is None:
         return False
     generated = result.assessment.forecast_generated_at
@@ -221,6 +216,8 @@ class WorkflowRecords(OrchestratorRequest):
             if isinstance(result, (StaffAgentResult, EmergencyAgentResult)):
                 if result.shift != self.shift:
                     raise ValueError("Result shift mismatch.")
+            if isinstance(result, InventoryAgentResult) and result.context != self.inventory_context:
+                raise ValueError("Inventory context mismatch.")
             runs = [result]
             if isinstance(result, EmergencyAgentResult):
                 if result.agent_input.context != self.emergency_context:
@@ -295,6 +292,9 @@ class WorkflowRecords(OrchestratorRequest):
                 counts.staff = reasoning.projected_shortage
         return counts
 
+    def inventory_counts(self) -> InventorySummary | None:
+        return next((r.summary for r in self.agent_results if isinstance(r, InventoryAgentResult)), None)
+
     def reasoning_failed(self) -> bool:
         return any(error.error_code in {
             "llm_failure", "inconsistent_response", "invalid_reasoning_evidence",
@@ -307,6 +307,7 @@ class OrchestratorResult(WorkflowRecords):
     disposition: AnalysisDisposition
     status: WorkflowStatus
     shortages: Shortages
+    inventory_summary: InventorySummary | None = None
     optional_reasoning_failed: bool = Field(strict=True)
     synthetic_only: Literal[True] = True
     executable: Literal[False] = False
@@ -320,6 +321,7 @@ class OrchestratorResult(WorkflowRecords):
             self.disposition != self.classify()
             or self.status != STATUS_BY_DISPOSITION[self.disposition]
             or self.shortages != self.shortages_by_resource()
+            or self.inventory_summary != self.inventory_counts()
             or self.optional_reasoning_failed != self.reasoning_failed()
         ):
             raise ValueError("Workflow summary contradicts the analysis.")
