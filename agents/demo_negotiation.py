@@ -51,6 +51,11 @@ def build_case(name):
         kind, route = "equipment", "emergency_included"
     app, request = build_scenario(route)
     analysis = app.run(request)
+    context, provider = planning_case(name, analysis, kind, route)
+    return app, analysis, context, provider
+
+
+def planning_case(name, analysis, kind="bed", route="resource_check"):
     category, unit = ITEMS[kind]
     observed = utc_now()
     start = observed + timedelta(hours=1)
@@ -115,7 +120,7 @@ def build_case(name):
             version="coordination-demo-v1", enabled=True, synthetic_only=True,
             mode="partial_review" if name == "partial" else "strict"),
     )
-    return app, analysis, context, DemoProvider(name, script)
+    return context, DemoProvider(name, script)
 
 
 def run_scenario(name):

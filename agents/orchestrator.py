@@ -182,3 +182,9 @@ class HospitalOrchestrator:
     def apply_approval_decision(self, pending_review, decision=None, *, provider=None):
         """Apply an explicit synthetic decision to this instance's current review."""
         return self._reviews.apply(pending_review, decision, provider=provider)
+
+    def durable(self, store):
+        """Bind explicit local persistence without changing ordinary graph invocations."""
+        from agents.replanning import DurableWorkflow
+
+        return DurableWorkflow(self, store)
