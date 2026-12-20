@@ -1,4 +1,4 @@
-﻿"""Demonstrate persistent human approval across processes."""
+﻿"""Offline portfolio scenarios alongside the earlier checkpoint demonstration."""
 
 import argparse
 import json
@@ -29,7 +29,7 @@ def main():
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "mode",
+        "mode", nargs="?",
         choices=[
             "start",
             "inspect",
@@ -51,7 +51,18 @@ def main():
         default=None,
     )
 
+    parser.add_argument("--scenario")
     args = parser.parse_args()
+    if args.scenario:
+        from agents.demo_portfolio_review import SCENARIOS, run_scenario
+
+        if args.mode or args.scenario not in (*SCENARIOS, "all"):
+            parser.error("Use --scenario all or one known portfolio scenario without a checkpoint mode.")
+        for name in SCENARIOS if args.scenario == "all" else (args.scenario,):
+            print(json.dumps(run_scenario(name), allow_nan=False))
+        return
+    if not args.mode:
+        parser.error("Specify a mode or --scenario.")
 
     if args.mode in ["start", "normal"]:
 

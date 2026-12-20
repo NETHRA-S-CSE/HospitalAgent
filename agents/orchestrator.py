@@ -73,6 +73,9 @@ class HospitalOrchestrator:
         self._inventory = inventory_agent
         self._equipment = equipment_agent
         self._patient_flow = patient_flow_agent
+        from agents.approval import ApprovalWorkflow
+
+        self._reviews = ApprovalWorkflow()
 
     def _node(self, name: AgentName, request: OrchestratorRequest):
         if name == AgentName.BED:
@@ -171,3 +174,11 @@ class HospitalOrchestrator:
         from agents.negotiation import Negotiator
 
         return Negotiator(provider).run(analysis, context)
+
+    def prepare_approval(self, negotiation_result):
+        """Prepare one non-executable portfolio review without rerunning analysis."""
+        return self._reviews.prepare(negotiation_result)
+
+    def apply_approval_decision(self, pending_review, decision=None, *, provider=None):
+        """Apply an explicit synthetic decision to this instance's current review."""
+        return self._reviews.apply(pending_review, decision, provider=provider)
