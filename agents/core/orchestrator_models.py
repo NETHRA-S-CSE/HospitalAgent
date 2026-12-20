@@ -20,6 +20,8 @@ from agents.core.inventory_models import InventoryContext
 from agents.core.models import (
     AgentFinding, AgentTrace, BedCapacitySnapshot, HospitalEvent, InternalModel, WorkflowError,
 )
+from agents.core.patient_flow_agent_models import PatientFlowAgentResult, eligible as flow_eligible
+from agents.core.patient_flow_models import PatientFlowContext
 from agents.core.staff_agent_models import StaffAgentResult
 from agents.core.validation import detached
 
@@ -32,7 +34,7 @@ ROUTES = MappingProxyType({
     EventType.EMERGENCY_SURGE: (AgentName.EMERGENCY,),
     EventType.INVENTORY_ALERT: (AgentName.INVENTORY,),
     EventType.EQUIPMENT_ALERT: (AgentName.EQUIPMENT,),
-    EventType.PATIENT_FLOW_ALERT: (),
+    EventType.PATIENT_FLOW_ALERT: (AgentName.PATIENT_FLOW,),
 })
 
 
@@ -64,6 +66,7 @@ class OrchestratorRequest(InternalModel):
     emergency_context: EmergencyContext | None = None
     inventory_context: InventoryContext | None = None
     equipment_context: EquipmentContext | None = None
+    patient_flow_context: PatientFlowContext | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -79,6 +82,8 @@ class OrchestratorRequest(InternalModel):
     @model_validator(mode="after")
     def validate_route(self):
         route = ROUTES[self.event.event_type]
+        if self.patient_flow_context is not None and AgentName.PATIENT_FLOW not in route:
+            raise ValueError("Patient flow context only applies to patient flow alerts.")
         if AgentName.EQUIPMENT in route:
             EquipmentAgentInput(event=self.event, context=self.equipment_context)
         elif self.equipment_context is not None:
@@ -104,7 +109,8 @@ class Shortages(InternalModel):
 
 
 AgentResult = Annotated[
-    BedAgentResult | StaffAgentResult | EmergencyAgentResult | InventoryAgentResult | EquipmentAgentResult,
+    BedAgentResult | StaffAgentResult | EmergencyAgentResult
+    | InventoryAgentResult | EquipmentAgentResult | PatientFlowAgentResult,
     Field(discriminator="agent_name"),
 ]
 
@@ -149,6 +155,8 @@ def _check_reasoning_source(result: AgentResult) -> None:
             result.assessment is not None and result.evidence is not None
             and EmergencyAgent.is_reasoning_eligible(result.evidence, result.assessment)
         )
+    elif isinstance(result, PatientFlowAgentResult):
+        eligible = flow_eligible(result.event, result.observation, result.estimate, result.assessment)
     elif isinstance(result, EquipmentAgentResult):
         eligible = equipment_eligible(result, result.observation, result.reasoning)
     elif isinstance(result, InventoryAgentResult):
@@ -176,6 +184,8 @@ def _usable_evidence(result: AgentResult) -> bool:
     if isinstance(result, InventoryAgentResult):
         # The inventory result already checked each SKU, unit, timestamp and source.
         return result.summary.complete
+    if isinstance(result, PatientFlowAgentResult):
+        return result.assessment.complete
     if isinstance(result, EquipmentAgentResult):
         # Explicit requirements replace forecasts for this specialist.
         return result.assessment is not None
@@ -232,6 +242,8 @@ class WorkflowRecords(OrchestratorRequest):
                 raise ValueError("Inventory context mismatch.")
             if isinstance(result, EquipmentAgentResult) and result.context != self.equipment_context:
                 raise ValueError("Equipment context mismatch.")
+            if isinstance(result, PatientFlowAgentResult) and result.context != self.patient_flow_context:
+                raise ValueError("Patient flow context mismatch.")
             runs = [result]
             if isinstance(result, EmergencyAgentResult):
                 if result.agent_input.context != self.emergency_context:
@@ -284,7 +296,7 @@ class WorkflowRecords(OrchestratorRequest):
             return AnalysisDisposition.INSUFFICIENT_EVIDENCE
         if "optimization_infeasible" in outcomes:
             return AnalysisDisposition.OPTIMIZATION_INFEASIBLE
-        if outcomes == {"no_shortage"}:
+        if outcomes == {"no_shortage"} or outcomes == {"no_bottleneck"}:
             return AnalysisDisposition.NO_ACTION_NEEDED
         return AnalysisDisposition.FURTHER_PLANNING_REQUIRED
 

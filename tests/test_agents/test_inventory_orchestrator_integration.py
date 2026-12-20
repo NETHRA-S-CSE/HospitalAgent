@@ -46,7 +46,7 @@ def test_inventory_context_required(request_model, context):
 
 
 @pytest.mark.parametrize("scenario", [
-    "emergency_included", "bed_shortage", "resource_check", "staff_shortage", "unsupported",
+    "emergency_included", "bed_shortage", "resource_check", "staff_shortage", "patient_flow_alert",
 ])
 def test_irrelevant_inventory_context(scenario):
     app, request = build_scenario(scenario)

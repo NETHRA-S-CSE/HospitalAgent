@@ -13,6 +13,11 @@ from agents.demo_emergency_node import (
 from agents.demo_inventory_node import build_demo_inventory_agent
 from agents.demo_staff_node import build_demo_bed_agent, build_demo_staff_agent
 from agents.orchestrator import HospitalOrchestrator
+from agents.patient_flow_agent import PatientFlowAgent
+from agents.tools.mock_patient_flow_provider import (
+    DEMO_POLICY, MockPatientFlowProvider, MockWaitingTimeProvider,
+)
+from agents.tools.patient_flow_resource_adapter import PatientFlowResourceAdapter, WaitingTimeAdapter
 from agents.tools.mock_provider import MockResourceProvider
 
 
@@ -26,7 +31,7 @@ EVENTS = {
     "infeasible": EventType.STAFF_SHORTAGE,
     "groq_failure": EventType.BED_SHORTAGE,
     "inventory_alert": EventType.INVENTORY_ALERT,
-    "unsupported": EventType.PATIENT_FLOW_ALERT,
+    "patient_flow_alert": EventType.PATIENT_FLOW_ALERT,
 }
 EMERGENCIES = {
     "emergency_included": "included",
@@ -62,6 +67,9 @@ def build_scenario(scenario: str) -> tuple[HospitalOrchestrator, OrchestratorReq
                 description="Synthetic central workflow exercise.",
                 forecast_hours=6,
             ),
+            patient_flow_context=(
+                {"policy": DEMO_POLICY, "window_hours": 6} if scenario == "patient_flow_alert" else None
+            ),
             inventory_context={"forecast_days": 3} if scenario == "inventory_alert" else None,
             shift=StaffShift.DAY if event_type in (
                 EventType.RESOURCE_CHECK, EventType.STAFF_SHORTAGE
@@ -78,6 +86,9 @@ def build_scenario(scenario: str) -> tuple[HospitalOrchestrator, OrchestratorReq
 
     return HospitalOrchestrator(
         bed_agent=bed, staff_agent=staff, emergency_agent=emergency,
+        patient_flow_agent=PatientFlowAgent(
+            PatientFlowResourceAdapter(MockPatientFlowProvider()), WaitingTimeAdapter(MockWaitingTimeProvider()),
+        ) if scenario == "patient_flow_alert" else None,
         inventory_agent=build_demo_inventory_agent() if scenario == "inventory_alert" else None,
     ), request
 
@@ -99,6 +110,8 @@ def summary(scenario: str, result: OrchestratorResult) -> dict:
         "disposition": result.disposition,
         "status": result.status,
         "shortages": result.shortages.model_dump(mode="json"),
+        **({"patient_flow": result.agent_results[0].assessment.model_dump(mode="json")}
+           if result.event.event_type == EventType.PATIENT_FLOW_ALERT else {}),
         "outcomes": {agent.agent_name: agent.outcome for agent in result.agent_results},
         "optional_reasoning_failed": result.optional_reasoning_failed,
         "findings": len(result.findings),
