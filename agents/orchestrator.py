@@ -164,3 +164,10 @@ class HospitalOrchestrator:
         )
         _require_live_flow(result)
         return result
+
+    @staticmethod
+    def negotiate(analysis: OrchestratorResult, context, provider):
+        """Explicit post-analysis coordination. Never changes the completed workflow."""
+        from agents.negotiation import Negotiator
+
+        return Negotiator(provider).run(analysis, context)
