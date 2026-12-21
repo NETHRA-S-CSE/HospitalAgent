@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, HeartPulse, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { NAV_ITEMS, type NavItem } from "@/components/layout/navigation";
 import { Button } from "@/components/ui/button";
+import { useHospitalOverview } from "@/hooks/useHospitalOverview";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/uiStore";
 
@@ -18,11 +19,13 @@ function NavGroup({
   title,
   items,
   collapsed,
+  pendingApprovals,
   onNavigate,
 }: {
   title: string;
   items: NavItem[];
   collapsed: boolean;
+  pendingApprovals: number;
   onNavigate?: () => void;
 }) {
   return (
@@ -36,6 +39,7 @@ function NavGroup({
         const Icon = item.icon;
         const isMockFixture = item.milestoneHint.includes("Mock");
         const isLiveApi = item.milestoneHint.startsWith("Active") && !isMockFixture;
+        const showPendingBadge = item.path === "/approvals" && pendingApprovals > 0;
         return (
           <NavLink
             key={item.path}
@@ -43,7 +47,13 @@ function NavGroup({
             end={item.path === "/"}
             onClick={onNavigate}
             aria-label={item.title}
-            title={collapsed ? item.title : undefined}
+            title={
+              collapsed
+                ? showPendingBadge
+                  ? `${item.title} (${pendingApprovals} pending)`
+                  : item.title
+                : undefined
+            }
             className={({ isActive }) =>
               cn(
                 "group flex items-center justify-between gap-2 rounded-xl px-2.5 py-2.5 text-sm font-medium transition-all",
@@ -58,19 +68,27 @@ function NavGroup({
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="leading-snug">{item.title}</span>}
             </span>
-            {!collapsed && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "h-1.5 w-1.5 shrink-0 rounded-full",
-                  isLiveApi
-                    ? "bg-emerald-400"
-                    : isMockFixture
-                      ? "bg-amber-400/90"
-                      : "bg-slate-500/70"
-                )}
-              />
-            )}
+            {!collapsed &&
+              (showPendingBadge ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-slate-950 tabular-nums"
+                >
+                  {pendingApprovals}
+                </span>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-1.5 w-1.5 shrink-0 rounded-full",
+                    isLiveApi
+                      ? "bg-emerald-400"
+                      : isMockFixture
+                        ? "bg-amber-400/90"
+                        : "bg-slate-500/70"
+                  )}
+                />
+              ))}
           </NavLink>
         );
       })}
@@ -85,6 +103,8 @@ function SidebarLinks({
   collapsed: boolean;
   onNavigate?: () => void;
 }) {
+  const { overviewQuery } = useHospitalOverview();
+  const pendingApprovals = overviewQuery.data?.pending_approvals ?? 0;
   const operationsItems = NAV_ITEMS.filter((item) => OPERATIONS_PATHS.has(item.path));
   const intelligenceItems = NAV_ITEMS.filter((item) => !OPERATIONS_PATHS.has(item.path));
 
@@ -94,12 +114,14 @@ function SidebarLinks({
         title="Hospital Operations"
         items={operationsItems}
         collapsed={collapsed}
+        pendingApprovals={pendingApprovals}
         onNavigate={onNavigate}
       />
       <NavGroup
         title="AI & Governance"
         items={intelligenceItems}
         collapsed={collapsed}
+        pendingApprovals={pendingApprovals}
         onNavigate={onNavigate}
       />
     </nav>

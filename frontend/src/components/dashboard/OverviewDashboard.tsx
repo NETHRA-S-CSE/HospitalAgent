@@ -208,7 +208,7 @@ export function OverviewDashboard() {
                   <Bot className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p className="mt-1.5 text-xs text-slate-600">
-                  Analyze ER/ICU surges with BedAgent &amp; StaffAgent (LangGraph + Groq).
+                  Coordinate all 6 LangGraph agents, Groq reasoning &amp; ChromaDB Policy RAG.
                 </p>
               </Link>
 
@@ -267,10 +267,17 @@ export function OverviewDashboard() {
                     }}
                   />
                 </div>
-                <p className="mt-2 text-xs font-medium text-slate-800">
-                  {overviewQuery.data.bed_occupancy_rate_pct}% occupied (UI warning at{" "}
-                  {warningThreshold}% · Focus: {departmentFocus})
-                </p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <p className="font-medium text-slate-800">
+                    {overviewQuery.data.bed_occupancy_rate_pct}% occupied (UI warning at{" "}
+                    {warningThreshold}% · Focus: {departmentFocus})
+                  </p>
+                  {overviewQuery.data.bed_occupancy_rate_pct >= warningThreshold && (
+                    <Link to="/agents" className="font-semibold text-amber-800 hover:underline">
+                      Run Agent →
+                    </Link>
+                  )}
+                </div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Supply Alerts</p>
@@ -282,12 +289,25 @@ export function OverviewDashboard() {
                   <span className="font-medium text-slate-700">
                     {overviewQuery.data.low_stock_inventory_count} at/below threshold
                   </span>
-                  <Link to="/inventory" className="font-semibold text-blue-700 hover:underline">
-                    View →
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    {overviewQuery.data.low_stock_inventory_count > 0 && (
+                      <Link to="/analytics" className="font-semibold text-slate-600 hover:underline">
+                        Forecast →
+                      </Link>
+                    )}
+                    <Link to="/inventory" className="font-semibold text-blue-700 hover:underline">
+                      View →
+                    </Link>
+                  </div>
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+              <div
+                className={`rounded-xl border p-4 ${
+                  overviewQuery.data.pending_approvals > 0
+                    ? "border-amber-300 bg-amber-50/50"
+                    : "border-slate-200/80 bg-slate-50/70"
+                }`}
+              >
                 <p className="text-xs font-medium text-slate-500">Human-in-the-Loop</p>
                 <p className="mt-2 text-lg font-bold text-slate-900 tabular-nums">
                   {overviewQuery.data.pending_approvals} pending

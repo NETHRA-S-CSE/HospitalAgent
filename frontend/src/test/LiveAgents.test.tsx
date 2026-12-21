@@ -39,6 +39,7 @@ const ANALYZE_RESPONSE = {
   event_id: "evt-stage7-01",
   department_code: "ER",
   agent_scope: "both",
+  disposition: "further_planning_required",
   runs: [
     {
       id: 1,
@@ -82,6 +83,18 @@ const ANALYZE_RESPONSE = {
   ],
   staged_approval_ids: [42],
   deferred_modules: ["orchestrator"],
+  policy_explanation: {
+    workflow_id: "evt-stage7-01",
+    reasoning: "grounded_policy_citations",
+    encoder_mode: "minilm_local",
+    results: [
+      {
+        request: { domain: "bed", department: "ER" },
+        outcome: "retrieved",
+        evidence: [{ citation: "bed.md#Bed Transfer & Surge Policy", distance: 0.21 }],
+      },
+    ],
+  },
   groq_configured: false,
   synthetic_only: true,
   executable: false,
@@ -174,6 +187,9 @@ describe("Stage 7 Live Member 1 Agent Integration", () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByText(/Staged Approval #42 \(Non-Executable\)/i)).toBeInTheDocument();
+    expect(screen.getByTestId("policy-rag-citations")).toHaveTextContent(
+      /bed\.md#Bed Transfer & Surge Policy/i
+    );
     expect(
       screen.getByText(/OR-Tools staged feasible proposal requiring human approval/i)
     ).toBeInTheDocument();

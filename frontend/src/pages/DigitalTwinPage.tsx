@@ -88,11 +88,11 @@ export function DigitalTwinPage() {
 
       <LiveSimulationPanel />
 
-      <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+      <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              Section 2 · Offline Client-Side Curve Preview (Quick Sketch)
+              Quick What-If Curve Sketch (Offline Client Preview)
             </h2>
             <p className="text-xs text-slate-500">
               Instant offline formula preview without waiting on SimPy. Use the Async SimPy Engine

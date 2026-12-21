@@ -28,7 +28,7 @@ export const NAV_ITEMS: NavItem[] = [
     shortTitle: "Command",
     description:
       "Hospital KPIs, live resource availability, synthetic prototype warnings, and architecture overview.",
-    milestoneHint: "Milestone 5 (Active)",
+    milestoneHint: "Active — Command Center",
     icon: LayoutDashboard,
   },
   {
@@ -36,7 +36,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Bed Management",
     shortTitle: "Beds",
     description: "Bed capacity, live occupancy tracking, and short-term ward demand forecasts.",
-    milestoneHint: "Active — Read-Only",
+    milestoneHint: "Active — Booking Requests",
     icon: BedDouble,
   },
   {
@@ -76,8 +76,8 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Agent Activity Monitor",
     shortTitle: "Agents",
     description:
-      "Live Bed & Staff LangGraph agent execution alongside conceptual multi-agent workflow overview.",
-    milestoneHint: "Active — Bed/Staff Live",
+      "Live LangGraph HospitalOrchestrator across all 6 agents, Policy RAG citations, and trace viewer.",
+    milestoneHint: "Active — 6 Agents + RAG",
     icon: Bot,
   },
   {

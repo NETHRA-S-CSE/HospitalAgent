@@ -113,29 +113,72 @@ export interface LiveAgentActivityResponse {
   synthetic_only: true;
 }
 
+export interface PolicyRagEvidenceItem {
+  citation?: string;
+  distance?: number;
+  chunk?: {
+    source?: string;
+    section?: string;
+    text?: string;
+  };
+}
+
+export interface PolicyRagResultItem {
+  request?: {
+    domain?: string;
+    department?: string;
+  };
+  outcome?: string;
+  evidence?: PolicyRagEvidenceItem[];
+}
+
+export interface PolicyExplanationPayload {
+  workflow_id?: string;
+  analysis_disposition?: string;
+  interpretation?: string;
+  reasoning?: string;
+  encoder_mode?: string;
+  results?: PolicyRagResultItem[];
+}
+
 export interface LiveAgentAnalyzeRequest {
   department_code: string;
-  agent_scope: "bed_agent" | "staff_agent" | "both";
+  agent_scope:
+    | "bed_agent"
+    | "staff_agent"
+    | "both"
+    | "orchestrator"
+    | "emergency_agent"
+    | "inventory_agent"
+    | "equipment_agent"
+    | "patient_flow_agent";
   event_type:
     | "resource_check"
     | "bed_shortage"
     | "staff_shortage"
     | "emergency_surge"
+    | "inventory_alert"
+    | "equipment_alert"
     | "patient_flow_alert";
   shift: "day" | "evening" | "night";
   forecast_hours: number;
   description: string;
   use_groq_reasoning: boolean;
+  include_policy_rag?: boolean;
+  inventory_forecast_days?: 1 | 3 | 7;
+  expected_arrivals?: number;
   policy_source: "synthetic_test_policy" | "caller_approved_policy";
 }
 
 export interface LiveAgentAnalyzeResponse {
   event_id: string;
   department_code: string;
-  agent_scope: "bed_agent" | "staff_agent" | "both";
+  agent_scope: LiveAgentAnalyzeRequest["agent_scope"];
+  disposition?: string | null;
   runs: LiveAgentRunItem[];
   staged_approval_ids: number[];
   deferred_modules: string[];
+  policy_explanation?: PolicyExplanationPayload | null;
   groq_configured: boolean;
   synthetic_only: true;
   executable: false;

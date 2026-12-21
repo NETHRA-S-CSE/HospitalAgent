@@ -16,6 +16,11 @@ jobs:
   backend-tests:
     name: Backend, Intelligence & Agents Pytest
     runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

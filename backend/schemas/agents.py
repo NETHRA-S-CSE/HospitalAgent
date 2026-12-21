@@ -8,7 +8,16 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-AgentScope = Literal["bed_agent", "staff_agent", "both"]
+AgentScope = Literal[
+    "bed_agent",
+    "staff_agent",
+    "both",
+    "orchestrator",
+    "emergency_agent",
+    "inventory_agent",
+    "equipment_agent",
+    "patient_flow_agent",
+]
 AgentImplementationStatus = Literal[
     "implemented",
     "implemented_deterministic",
@@ -19,6 +28,8 @@ AgentEventTypeLiteral = Literal[
     "bed_shortage",
     "staff_shortage",
     "emergency_surge",
+    "inventory_alert",
+    "equipment_alert",
     "patient_flow_alert",
 ]
 StaffShiftLiteral = Literal["day", "evening", "night"]
@@ -77,6 +88,9 @@ class AgentAnalyzeRequest(BaseModel):
         max_length=500,
     )
     use_groq_reasoning: bool = False
+    include_policy_rag: bool = True
+    inventory_forecast_days: Literal[1, 3, 7] = 3
+    expected_arrivals: int = Field(default=6, ge=0, le=500)
     policy_source: Literal["synthetic_test_policy", "caller_approved_policy"] = (
         "synthetic_test_policy"
     )
@@ -97,9 +111,11 @@ class AgentAnalyzeResponse(BaseModel):
     event_id: str
     department_code: str
     agent_scope: AgentScope
+    disposition: str | None = None
     runs: list[AgentRunItem]
     staged_approval_ids: list[int] = Field(default_factory=list)
     deferred_modules: list[str] = Field(default_factory=list)
+    policy_explanation: dict[str, Any] | None = None
     groq_configured: bool
     synthetic_only: Literal[True] = True
     executable: Literal[False] = False

@@ -114,11 +114,11 @@ export function EmergencyResponsePage() {
       )}
 
       {!isLoading && !error && activeScenario && (
-        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+        <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Section 2 · Offline Surge Scenario Reference Presets
+                Reference Drills · Offline Surge Scenario Presets
               </h2>
               <p className="text-xs text-slate-500">
                 Static tabletop drills for surge training only. Use the OR-Tools runner above for

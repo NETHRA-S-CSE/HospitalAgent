@@ -115,11 +115,11 @@ export function AppHeader() {
           </span>
 
           <span
-            title="Live BedAgent & StaffAgent run via LangGraph + Groq; 4 planned agents remain conceptual"
+            title="HospitalOrchestrator, all 6 LangGraph agents, and ChromaDB Policy RAG are connected"
             className="inline-flex items-center gap-1.5 px-2.5 py-1 text-slate-600"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-            <span>Agents: Bed/Staff live · 4 conceptual</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span>Agents: 6/6 live · Orchestrator</span>
           </span>
         </div>
 

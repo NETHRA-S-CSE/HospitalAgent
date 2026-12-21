@@ -53,6 +53,8 @@ export function PerformanceAnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <LiveForecastPanel domain="beds" />
         <LiveForecastPanel domain="admissions" />
+        <LiveForecastPanel domain="staff" />
+        <LiveForecastPanel domain="inventory" />
       </div>
 
       {isLoading && <LoadingState label="Loading analytics fixtures" count={4} />}
@@ -61,14 +63,14 @@ export function PerformanceAnalyticsPage() {
       )}
 
       {!isLoading && !error && data && (
-        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+        <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Section 2 · Static Historical Evaluation Benchmarks (Reference)
+                Reference Benchmarks · Static Historical Evaluation
               </h2>
               <p className="text-xs text-slate-500">
-                Baseline reference charts alongside the live XGBoost forecasting panels above.
+                Baseline evaluation benchmarks alongside the four live XGBoost forecasting panels above.
               </p>
             </div>
             <StatusBadge status="coming_soon" label="Secondary · Static Benchmarks" />

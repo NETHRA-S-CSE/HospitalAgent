@@ -168,7 +168,7 @@ describe("WebSocket Real-Time Updates", () => {
       expect(screen.getByText("8 / 15")).toBeInTheDocument();
       expect(screen.getByText("API: healthy")).toBeInTheDocument();
       expect(screen.getByText("WS: connected")).toBeInTheDocument();
-      expect(screen.getByText("Agents: Bed/Staff live · 4 conceptual")).toBeInTheDocument();
+      expect(screen.getByText("Agents: 6/6 live · Orchestrator")).toBeInTheDocument();
     });
 
     expect(socket.sentMessages).toContain(JSON.stringify({ type: "auth", token: "test-jwt-token" }));

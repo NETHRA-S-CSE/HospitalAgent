@@ -28,16 +28,17 @@ Hospitals frequently face simultaneous bottlenecks across bed capacity, staff wo
 
 ---
 
-## 4. Features
+## 4. Features & End-to-End Capabilities
 
 ### Currently Implemented (Milestones 1–14)
-- FastAPI backend entry point (`backend/main.py`) with `GET /`, `GET /health`, Supabase JWT authentication & RBAC, and automatic Swagger UI (`/docs`).
-- PostgreSQL SQLAlchemy operational + integration models (`backend/database/models.py`, `backend/database/integration_models.py`) and Alembic migrations (`alembic.ini`).
-- Live snapshot builder, policy provenance service (`synthetic_test_policy` vs `caller_approved_policy`), Member 2 XGBoost forecasting routes (`/api/v1/forecasts/*`), Member 2 OR-Tools CP-SAT optimization (`/api/v1/optimization/run`), Member 1 ready LangGraph agents (`/api/v1/agents/*` for `BedAgent` & `StaffAgent`, explicitly distinguishing deferred 0-byte placeholders), and async SimPy Digital Twin simulation (`/api/v1/simulations/*`).
-- Atomic Stage 6 single- and multi-resource revalidation & execution (`/api/v1/approvals/{id}/decision`) with row-level locking, duplicate conflict detection (`409`), WebSocket broadcasts (`/ws/operations`), and immutable PostgreSQL audit logging.
-- React + Vite + TypeScript + Tailwind CSS frontend with Supabase Auth landing/login, RBAC UI gating, resource dashboards, live forecast/optimization/agent/simulation panels, and Approval Center.
-- Automated Pytest (`tests/test_backend/`), Vitest (`frontend/src/test/`), Docker (`Dockerfile`, `docker-compose.yml`), Render/Vercel configs (`render.yaml`, `frontend/vercel.json`), and GitHub Actions CI (`.github/workflows/ci.yml`).
-- Detailed documentation in `docs/backend_api_guide.md`, `docs/frontend_guide.md`, and `docs/deployment_guide.md`.
+- **Public Overview & Role-Gated Auth (`/`, `/login`):** Clean product landing page paired with Supabase Auth sign-in/registration, server-verified JWT tokens, and FastAPI role-based access control (`viewer`, `coordinator`, `operations_manager`, `admin`).
+- **Operational Command Center & Resource Consoles (`/dashboard`, `/beds`, `/staff`, `/inventory`, `/equipment`):** Real-time hospital capacity monitoring backed by PostgreSQL SQLAlchemy operational and integration models (`backend/database/models.py`, `backend/database/integration_models.py`), Alembic migrations, and WebSocket live updates (`/ws/operations`).
+- **Demand Forecasting (`/analytics`):** Live integration with Member 2's XGBoost forecasting pipelines (`/api/v1/forecasts/beds`, `/admissions`, `/staff`, `/inventory`) validated against normalized UTC history windows.
+- **Constrained Optimization (`/emergency`):** Integrates Member 2's Google OR-Tools CP-SAT multi-resource optimizer (`/api/v1/optimization/run`) with explicit snapshot freshness checks and policy provenance (`synthetic_test_policy` vs. `caller_approved_policy`)—staging recommendations without mutating live resources.
+- **Multi-Agent Reasoning (`/agents`):** Connects Member 1's ready LangGraph agents (`BedAgent`, `StaffAgent`) using Groq LLM reasoning and deterministic fallbacks (`/api/v1/agents/*`), alongside an interactive workflow diagram and transparent capability status distinguishing live modules from deferred placeholders (`orchestrator`, `emergency`, `equipment`, `inventory`, `patient_flow`, `policy_rag`).
+- **Async Digital Twin Simulation (`/digital-twin`):** Background SimPy discrete-event scenario execution (`POST /api/v1/simulations/run` returning HTTP `202` + job polling) for non-destructive surge testing.
+- **Human-in-the-Loop Approval Center & Audit Trail (`/approvals`):** Authorized `operations_manager` and `admin` review queue (`/api/v1/approvals/{id}/decision`) with fresh-state revalidation, row-level locking, duplicate/stale conflict protection (`409 Conflict`), and immutable audit logging.
+- **Testing, CI & Free-Tier Deployment:** Automated Pytest (`tests/test_backend/`), Vitest + TypeScript checks (`frontend/src/test/`), Docker (`Dockerfile`, `docker-compose.yml`), Render/Vercel configs (`render.yaml`, `frontend/vercel.json`), GitHub Actions CI (`.github/workflows/ci.yml`), and guides in `docs/backend_api_guide.md`, `docs/frontend_guide.md`, and `docs/deployment_guide.md`.
 
 ---
 
@@ -91,28 +92,39 @@ Local Python forecasting, optimization and simulation tools
 
 ```text
 HospitalAgent/
-├── frontend/
-│   └── src/
-│       ├── pages/
-│       ├── components/
-│       ├── services/
-│       └── dashboard/
-├── backend/
+├── frontend/               # Member 3 — React + Vite + TypeScript UI
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── store/
+│   │   ├── types/
+│   │   └── test/
+│   ├── .env.example
+│   └── vercel.json
+├── backend/                # Member 3 — FastAPI APIs, Auth, Approvals & Adapters
 │   ├── main.py
 │   ├── config.py
+│   ├── auth/
 │   ├── routes/
 │   ├── database/
 │   ├── schemas/
 │   └── services/
-├── agents/                 # Member 1 (planned)
-├── intelligence/           # Member 2 (planned)
-├── datasets/               # Member 2 (planned)
+├── agents/                 # Member 1 — LangGraph agents (BedAgent & StaffAgent live; remaining placeholders deferred)
+├── intelligence/           # Member 2 — XGBoost forecasting, OR-Tools optimization & SimPy simulation
+├── datasets/               # Member 2 — Synthetic datasets
 ├── contracts/              # Shared API & schema contracts
 ├── tests/
 │   ├── test_agents/        # Member 1
 │   ├── test_intelligence/  # Member 2
 │   └── test_backend/       # Member 3
 ├── docs/
+├── .github/workflows/ci.yml
+├── alembic.ini
+├── Dockerfile
+├── docker-compose.yml
+├── render.yaml
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -126,7 +138,7 @@ HospitalAgent/
 ### Agreed Branches
 - `main` — stable integrated project
 - `feature/agents` — Member 1
-- `feature/intelligence` — Member 2
+- `feature/intelligence-member2` (and `feature/intelligence`) — Member 2
 - `feature/fullstack` — Member 3
 
 ### Collaboration Rules
@@ -168,10 +180,16 @@ cd ..
 
 ## 11. Backend & Frontend Startup Instructions
 
-Start the backend from the repository root (with `.venv` activated):
+Start the backend from the repository root (with `.venv` activated and PostgreSQL running):
 
 ```bash
-uvicorn backend.main:app --reload
+# Apply database migrations and load synthetic baseline + history data
+alembic upgrade head
+python -m backend.database.seed
+python -m backend.database.seed_integration
+
+# Start FastAPI (limit native OpenMP/BLAS/tokenizer threads for ML + RAG stability)
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false uvicorn backend.main:app --reload
 ```
 
 Once running, verify:
@@ -186,24 +204,28 @@ cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173` (or `http://127.0.0.1:5173`) to view the initial HospitalAgent Operations Overview dashboard. Press `Ctrl + C` in each terminal to stop the servers.
+Open `http://127.0.0.1:5173` (or `http://localhost:5173`) to view the **HospitalAgent Landing Page**, sign in at `/login`, and access the Operations Console at `/dashboard`. Press `Ctrl + C` in each terminal to stop the servers.
 
 ---
 
 ## 12. Testing Instructions
 
-Run the backend test suite using Pytest from the repository root:
+Run the backend and integration test suites using Pytest from the repository root:
 
 ```bash
 source .venv/bin/activate
-python -m pytest tests/test_backend -v
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false python -m pytest tests/test_backend -v
+# Optional (when Member 1 and Member 2 directories are present locally):
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false python -m pytest tests/test_agents tests/test_backend -q
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false python -m pytest tests/test_intelligence -q
 ```
 
-Run the frontend test suite and production build check from `frontend/`:
+Run the frontend test suite, TypeScript check, and production build from `frontend/`:
 
 ```bash
 cd frontend
 npm test
+npm run typecheck
 npm run build
 ```
 
@@ -211,12 +233,13 @@ npm run build
 
 ## 13. Environment Configuration
 
-1. Copy the template file to create your local `.env` file:
+1. Copy both template files to create your local configuration files:
    ```bash
    cp .env.example .env
+   cp frontend/.env.example frontend/.env
    ```
-2. Update values in `.env` as future milestones are enabled (database, Supabase Auth, Groq API key).
-3. `.env` and `.env.*` (except `.env.example`) are excluded in `.gitignore`. Never commit secrets or API keys.
+2. Update values in `.env` (PostgreSQL `DATABASE_URL`, `SUPABASE_URL`, `ADMIN_BOOTSTRAP_EMAILS`, `GROQ_API_KEY`, `GROQ_MODEL`) and `frontend/.env` (`VITE_API_BASE_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`).
+3. `.env` and `.env.*` (except `.env.example`) are excluded in `.gitignore`. Never commit secrets, database passwords, or API keys.
 
 ---
 

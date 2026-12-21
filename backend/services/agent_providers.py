@@ -17,6 +17,13 @@ from agents.core.exceptions import (
     ProviderUnavailableError,
 )
 from agents.core.forecast_models import BedForecastRequest, BedForecastResult
+from agents.core.inventory_forecast_models import HistoryProvenance, InventoryForecast
+from agents.core.inventory_models import (
+    CATALOG as INVENTORY_CATALOG,
+    InventoryItem as AgentInventoryItem,
+    InventorySnapshot,
+)
+from agents.core.patient_flow_models import CapacityEvidence, FlowObservation
 from agents.core.planning_models import (
     OptimizationRequest as AgentBedOptimizationRequest,
     OptimizationResult as AgentBedOptimizationResult,
@@ -33,9 +40,18 @@ from agents.core.staff_optimization_models import (
 )
 from agents.tools.optimization_adapter import InvalidOptimizationResponse
 from agents.tools.staff_optimization_adapter import InvalidStaffOptimizationResponse
-from backend.database.integration_models import DepartmentExtension
-from backend.database.models import Bed, Department, StaffMember
-from backend.services.forecast_service import generate_bed_forecast, generate_staff_forecast
+from backend.database.integration_models import (
+    BedOccupancyHistory,
+    DepartmentExtension,
+    EquipmentExtension,
+    InventoryConsumptionHistory,
+)
+from backend.database.models import Bed, Department, EquipmentItem, InventoryItem, StaffMember
+from backend.services.forecast_service import (
+    generate_bed_forecast,
+    generate_inventory_forecast,
+    generate_staff_forecast,
+)
 from backend.services.policy_service import resolve_optimization_policy, resolve_staffing_policy
 from backend.services.snapshot_builder_service import build_operational_snapshot
 from intelligence.forecasting.bed_forecast import (
@@ -43,6 +59,11 @@ from intelligence.forecasting.bed_forecast import (
     InvalidDepartmentError,
     InvalidOperationalInputError,
     UnsupportedHorizonError,
+)
+from intelligence.forecasting.inventory_forecast import (
+    InvalidInventoryPolicyError,
+    InvalidInventoryUnitError,
+    InvalidSKUError,
 )
 from intelligence.forecasting.staff_forecast import SUPPORTED_ROLES, UnsupportedRoleError
 from intelligence.optimization.resource_optimizer import optimize_hospital_resources
@@ -497,3 +518,267 @@ class IntelligenceStaffOptimizationProvider:
             generated_at=datetime.now(timezone.utc),
         )
         return result.model_dump(mode="json")
+
+
+_ASSET_PREFIX_TO_CATEGORY = {
+    "VENT": "ventilator",
+    "MON": "patient_monitor",
+    "INF": "infusion_pump",
+    "WCH": "wheelchair",
+}
+
+
+class PostgresEquipmentResourceProvider:
+    """Implements Member 1 EquipmentResourceProvider using live PostgreSQL equipment."""
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    @property
+    def data_source(self) -> DataSource:
+        return DataSource.BACKEND
+
+    def list_equipment(self, department_code: str) -> list[dict]:
+        code = department_code.strip().upper()
+        dept = self.db.scalar(select(Department).where(Department.code == code))
+        if dept is None:
+            raise InvalidResourceDataError(f"Unknown department_code '{code}'.")
+
+        items = list(
+            self.db.scalars(
+                select(EquipmentItem)
+                .where(EquipmentItem.department_id == dept.id)
+                .order_by(EquipmentItem.asset_tag.asc())
+            ).all()
+        )
+        if not items:
+            return []
+
+        ext_by_id = {
+            ext.equipment_id: ext
+            for ext in self.db.scalars(
+                select(EquipmentExtension).where(
+                    EquipmentExtension.equipment_id.in_([item.id for item in items])
+                )
+            ).all()
+        }
+        now_utc = datetime.now(timezone.utc)
+        records: list[dict[str, Any]] = []
+        for item in items:
+            ext = ext_by_id.get(item.id)
+            prefix = item.asset_tag.split("-")[1] if "-" in item.asset_tag else ""
+            category = (
+                ext.equipment_type.strip().lower()
+                if ext is not None and ext.equipment_type
+                else _ASSET_PREFIX_TO_CATEGORY.get(prefix, "unknown")
+            )
+            updated_utc = min(_to_aware_utc(item.updated_at), now_utc)
+            records.append(
+                {
+                    "asset_tag": item.asset_tag,
+                    "name": item.name,
+                    "department_code": code,
+                    "category": category,
+                    "status": item.status.strip().lower(),
+                    "utilization_pct": float(item.utilization_pct),
+                    "updated_at": updated_utc,
+                }
+            )
+        return records
+
+
+class PostgresInventoryResourceProvider:
+    """Implements Member 1 InventoryResourceProvider using live PostgreSQL inventory_items."""
+
+    def __init__(self, db: Session, *, treat_ledger_read_as_current: bool = True):
+        self.db = db
+        self.treat_ledger_read_as_current = treat_ledger_read_as_current
+
+    @property
+    def data_source(self) -> DataSource:
+        return DataSource.BACKEND
+
+    def get_snapshot(self) -> dict:
+        now_utc = datetime.now(timezone.utc)
+        rows = list(self.db.scalars(select(InventoryItem).order_by(InventoryItem.id.asc())).all())
+        mapped_items: list[AgentInventoryItem] = []
+        for row in rows:
+            sku_norm = row.sku.strip().upper()
+            if sku_norm not in INVENTORY_CATALOG:
+                continue
+            item_ts = now_utc if self.treat_ledger_read_as_current else _to_aware_utc(row.updated_at)
+            mapped_items.append(
+                AgentInventoryItem(
+                    id=int(row.id),
+                    sku=sku_norm,
+                    name=row.name,
+                    category=row.category.strip().lower(),  # type: ignore[arg-type]
+                    quantity=int(row.quantity),
+                    reorder_threshold=int(row.reorder_threshold),
+                    unit=row.unit.strip().lower(),  # type: ignore[arg-type]
+                    updated_at=item_ts,
+                )
+            )
+        snapshot = InventorySnapshot(
+            snapshot_id=f"inv-snap-{uuid4().hex[:12]}",
+            scope="hospital_wide",
+            items=tuple(mapped_items),
+            captured_at=now_utc,
+            data_source=self.data_source,
+            synthetic_only=True,
+        )
+        return snapshot.model_dump(mode="json")
+
+
+class IntelligenceInventoryForecastProvider:
+    """Implements Member 1 InventoryForecastProvider via Member 2 SKU consumption XGBoost."""
+
+    def __init__(self, db: Session, *, model_dir: Path | None = None):
+        self.db = db
+        self.model_dir = model_dir
+
+    @property
+    def data_source(self) -> DataSource:
+        return DataSource.INTELLIGENCE
+
+    def _shared_utc_history_days(self) -> tuple[Any, ...]:
+        cons_dates = {
+            d
+            for d in self.db.scalars(select(InventoryConsumptionHistory.date).distinct()).all()
+            if d is not None
+        }
+        occ_dates = {
+            _to_aware_utc(ts).date()
+            for ts in self.db.scalars(select(BedOccupancyHistory.timestamp)).all()
+            if ts is not None
+        }
+        common = sorted(cons_dates & occ_dates)
+        if len(common) < 31:
+            raise InvalidForecastError(
+                f"Insufficient overlapping inventory & bed UTC days ({len(common)} < 31)."
+            )
+        # Keep the longest contiguous trailing daily run (minimum 31 consecutive UTC calendar days).
+        trailing = [common[-1]]
+        for prev in reversed(common[:-1]):
+            if (trailing[-1] - prev).days == 1:
+                trailing.append(prev)
+            else:
+                break
+        trailing.reverse()
+        if len(trailing) < 31:
+            raise InvalidForecastError(
+                f"Inventory/occupancy history lacks 31 consecutive UTC days (got {len(trailing)})."
+            )
+        return tuple(trailing)
+
+    def forecast(self, snapshot: InventorySnapshot, forecast_days: int) -> list[dict]:
+        utc_days = self._shared_utc_history_days()
+        provenance = HistoryProvenance(
+            consumption_ref="postgres:inventory_consumption_history",
+            occupancy_ref="postgres:bed_occupancy_history",
+            utc_days=utc_days,
+        )
+        now_utc = datetime.now(timezone.utc)
+        forecasts: list[dict[str, Any]] = []
+        for item in snapshot.items:
+            try:
+                payload = generate_inventory_forecast(
+                    self.db,
+                    sku=item.sku,
+                    days=forecast_days,
+                    issue_timestamp=now_utc,
+                    model_dir=self.model_dir,
+                )
+            except (
+                InsufficientHistoryError,
+                InvalidSKUError,
+                InvalidInventoryPolicyError,
+                InvalidInventoryUnitError,
+                UnsupportedHorizonError,
+                InvalidOperationalInputError,
+            ) as exc:
+                raise InvalidForecastError(str(exc)) from exc
+            except FileNotFoundError as exc:
+                raise ProviderUnavailableError(str(exc)) from exc
+
+            predicted = max(0, int(round(float(payload["total_predicted_consumption"]))))
+            gen_ts = max(snapshot.captured_at, datetime.now(timezone.utc))
+            model_version = str(payload.get("model_version", "member2-inventory-xgb"))
+            forecast = InventoryForecast(
+                forecast_id=f"inv-fct-{item.sku.lower()}-{uuid4().hex[:8]}",
+                snapshot_id=snapshot.snapshot_id,
+                sku=item.sku,
+                unit=item.unit,
+                forecast_days=forecast_days,  # type: ignore[arg-type]
+                predicted_consumption=predicted,
+                data_source=self.data_source,
+                generated_at=gen_ts,
+                assumptions=(
+                    f"Member 2 XGBoost inventory consumption model ({model_version}).",
+                    "Hospital-wide pool forecast using synthetic history; no incoming shipments assumed.",
+                ),
+                history=provenance,
+            )
+            forecasts.append(forecast.model_dump(mode="json"))
+        return forecasts
+
+
+class PostgresPatientFlowProvider:
+    """Implements Member 1 PatientFlowProvider using factual PostgreSQL bed & occupancy counts.
+
+    Leaves unobserved clinical fields (observed_average_wait_minutes, transfer_delays, clearance)
+    explicitly None rather than fabricating clinical patient-flow metrics.
+    """
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    @property
+    def data_source(self) -> DataSource:
+        return DataSource.BACKEND
+
+    def observe(self, department_code: str) -> dict:
+        code = department_code.strip().upper()
+        dept = self.db.scalar(select(Department).where(Department.code == code))
+        if dept is None:
+            raise InvalidResourceDataError(f"Unknown department_code '{code}'.")
+
+        now_utc = datetime.now(timezone.utc)
+        beds = list(self.db.scalars(select(Bed).where(Bed.department_id == dept.id)).all())
+        available_beds = sum(1 for bed in beds if bed.status.strip().lower() == "available")
+
+        latest_occ = self.db.scalar(
+            select(BedOccupancyHistory)
+            .where(BedOccupancyHistory.department_code == code)
+            .order_by(BedOccupancyHistory.timestamp.desc())
+            .limit(1)
+        )
+        queue_count: int | None = None
+        waiting_for_admission: int | None = None
+        if latest_occ is not None:
+            queue_count = max(
+                0,
+                int(latest_occ.emergency_arrivals_count) + int(latest_occ.admissions_count),
+            )
+            waiting_for_admission = min(queue_count, max(0, int(latest_occ.unmet_bed_demand)))
+
+        obs = FlowObservation(
+            observation_id=f"flow-obs-{code}-{uuid4().hex[:8]}",
+            department_code=code,
+            observed_at=now_utc,
+            data_source=self.data_source,
+            unit="minutes",
+            queue_count=queue_count,
+            waiting_for_admission=waiting_for_admission,
+            observed_average_wait_minutes=None,
+            transfer_delays=None,
+            clearance=None,
+            capacity=CapacityEvidence(
+                evidence_id=f"flow-cap-{code}-{uuid4().hex[:8]}",
+                department_code=code,
+                observed_at=now_utc,
+                data_source=self.data_source,
+                available_beds=available_beds,
+            ),
+        )
+        return obs.model_dump(mode="json")

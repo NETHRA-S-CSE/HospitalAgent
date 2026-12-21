@@ -72,6 +72,7 @@ export function LiveAgentAnalysisPanel() {
         forecast_hours: forecastHours,
         description,
         use_groq_reasoning: useGroq,
+        include_policy_rag: true,
         policy_source: "synthetic_test_policy",
       });
       if (res.runs.length > 0) {
@@ -89,7 +90,7 @@ export function LiveAgentAnalysisPanel() {
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
               <Bot className="h-4 w-4 text-blue-800" aria-hidden="true" />
-              Live Agent Execution (BedAgent &amp; StaffAgent)
+              Live Multi-Agent Execution (Orchestrator &amp; 6 Agents)
             </CardTitle>
             <StatusBadge
               status={liveData?.groq_configured ? "healthy" : "prototype"}
@@ -97,8 +98,9 @@ export function LiveAgentAnalysisPanel() {
             />
           </div>
           <p className="mt-1 text-xs text-slate-500">
-            Runs LangGraph BedAgent &amp; StaffAgent using live hospital capacity, demand forecasts,
-            and optimization—staging proposals safely for human approval.
+            Runs LangGraph HospitalOrchestrator across all 6 agents with live capacity, ML demand
+            forecasts, OR-Tools optimization, and ChromaDB Policy RAG—staging proposals safely for
+            human approval.
           </p>
         </div>
         <Button
@@ -192,8 +194,13 @@ export function LiveAgentAnalysisPanel() {
                       className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-900"
                     >
                       <option value="both">Bed + Staff Agents</option>
+                      <option value="orchestrator">Hospital Orchestrator (Auto-Route)</option>
                       <option value="bed_agent">Bed Agent Only</option>
                       <option value="staff_agent">Staff Agent Only</option>
+                      <option value="emergency_agent">Emergency Agent</option>
+                      <option value="inventory_agent">Inventory Agent (SKU Pool)</option>
+                      <option value="equipment_agent">Equipment Agent</option>
+                      <option value="patient_flow_agent">Patient Flow Agent</option>
                     </select>
                   </label>
 
@@ -211,6 +218,8 @@ export function LiveAgentAnalysisPanel() {
                       <option value="emergency_surge">Emergency Surge</option>
                       <option value="bed_shortage">Bed Shortage</option>
                       <option value="staff_shortage">Staff Shortage</option>
+                      <option value="inventory_alert">Inventory Alert (3d Pool)</option>
+                      <option value="equipment_alert">Equipment Alert</option>
                       <option value="patient_flow_alert">Patient Flow Alert</option>
                     </select>
                   </label>
@@ -282,27 +291,72 @@ export function LiveAgentAnalysisPanel() {
                 )}
 
                 {analyzeMutation.data && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-950">
-                    <span>
-                      Completed event{" "}
-                      <span className="font-mono font-semibold">
-                        {analyzeMutation.data.event_id}
-                      </span>{" "}
-                      ({analyzeMutation.data.runs.length} agent run(s) recorded · staged safely without
-                      auto-execution).
-                    </span>
-                    {analyzeMutation.data.staged_approval_ids.length > 0 && (
-                      <Link
-                        to="/approvals"
-                        className="inline-flex items-center gap-1 font-semibold text-blue-800 hover:underline"
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-950">
+                      <span>
+                        Completed event{" "}
+                        <span className="font-mono font-semibold">
+                          {analyzeMutation.data.event_id}
+                        </span>{" "}
+                        ({analyzeMutation.data.runs.length} agent run(s) recorded
+                        {analyzeMutation.data.disposition
+                          ? ` · disposition: ${analyzeMutation.data.disposition}`
+                          : ""}
+                        · staged safely without auto-execution).
+                      </span>
+                      {analyzeMutation.data.staged_approval_ids.length > 0 && (
+                        <Link
+                          to="/approvals"
+                          className="inline-flex items-center gap-1 font-semibold text-blue-800 hover:underline"
+                        >
+                          Review{" "}
+                          {analyzeMutation.data.staged_approval_ids
+                            .map((id) => `Approval #${id}`)
+                            .join(", ")}{" "}
+                          in Approval Center
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+
+                    {analyzeMutation.data.policy_explanation && (
+                      <div
+                        data-testid="policy-rag-citations"
+                        className="rounded-lg border border-blue-200 bg-white px-3 py-2.5 text-xs text-slate-700"
                       >
-                        Review{" "}
-                        {analyzeMutation.data.staged_approval_ids
-                          .map((id) => `Approval #${id}`)
-                          .join(", ")}{" "}
-                        in Approval Center
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold text-blue-950">
+                            Policy RAG Grounded Citations
+                          </span>
+                          <span className="font-mono text-[11px] text-slate-500">
+                            {analyzeMutation.data.policy_explanation.reasoning ?? "retrieved"} ·{" "}
+                            {analyzeMutation.data.policy_explanation.encoder_mode ?? "minilm_local"}
+                          </span>
+                        </div>
+                        <ul className="mt-1.5 space-y-1">
+                          {(analyzeMutation.data.policy_explanation.results ?? []).map(
+                            (resItem, idx) => (
+                              <li key={idx} className="text-[11px] text-slate-600">
+                                <span className="font-semibold text-slate-800">
+                                  {resItem.request?.domain ?? "policy"}
+                                </span>
+                                :{" "}
+                                {resItem.evidence && resItem.evidence.length > 0
+                                  ? resItem.evidence
+                                      .map(
+                                        (ev) =>
+                                          ev.citation ||
+                                          ev.chunk?.section ||
+                                          ev.chunk?.source ||
+                                          "policy excerpt"
+                                      )
+                                      .join(" · ")
+                                  : resItem.outcome ?? "no_relevant_policy"}
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 )}

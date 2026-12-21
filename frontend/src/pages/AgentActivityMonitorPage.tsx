@@ -217,18 +217,18 @@ export function AgentActivityMonitorPage() {
   return (
     <div className="space-y-6">
       <NoticeBanner lead="SYNTHETIC OPERATIONAL DATA — HUMAN APPROVAL REQUIRED.">
-        BedAgent &amp; StaffAgent execute live via LangGraph + forecasting &amp; optimization below;
-        4 planned agent roles remain conceptual previews.
+        HospitalOrchestrator, all 6 specialized LangGraph agents, and ChromaDB Policy RAG are
+        connected below; proposals require human approval before execution.
       </NoticeBanner>
 
       <PageHeader
         title="Agent Activity Monitor"
-        description="Live Bed & Staff LangGraph execution and persisted trace viewer, plus conceptual 6-agent architecture."
+        description="Live LangGraph orchestrator across all 6 agents, Policy RAG citations, and persisted run traces."
         icon={Bot}
         badges={
           <>
-            <StatusBadge status="healthy" label="Bed & Staff Agents Live" />
-            <StatusBadge status="prototype" label="4 Conceptual Deferred" />
+            <StatusBadge status="healthy" label="6 Agents + Orchestrator Live" />
+            <StatusBadge status="prototype" label="Policy RAG Grounded" />
           </>
         }
         actions={
@@ -262,15 +262,15 @@ export function AgentActivityMonitorPage() {
       )}
 
       {!isLoading && !error && (agents.length > 0 || traces.length > 0) && (
-        <div className="space-y-6 border-t-2 border-dashed border-slate-200 pt-6">
+        <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Section 2 · Conceptual 6-Agent Multi-Agent Reference &amp; Mock Traces
+                Conceptual 6-Agent Architecture &amp; Simulated Trace Reference
               </h2>
               <p className="text-xs text-slate-500">
-                Visualizes the planned 6-agent architecture (including 4 deferred conceptual
-                roles). All live execution runs in the panel above.
+                Visualizes the full 6-agent design (including 4 deferred conceptual roles). All
+                live execution runs in the panel above.
               </p>
             </div>
             <StatusBadge status="coming_soon" label="Secondary · Offline Conceptual View" />

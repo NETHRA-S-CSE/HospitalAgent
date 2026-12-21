@@ -21,6 +21,7 @@ from backend.database.integration_models import (
     BedOccupancyHistory,
     DepartmentExtension,
     EquipmentExtension,
+    InventoryConsumptionHistory,
     StaffExtension,
     StaffShiftHistory,
 )
@@ -30,6 +31,7 @@ from backend.database.models import (
     Bed,
     Department,
     EquipmentItem,
+    InventoryItem,
     StaffMember,
 )
 from backend.database.seed import seed_database
@@ -199,18 +201,18 @@ def test_agent_activity_reports_explicit_capabilities_and_requires_auth(agent_cl
     assert body["recent_runs"] == []
 
     cap_map = {item["agent_key"]: item for item in body["capabilities"]}
-    assert cap_map["bed_agent"]["status"] == "implemented"
-    assert cap_map["staff_agent"]["status"] == "implemented"
     assert cap_map["emergency_capacity_assessor"]["status"] == "implemented_deterministic"
-    for deferred_key in (
+    for implemented_key in (
         "orchestrator",
+        "bed_agent",
+        "staff_agent",
         "emergency_agent",
         "equipment_agent",
         "inventory_agent",
         "patient_flow_agent",
         "policy_rag",
     ):
-        assert cap_map[deferred_key]["status"] == "deferred_placeholder"
+        assert cap_map[implemented_key]["status"] == "implemented"
 
 
 def test_analyze_agents_rbac_and_insufficient_history_handling(agent_client) -> None:
@@ -330,3 +332,146 @@ def test_analyze_agents_rejects_mismatched_scope_or_unknown_department(agent_cli
         },
     )
     assert mismatch.status_code == 422
+
+
+def _seed_inventory_history(session, *, days: int = 36, end_ts: datetime) -> None:
+    """Seed consecutive UTC daily inventory & bed history required by Member 2 SKU models."""
+    start_day = end_ts.date() - timedelta(days=days - 1)
+    depts = list(session.query(Department).order_by(Department.code.asc()).all())
+    items = list(session.query(InventoryItem).order_by(InventoryItem.id.asc()).all())
+    existing_occ = {
+        (c, (t.replace(tzinfo=timezone.utc) if t.tzinfo is None else t.astimezone(timezone.utc)))
+        for c, t in session.query(BedOccupancyHistory.department_code, BedOccupancyHistory.timestamp).all()
+    }
+    for d in depts:
+        for day_off in range(days):
+            ts = datetime.combine(start_day + timedelta(days=day_off), datetime.min.time(), tzinfo=timezone.utc)
+            if (d.code, ts) not in existing_occ:
+                session.add(
+                    BedOccupancyHistory(
+                        timestamp=ts,
+                        department_id=d.id,
+                        department_code=d.code,
+                        total_capacity=20,
+                        occupied_beds=15,
+                        available_beds=4,
+                        reserved_beds=1,
+                        maintenance_beds=0,
+                        occupancy_rate_pct=75.0,
+                        admissions_count=3,
+                        discharges_count=2,
+                        unmet_bed_demand=0,
+                        emergency_arrivals_count=2,
+                        is_weekend=ts.weekday() >= 5,
+                        surge_active=False,
+                        data_source="synthetic_dataset",
+                        is_synthetic=True,
+                    )
+                )
+    for day_off in range(days):
+        d_val = start_day + timedelta(days=day_off)
+        for item in items:
+            for d in depts:
+                session.add(
+                    InventoryConsumptionHistory(
+                        date=d_val,
+                        department_id=d.id,
+                        department_code=d.code,
+                        inventory_item_id=item.id,
+                        sku=item.sku,
+                        opening_stock=max(100, item.reorder_threshold * 3),
+                        quantity_consumed=8,
+                        restocked_quantity=20 if day_off % 7 == 0 else 0,
+                        closing_stock=max(20, item.quantity),
+                        unit=item.unit,
+                        reorder_triggered=item.quantity <= item.reorder_threshold,
+                        data_source="synthetic_dataset",
+                        is_synthetic=True,
+                    )
+                )
+    session.commit()
+
+
+def test_orchestrator_runs_emergency_equipment_inventory_flow_and_policy_rag(agent_client) -> None:
+    """HospitalOrchestrator executes newly completed agents and retrieves ChromaDB Policy RAG citations."""
+    client, TestingSession, current_role = agent_client
+    current_role["role"] = "coordinator"
+
+    now_utc = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    with TestingSession() as session:
+        er = session.query(Department).filter(Department.code == "ER").one()
+        _seed_congested_history(session, dept_code="ER", dept_id=er.id, end_ts=now_utc)
+        _seed_inventory_history(session, days=36, end_ts=now_utc)
+
+    # 1. Orchestrator + EmergencySurge + Policy RAG
+    emg_res = client.post(
+        "/api/v1/agents/analyze",
+        json={
+            "department_code": "ER",
+            "agent_scope": "orchestrator",
+            "event_type": "emergency_surge",
+            "shift": "day",
+            "forecast_hours": 24,
+            "expected_arrivals": 8,
+            "include_policy_rag": True,
+        },
+    )
+    assert emg_res.status_code == 200
+    emg_body = emg_res.json()
+    assert emg_body["executable"] is False
+    assert emg_body["deferred_modules"] == []
+    assert emg_body["disposition"] in {
+        "further_planning_required",
+        "no_action_needed",
+        "optimization_infeasible",
+        "insufficient_evidence",
+    }
+    assert len(emg_body["runs"]) == 1
+    assert emg_body["runs"][0]["agent_name"] == "emergency_agent"
+    assert emg_body["policy_explanation"] is not None
+    assert len(emg_body["policy_explanation"]["results"]) >= 1
+
+    # 2. Inventory Agent with M2 SKU XGBoost forecasts + Policy RAG
+    inv_res = client.post(
+        "/api/v1/agents/analyze",
+        json={
+            "department_code": "ER",
+            "agent_scope": "inventory_agent",
+            "event_type": "inventory_alert",
+            "inventory_forecast_days": 3,
+            "include_policy_rag": True,
+        },
+    )
+    assert inv_res.status_code == 200
+    inv_body = inv_res.json()
+    assert inv_body["runs"][0]["agent_name"] == "inventory_agent"
+    assert inv_body["runs"][0]["outcome"] in {"review_required", "no_shortage"}
+
+    # 3. Equipment Agent over PostgreSQL equipment
+    eq_res = client.post(
+        "/api/v1/agents/analyze",
+        json={
+            "department_code": "ER",
+            "agent_scope": "equipment_agent",
+            "event_type": "equipment_alert",
+            "include_policy_rag": True,
+        },
+    )
+    assert eq_res.status_code == 200
+    eq_body = eq_res.json()
+    assert eq_body["runs"][0]["agent_name"] == "equipment_agent"
+
+    # 4. Patient Flow Agent over PostgreSQL bed & occupancy evidence
+    pf_res = client.post(
+        "/api/v1/agents/analyze",
+        json={
+            "department_code": "ER",
+            "agent_scope": "patient_flow_agent",
+            "event_type": "patient_flow_alert",
+            "include_policy_rag": True,
+        },
+    )
+    assert pf_res.status_code == 200
+    pf_body = pf_res.json()
+    assert pf_body["runs"][0]["agent_name"] == "patient_flow_agent"
+    assert pf_body["executable"] is False
